@@ -199,9 +199,10 @@ export default function Designer() {
     <div className="designer">
       <div className="dz-stage" data-lenis-prevent ref={stageRef}>
         <Canvas
-          dpr={[1, 2]}
+          dpr={[1, 1.5]}
+          frameloop={spin ? 'always' : 'demand'}
           gl={{ preserveDrawingBuffer: true, antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.1 }}
-          onCreated={({ gl, scene, camera }) => { canvasRef.current = gl.domElement; three.current = { scene, camera }; }}
+          onCreated={({ gl, scene, camera }) => { canvasRef.current = gl.domElement; three.current = { scene, camera }; (window as unknown as { __dz?: unknown }).__dz = { scene, camera, gl }; }}
         >
           <PerspectiveCamera makeDefault fov={32} />
           <Grab into={three} />
@@ -211,7 +212,7 @@ export default function Designer() {
           <directionalLight position={[-60, 40, -40]} intensity={0.5} color="#ffd9a0" />
           <group name="design"><DesignMeshes design={design} selectedId={sel} /></group>
           <TapPicker onPick={pick} onMiss={() => setSel(null)} />
-          {!box.isEmpty() && <ContactShadows position={[0, box.min.y - 0.4, 0]} scale={Math.max(...box.getSize(new THREE.Vector3()).toArray()) * 2.2} blur={2.6} opacity={0.5} far={60} color="#000" />}
+          {!box.isEmpty() && <ContactShadows key={JSON.stringify([box.min, box.max])} frames={1} position={[0, box.min.y - 0.4, 0]} scale={Math.max(...box.getSize(new THREE.Vector3()).toArray()) * 2.2} blur={2.6} opacity={0.5} far={60} color="#000" resolution={512} />}
           <Frame box={box} spin={spin} view={cfg.piece === 'ring' || cfg.piece === 'bangle' ? 'ring' : 'front'} fitKey={JSON.stringify(cfg)} />
         </Canvas>
         <div className="dz-badge"><span className="pulse" />{selNode ? `Editing: ${partLabel(design, selNode)}` : 'Tap any part to change it'}</div>

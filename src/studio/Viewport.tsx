@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Canvas, useThree, type ThreeEvent } from '@react-three/fiber';
 import { ContactShadows, Grid, Html, OrbitControls, OrthographicCamera, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
@@ -50,13 +50,14 @@ function Instances({ geometry, material, matrices, colors, nodeId, onPick }: { g
     m.instanceMatrix.needsUpdate = true;
     if (colors) { colors.forEach((c, i) => m.setColorAt(i, c)); if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     m.computeBoundingSphere(); m.computeBoundingBox();
-  }, [matrices, colors, geometry]);
+  }, [matrices, colors, geometry, material]);
   if (!matrices.length) return null;
   return (
     <instancedMesh
       key={`${matrices.length}-${colors ? 1 : 0}-${geometry.uuid}`}
       ref={ref}
-      args={[geometry, material, matrices.length]}
+      args={[geometry, undefined, matrices.length]}
+      material={material}
       castShadow
       userData={{ nodeId }}
       onClick={onPick ? (e: ThreeEvent<MouseEvent>) => { if (e.delta > 8) return; e.stopPropagation(); onPick(nodeId); } : undefined}
@@ -64,7 +65,7 @@ function Instances({ geometry, material, matrices, colors, nodeId, onPick }: { g
   );
 }
 
-export function DesignMeshes({ design, selectedId, onPick }: { design: Design; selectedId?: string | null; onPick?: (id: string) => void }) {
+export const DesignMeshes = memo(function DesignMeshes({ design, selectedId, onPick }: { design: Design; selectedId?: string | null; onPick?: (id: string) => void }) {
   const data = useMemo(() => {
     const pl = placements(design);
     let pairShift: THREE.Matrix4 | null = null;
@@ -97,7 +98,7 @@ export function DesignMeshes({ design, selectedId, onPick }: { design: Design; s
       ))}
     </group>
   );
-}
+});
 
 /**
  * Tap-to-select that works alongside OrbitControls: a press + release that moves less than a few pixels
