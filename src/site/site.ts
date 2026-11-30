@@ -48,7 +48,7 @@ export const BULLION: Bullion[] = [
   { id: 'b10', kind: 'Biscuit', grams: 10, purity: '24K (999)', photo: 'proto-b10' },
   { id: 'b20', kind: 'Biscuit', grams: 20, purity: '24K (999)', photo: 'proto-b20' },
   { id: 'b50', kind: 'Biscuit', grams: 50, purity: '24K (999)', photo: 'proto-b50' },
-  { id: 'b100', kind: 'Biscuit', grams: 100, purity: '24K (999)', photo: 'real-b100' },
+  { id: 'b100', kind: 'Biscuit', grams: 100, purity: '24K (999)', photo: 'stock-b' },
 ];
 
 export type GalleryCat = 'Necklaces' | 'Earrings' | 'Pendants' | 'Chains' | 'Bangles' | 'Rings' | 'Sets' | 'Custom';

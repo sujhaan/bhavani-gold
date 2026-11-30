@@ -13,12 +13,13 @@ export interface Pose { scale: number; turn: number; flip: boolean; depth: numbe
  */
 function buildRelief(img: HTMLCanvasElement, depth: number) {
   const W = img.width, H = img.height;
-  const gx = Math.max(16, Math.min(260, W)), gy = Math.max(16, Math.round((gx * H) / W));
+  const gx = Math.max(16, Math.min(420, W)), gy = Math.max(16, Math.round((gx * H) / W));
   const s = document.createElement('canvas'); s.width = gx; s.height = gy;
   const g = s.getContext('2d')!; g.drawImage(img, 0, 0, gx, gy);
   const d = g.getImageData(0, 0, gx, gy).data, N = gx * gy;
   const inside = new Uint8Array(N), lum = new Float32Array(N);
-  for (let i = 0; i < N; i++) { inside[i] = d[i * 4 + 3] > 110 ? 1 : 0; lum[i] = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255; }
+  const alpha = new Float32Array(N);
+  for (let i = 0; i < N; i++) { alpha[i] = d[i * 4 + 3] / 255; inside[i] = d[i * 4 + 3] > 40 ? 1 : 0; lum[i] = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255; }
   // distance from the outline (two-pass chamfer)
   const dist = new Float32Array(N); const BIG = 1e6;
   for (let i = 0; i < N; i++) dist[i] = inside[i] ? BIG : 0;
@@ -51,13 +52,23 @@ function buildRelief(img: HTMLCanvasElement, depth: number) {
   const geo = new THREE.PlaneGeometry(width, height, gx - 1, gy - 1);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   const R = Math.max(2, 0.07 * Math.max(gx, gy)), unit = width / gx;
-  const thick = depth * unit * R * 0.9;
+  const thick = depth * unit * R * 0.75;
+  const z = new Float32Array(N);
   for (let i = 0; i < N; i++) {
-    if (!inside[i]) { pos.setZ(i, 0); continue; }
+    if (!inside[i]) continue;
     const t = Math.min(1, dist[i] / R), dome = Math.sqrt(t * (2 - t));
-    const detail = (lum[i] - avg[i]) * 0.9;
-    pos.setZ(i, Math.max(0.0005, thick * (dome + detail * Math.min(1, t * 2))));
+    const detail = (lum[i] - avg[i]) * 0.6;
+    z[i] = Math.max(0, thick * (dome + detail * Math.min(1, t * 2))) * Math.min(1, alpha[i] * 1.4);
   }
+  // one light smoothing pass: no sharp steps between neighbouring points (they showed as broken pieces)
+  const zs = new Float32Array(N);
+  for (let y = 0; y < gy; y++) for (let x = 0; x < gx; x++) {
+    const i = y * gx + x; if (!inside[i]) continue;
+    let a = 0, n = 0;
+    for (let yy = Math.max(0, y - 1); yy <= Math.min(gy - 1, y + 1); yy++) for (let xx = Math.max(0, x - 1); xx <= Math.min(gx - 1, x + 1); xx++) { a += z[yy * gx + xx]; n++; }
+    zs[i] = a / n;
+  }
+  for (let i = 0; i < N; i++) pos.setZ(i, inside[i] ? Math.max(0.0004, zs[i]) : 0);
   geo.computeVertexNormals();
   return { geo, width, height };
 }
@@ -78,7 +89,7 @@ function Piece({ img, pose, version, onTap }: { img: HTMLCanvasElement; pose: Po
   const idle = useRef(0);
   const { geo, width, height } = useMemo(() => buildRelief(img, pose.depth), [img, pose.depth, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const tex = useMemo(() => { const t = new THREE.CanvasTexture(img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, [img, version]); // eslint-disable-line react-hooks/exhaustive-deps
-  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({ map: tex, metalness: 0.15, roughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.25, alphaTest: 0.5, envMapIntensity: 0.4, side: THREE.FrontSide }), [tex]);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, color: new THREE.Color(0.5, 0.5, 0.5), emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.62, metalness: 0, roughness: 0.55, alphaTest: 0.45, envMapIntensity: 0.12, side: THREE.FrontSide }), [tex]);
   useEffect(() => () => { geo.dispose(); }, [geo]);
   useEffect(() => () => { tex.dispose(); mat.dispose(); }, [tex, mat]);
   useFrame((_, dt) => {
@@ -113,8 +124,8 @@ export default function Relief3D({ img, pose, version, onGl, onTap }: { img: HTM
     <Canvas dpr={[1, 1.5]} gl={{ preserveDrawingBuffer: true, antialias: true, toneMapping: THREE.NoToneMapping }} camera={{ position: [0, 0, 3.4], fov: 38 }}
       onCreated={({ gl }) => onGl?.(gl.domElement)}>
       <Env />
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[2.5, 3, 4]} intensity={1.05} />
+      <ambientLight intensity={0.2} />
+      <directionalLight position={[2.5, 3, 4]} intensity={0.6} />
       <directionalLight position={[-3, -1, 2]} intensity={0.3} color="#ffe2b8" />
       <Fit aspect={img.height / Math.max(1, img.width)} />
       <Piece img={img} pose={pose} version={version} onTap={onTap} />

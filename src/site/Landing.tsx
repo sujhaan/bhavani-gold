@@ -251,13 +251,21 @@ function Gold() {
         <figure><img src={photo('bullion-banner')} alt="Gold biscuits and coins from 1 g to 100 g" loading="lazy" /></figure>
         <figure><img src={photo('real-bars')} alt="Al Etihad 100 g gold biscuits, 999.0 purity, at Bhavani Gold" loading="lazy" /><figcaption>From our counter · Al Etihad 100 g · 999.0</figcaption></figure>
       </div>
+      <div className="counter-strip" data-reveal>
+        <p className="kicker gold">From our counter · this week</p>
+        <div className="cs-row">
+          {([['stock-b', 'SAM Precious Metals · 100 g · 999.0'], ['stock-a', 'SAM and Emirates Gold · 100 g each'], ['stock-c', 'Emirates Gold · 100 g · with certificate'], ['stock-d', 'Every bar comes with its certificate']] as const).map(([id, cap]) => (
+            <figure key={id}><img src={photo(id)} alt={cap} loading="lazy" style={id === 'stock-c' ? { objectPosition: '18% center' } : undefined} /><figcaption>{cap}</figcaption></figure>
+          ))}
+        </div>
+      </div>
       {r.updatedAt && <p className="rates-note mono">Rates updated {r.updatedAt} · final rate confirmed when you order</p>}
       <div className="tabs" data-reveal>{(['Biscuit', 'Coin'] as const).map((k) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{k === 'Biscuit' ? 'Biscuits' : k + 's'}</button>)}</div>
       <div className="bgrid">
         {list.map((b) => {
           const rate = b.purity.startsWith('24') ? r.gold24 : r.gold22;
           return (
-            <article key={b.id} className="bcard" data-reveal>
+            <article key={tab + b.id} className="bcard in">
               <ProductImage b={b} />
               <p className="mono">{b.kind} · {b.purity}</p>
               <h3>{b.grams >= 1000 ? b.grams / 1000 + ' kg' : b.grams + ' g'}</h3>
@@ -317,8 +325,14 @@ function Creations() {
   );
 }
 
-type StyleTab = 'Rose gold' | 'Beads' | '22K' | '18K' | '24K';
+type StyleTab = 'Diamonds' | 'Rose gold' | 'Beads' | '22K' | '18K' | '24K';
 const STYLES: { tab: StyleTab[]; name: string; karat: string; img: string; note: string }[] = [
+  { tab: ['Diamonds', '18K'], name: 'Diamond tennis bracelet', karat: '18K white gold & diamonds', img: 'ds-dia-tennis', note: 'A full circle of round diamonds with a hidden box clasp.' },
+  { tab: ['Diamonds', '18K'], name: 'Solitaire diamond ring', karat: '18K gold & diamonds', img: 'ds-dia-solitaire', note: 'One large round diamond on a band set with small diamonds.' },
+  { tab: ['Diamonds', '18K'], name: 'Diamond jhumkas', karat: '18K gold & diamonds', img: 'ds-dia-jhumka', note: 'The classic jhumka bell, fully set with diamonds.' },
+  { tab: ['Diamonds', '18K'], name: 'Bridal diamond choker', karat: '18K gold & diamonds', img: 'ds-dia-choker', note: 'Rows of diamonds, a centre motif and a fringe of diamond drops.' },
+  { tab: ['Diamonds', 'Rose gold', '18K'], name: 'Diamond bangles', karat: '18K rose gold & diamonds', img: 'ds-dia-bangles', note: 'Slim bangles lined with diamonds, a diamond flower at the front.' },
+  { tab: ['Diamonds', '18K'], name: 'Pear diamond pendant', karat: '18K white gold & diamonds', img: 'ds-dia-pendant', note: 'A pear-shaped diamond with a halo of small diamonds.' },
   { tab: ['Rose gold', '18K'], name: 'Flower & pearl bracelet', karat: '18K rose gold', img: 'ds-rose-velvet', note: 'Small stone flowers and pearls along a woven gold band.' },
   { tab: ['Rose gold', '18K'], name: 'Pearl vine bangle', karat: '18K rose gold', img: 'ds-rose-pearl-vine', note: 'A stone flower in the centre, leaves and pearls on each side.' },
   { tab: ['Rose gold', '18K'], name: 'Pink blossom bangle', karat: '18K rose gold', img: 'ds-rose-pink-flower', note: 'Five pink petals with pearls and white stone leaves.' },
@@ -347,15 +361,15 @@ function editDesign(url: string, name: string, mask?: string) {
 }
 
 function Styles() {
-  const [tab, setTab] = useState<StyleTab>('Rose gold');
+  const [tab, setTab] = useState<StyleTab>('Diamonds');
   const list = STYLES.filter((x) => x.tab.includes(tab));
   return (
     <section className="styles-sec" id="styles">
       <div className="sec-head row-head" data-reveal>
-        <div><p className="kicker gold">New styles</p><h2 className="h2">Rose gold, beads,<br /><em>18K · 22K · 24K.</em></h2></div>
+        <div><p className="kicker gold">New styles</p><h2 className="h2">Diamonds, rose gold,<br /><em>18K · 22K · 24K.</em></h2></div>
         <p className="lead">New-age designs we can make for you. Like one? Ask the price, or open the 3D studio to change it and send it to us.</p>
       </div>
-      <div className="tabs dark" data-reveal>{(['Rose gold', 'Beads', '22K', '18K', '24K'] as const).map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</div>
+      <div className="tabs dark" data-reveal>{(['Diamonds', 'Rose gold', 'Beads', '22K', '18K', '24K'] as const).map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</div>
       {tab === '24K' ? (
         <div className="style-24" data-reveal>
           <figure><img src={photo('real-bars')} alt="24K 999 gold biscuits" loading="lazy" /></figure>

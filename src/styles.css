@@ -565,3 +565,12 @@ html, body { overflow-x: clip; }
   .logo { font-size: 20px; letter-spacing: .14em; }
   .logo small { letter-spacing: .3em; }
 }
+.bcard.in { animation: cardIn .6s var(--ease) both; }
+/* real bars from the counter */
+.counter-strip { margin: 34px 0 10px; }
+.counter-strip .kicker { margin-bottom: 14px; }
+.cs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cs-row figure { margin: 0; border-radius: 18px; overflow: hidden; background: #1e150f; border: 1px solid var(--line); }
+.cs-row img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.cs-row figcaption { font: 500 12px var(--sans); color: var(--stone); padding: 10px 12px 12px; }
+@media (max-width: 900px) { .cs-row { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; } .cs-row figure { scroll-snap-align: start; } }
