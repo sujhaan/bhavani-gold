@@ -257,7 +257,11 @@ html:not(.js) .statement .w { color: var(--ivory); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
 .chips button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); font: 600 13px var(--sans); color: var(--stone); transition: all .3s; }
 .chips button.on { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
-.gallery { columns: 4 250px; column-gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(250px, 24vw, 360px); gap: 16px; }
+.gallery .gitem { margin: 0; height: 100%; grid-column: span var(--c4, 1); }
+.gallery .gitem.big { grid-row: span 2; }
+.gallery .gitem img { height: 100%; aspect-ratio: auto; }
+@media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(200px, 56vw, 300px); gap: 10px; } .gallery .gitem { grid-column: span var(--c2, 1); } .gallery .gitem.big { grid-row: span 1; } }
 .gitem { display: block; width: 100%; margin: 0 0 16px; break-inside: avoid; position: relative; border-radius: 22px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); }
 .gitem img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transform: scale(1.12); transition: filter .6s; }
 .gitem:hover img { filter: brightness(1.12); }
@@ -503,7 +507,10 @@ button.btn-wa { width: 100%; border: 0; cursor: pointer; }
 /* ---- journal ---- */
 .journal { background: var(--cream); color: var(--ink); padding: clamp(80px, 10vw, 150px) var(--pad); border-radius: 36px 36px 0 0; }
 .journal .kicker, .journal .mono { color: #97836f; }
-.posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.posts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+.posts > .post { grid-column: span 2; }
+.posts > .post.wide { grid-column: span 3; }
+.posts > .post.wide .post-img { aspect-ratio: 16 / 8; }
 .post { display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none; background: #fbf9f5; border-radius: 22px; padding: 12px 12px 22px; border: 1px solid #e6dccd; transition: transform .35s, box-shadow .35s; }
 .post:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(60, 40, 20, .12); }
 .post-img { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #5c442e; }
@@ -574,3 +581,37 @@ html, body { overflow-x: clip; }
 .cs-row img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
 .cs-row figcaption { font: 500 12px var(--sans); color: var(--stone); padding: 10px 12px 12px; }
 @media (max-width: 900px) { .cs-row { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; } .cs-row figure { scroll-snap-align: start; } }
+/* the design picture a customer started from, beside its 3D model */
+.dz-ref { position: absolute; z-index: 4; left: 16px; bottom: 96px; display: flex; gap: 10px; align-items: center; padding: 8px 34px 8px 8px; border-radius: 16px; background: rgba(20,14,10,.78); backdrop-filter: blur(10px); border: 1px solid var(--line-2); max-width: 300px; }
+.dz-ref img { width: 64px; height: 48px; object-fit: cover; border-radius: 10px; }
+.dz-ref b { display: block; font: 600 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.dz-ref span { display: block; font: 500 13px var(--sans); color: var(--ivory); margin: 2px 0 4px; }
+.dz-ref button { background: none; border: 0; padding: 0; color: var(--stone); font: 500 12px var(--sans); text-decoration: underline; cursor: pointer; }
+.dz-ref .dz-ref-x { position: absolute; top: 6px; right: 10px; text-decoration: none; font-size: 18px; color: var(--stone); }
+@media (max-width: 700px) { .dz-ref { left: 10px; bottom: 84px; max-width: 230px; } .dz-ref img { width: 48px; height: 38px; } }
+
+.up-notehead{margin:18px 0 6px;font-size:13px;letter-spacing:.04em;color:var(--gold-2,#e8c47a);font-weight:600}
+.up-notehead em{display:block;font-style:normal;font-weight:400;color:rgba(255,240,215,.62);letter-spacing:0;margin-top:2px}
+
+/* journal: featured story + cards */
+.post-txt { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.post-img { position: relative; }
+.post-img img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.post:hover .post-img img { transform: scale(1.05); }
+.posts > .post.feature { grid-column: span 6; }
+.post.feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 34px; align-items: center; padding: 14px; }
+.post.feature .post-img { aspect-ratio: 16 / 11; border-radius: 18px; }
+.post.feature .post-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(25,16,9,.78)); }
+.post.feature blockquote { position: absolute; z-index: 1; left: 26px; right: 26px; bottom: 22px; margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(18px, 1.8vw, 25px); line-height: 1.3; color: #fbf3e2; text-wrap: balance; }
+.post.feature h3 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.12; text-wrap: balance; }
+.post.feature p { font-size: 16px; }
+.post.feature .post-txt { padding: 10px 18px 10px 0; }
+@media (max-width: 1000px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .posts > .post, .posts > .post.wide { grid-column: span 1; } .posts > .post.feature { grid-column: span 2; } .posts > .post.wide .post-img { aspect-ratio: 4 / 3; } }
+@media (max-width: 700px) { .posts { grid-template-columns: 1fr; } .posts > .post.feature { grid-column: auto; } .post.feature { grid-template-columns: 1fr; gap: 14px; padding: 12px 12px 22px; } .post.feature .post-txt { padding: 0; } }
+.reader p.lede { font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); line-height: 1.55; color: var(--ivory); }
+.reader blockquote { margin: 26px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--gold); font-family: var(--serif); font-style: italic; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.35; color: var(--gold-l); text-wrap: balance; }
+.reader-promise { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 24px 0; padding: 18px 20px; border-radius: 16px; background: rgba(214, 170, 92, .08); border: 1px solid rgba(214, 170, 92, .28); }
+.reader-promise span { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--ivory-2); }
+.reader-promise svg { color: var(--gold); flex: none; }
+
+body { overflow-x: clip; }

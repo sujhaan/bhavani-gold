@@ -1,3 +1,4 @@
+import { DESIGN_MAP } from './designMap';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -300,7 +301,7 @@ function Creations() {
       <div className="chips" data-reveal>{cats.map((c) => <button key={c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>{c}</button>)}</div>
       <div className="gallery">
         {list.map((g, i) => (
-          <button key={g.id} className="gitem in" onClick={() => setOpen(i)} data-parallax>
+          <button key={g.id} className={'gitem in' + (i === 0 && list.length >= 6 ? ' big' : '')} style={gallerySpan(list.length, i)} onClick={() => setOpen(i)} data-parallax>
             <img src={photo(g.id)} alt={g.title} loading="lazy" />
             <span className="gcap"><span className="mono">{g.cat}</span>{g.title}</span>
           </button>
@@ -315,7 +316,7 @@ function Creations() {
               <h3>{cur.title}</h3>
               <p className="small">Weight and price depend on the exact piece — ask us.</p>
               <a className="pill gold" href={wa(`Hello Bhavani Gold, I saw "${cur.title}" (${cur.id}) on your website. Can you make one like this? Please share weight and price.`)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask about this</a>
-              <button className="pill ghost" onClick={() => { setOpen(null); editDesign(photo(cur.id), cur.title); }}>Change this design</button>
+              <button className="pill ghost" onClick={() => { setOpen(null); editDesign(photo(cur.id), cur.title, undefined, cur.id); }}>Change this design</button>
               <div className="lb-nav"><button onClick={() => setOpen((open! - 1 + list.length) % list.length)}><Icon name="back" /></button><button onClick={() => setOpen((open! + 1) % list.length)}><Icon name="arrow" /></button><button onClick={() => setOpen(null)}><Icon name="x" /></button></div>
             </div>
           </div>
@@ -353,7 +354,14 @@ const STYLES: { tab: StyleTab[]; name: string; karat: string; img: string; note:
   { tab: ['Beads', '22K'], name: 'Flower anklet', karat: '22K gold & pearls', img: 'ds-anklet-flower', note: 'Small stone flowers with a pearl under each one.' },
 ];
 /** Opens a picture from the page in the photo editor of the 3D studio, ready to change. */
-function editDesign(url: string, name: string, mask?: string) {
+function editDesign(url: string, name: string, mask?: string, id?: string) {
+  const m = id ? DESIGN_MAP[id] : undefined;
+  if (m) {
+    // open the closest real 3D model, set up like the picture; every option then changes it
+    document.getElementById('design')?.scrollIntoView({ behavior: 'smooth' });
+    window.dispatchEvent(new CustomEvent('bhavani:design', { detail: { cfg: m, url, name, mask } }));
+    return;
+  }
   const n = name.toLowerCase();
   const piece = /bangle/.test(n) ? 'Bangle' : /bracelet/.test(n) ? 'Bracelet' : /necklace|choker|strand|haram|mala/.test(n) ? 'Necklace' : /earring|jhumka|chandbali/.test(n) ? 'Earrings' : /pendant/.test(n) ? 'Pendant' : /ring/.test(n) ? 'Ring' : /chain/.test(n) ? 'Chain' : 'Other';
   document.getElementById('design')?.scrollIntoView({ behavior: 'smooth' });
@@ -384,7 +392,7 @@ function Styles() {
               <p className="mono">{x.karat}</p>
               <h3>{x.name}</h3>
               <p>{x.note}</p>
-              <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`)}>Change this design</button><a className="ul" href={wa(`Hello Bhavani Gold, I like the ${x.name} (${x.karat}) on your website. Please share weight and price.`)} target="_blank" rel="noreferrer">Ask price</a></div>
+              <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={wa(`Hello Bhavani Gold, I like the ${x.name} (${x.karat}) on your website. Please share weight and price.`)} target="_blank" rel="noreferrer">Ask price</a></div>
             </article>
           ))}
         </div>
@@ -392,6 +400,15 @@ function Styles() {
       <p className="small fine-note">Design pictures, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.</p>
     </section>
   );
+}
+
+/** Column spans so the gallery grid never ends with an empty hole (4 columns on desktop, 2 on phones). */
+function gallerySpan(n: number, i: number): React.CSSProperties {
+  const big = n >= 6;
+  const fill = (cols: number, cells: number) => { const miss = (cols - (cells % cols)) % cols; return (k: number) => (miss && k >= n - miss ? 2 : 1); };
+  const f4 = fill(4, n + (big ? 3 : 0)), f2 = fill(2, n + (big ? 1 : 0));
+  const c4 = big && i === 0 ? 2 : f4(i), c2 = big && i === 0 ? 2 : f2(i);
+  return { ['--c4' as string]: c4, ['--c2' as string]: c2 } as React.CSSProperties;
 }
 
 function Story() {
@@ -423,7 +440,10 @@ function PostBody({ p }: { p: Post }) {
   p.body.forEach((para, k) => {
     if (para.startsWith('- ')) { list.push(para.slice(2)); return; }
     flush(k);
-    out.push(para.startsWith('## ') ? <h4 key={k}>{para.slice(3)}</h4> : <p key={k}>{para}</p>);
+    if (para.startsWith('## ')) out.push(<h4 key={k}>{para.slice(3)}</h4>);
+    else if (para.startsWith('> ')) out.push(<blockquote key={k}>{para.slice(2)}</blockquote>);
+    else if (para.startsWith('! ')) out.push(<div key={k} className="reader-promise">{para.slice(2).split(' · ').map((x) => <span key={x}><Icon name="check" size={16} />{x}</span>)}</div>);
+    else out.push(<p key={k} className={k === 0 ? 'lede' : undefined}>{para}</p>);
   });
   flush(p.body.length);
   return <>{out}</>;
@@ -449,18 +469,23 @@ function Journal() {
     <section className="journal" id="journal">
       <div className="sec-head row-head" data-reveal>
         <div><p className="kicker">06 — Journal</p><h2 className="h2 dark">Notes from<br /><em>the counter.</em></h2></div>
-        <p className="lead dark">Our story, and plain guides to buying pure gold and getting jewellery made.</p>
+        <p className="lead dark">Stories of family gold, and honest guides to buying pure gold and having jewellery made. Written at our counter, not by a marketing team.</p>
       </div>
       <div className="posts">
-        {POSTS.map((p) => (
-          <a key={p.slug} className="post" href={'#journal-' + p.slug} data-reveal>
-            <div className="post-img"><img src={photo(p.photo)} alt="" loading="lazy" /></div>
-            <p className="mono">{p.kicker} · {p.minutes} min read</p>
-            <h3>{p.title}</h3>
-            <p>{p.summary}</p>
-            <span className="ul">Read →</span>
-          </a>
-        ))}
+        {POSTS.map((p, k) => {
+          const quote = k === 0 ? p.body.find((x) => x.startsWith('> '))?.slice(2) : undefined;
+          return (
+            <a key={p.slug} className={'post' + (k === 0 ? ' feature' : '') + (k > 0 && k > POSTS.length - 1 - ((POSTS.length - 1) % 3) ? ' wide' : '')} href={'#journal-' + p.slug} data-reveal>
+              <div className="post-img"><img src={photo(p.photo)} alt="" loading="lazy" />{quote && <blockquote>“{quote}”</blockquote>}</div>
+              <div className="post-txt">
+                <p className="mono">{p.kicker} · {p.minutes} min read</p>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <span className="ul">{k === 0 ? 'Read our story →' : 'Read →'}</span>
+              </div>
+            </a>
+          );
+        })}
       </div>
       {open && createPortal(
         <div className="lightbox reader-wrap" onClick={close} data-lenis-prevent>

@@ -483,3 +483,25 @@ export function cutFromMask(work: HTMLCanvasElement, m: Float32Array): CutState 
   st.mask.set(m); st.sal = null; st.product = false;
   return st;
 }
+
+/** The whole photo, untouched, plus a matching map of where the jewellery is (0..255) for colour edits and 3D depth. */
+export function wholeCanvas(src: CanvasImageSource & { width: number; height: number }, st: CutState, max = 1400): { canvas: HTMLCanvasElement; focus: HTMLCanvasElement; empty: boolean } {
+  const k = Math.min(1, max / Math.max(src.width, src.height));
+  const W = Math.round(src.width * k), Hh = Math.round(src.height * k);
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  c.getContext('2d')!.drawImage(src, 0, 0, W, Hh);
+  const f = document.createElement('canvas'); f.width = W; f.height = Hh;
+  const g = f.getContext('2d')!, id = g.createImageData(W, Hh), d = id.data;
+  const { w, h, mask } = st; let any = 0;
+  for (let y = 0; y < Hh; y++) {
+    const fy = Math.min(h - 1.001, (y / Hh) * h), iy = Math.floor(fy), ty = fy - iy;
+    for (let x = 0; x < W; x++) {
+      const fx = Math.min(w - 1.001, (x / W) * w), ix = Math.floor(fx), tx = fx - ix, i = iy * w + ix;
+      const a = (mask[i] * (1 - tx) + mask[i + 1] * tx) * (1 - ty) + (mask[i + w] * (1 - tx) + mask[i + w + 1] * tx) * ty;
+      const A = Math.max(0, Math.min(1, (a - 0.35) / 0.25)), o = (y * W + x) * 4;
+      d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = Math.round(A * 255); if (A > 0.5) any++;
+    }
+  }
+  g.putImageData(id, 0, 0);
+  return { canvas: c, focus: f, empty: any === 0 };
+}

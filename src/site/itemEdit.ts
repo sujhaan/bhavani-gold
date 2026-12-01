@@ -61,12 +61,14 @@ export function stoneName(L: number, a: number, b: number) {
 }
 
 /** Apply the edits to the cut-out. */
-export function renderEdits(base: ImageData, e: Edits): ImageData {
+/** `focus` (alpha 0..255 per pixel) limits the edits to the jewellery when the whole photo is kept. */
+export function renderEdits(base: ImageData, e: Edits, focus?: Uint8ClampedArray): ImageData {
   const out = new ImageData(new Uint8ClampedArray(base.data), base.width, base.height), d = out.data;
   const swaps = e.swaps;
   const k = 1 + e.shine * 0.35;
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] === 0) continue;
+    if (focus && focus[i + 3] < 128) continue;
     let r = d[i], g = d[i + 1], b = d[i + 2];
     const [h, s, v] = rgbToHsv(r, g, b);
     let done = false;
@@ -85,7 +87,7 @@ export function renderEdits(base: ImageData, e: Edits): ImageData {
       }
     }
     if (!done && e.metal !== 'photo' && isMetal(h, s, v)) {
-      if (e.metal === 'yellow') [r, g, b] = hsvToRgb(43, Math.min(1, s * 1.08), v);
+      if (e.metal === 'yellow') [r, g, b] = hsvToRgb(39, Math.min(0.82, 0.42 + s * 0.55), v * 0.94);
       else if (e.metal === 'rose') [r, g, b] = hsvToRgb(16, Math.min(1, s * 0.62), Math.min(1, v * 1.02));
       else { const [rr, gg, bb] = hsvToRgb(215, Math.min(0.06, s * 0.1), Math.min(1, 0.08 + v * 0.98)); r = rr; g = gg; b = bb; }
     }

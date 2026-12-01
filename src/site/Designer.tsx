@@ -62,6 +62,19 @@ export default function Designer() {
   const three = useRef<{ scene: THREE.Scene; camera: THREE.Camera } | null>(null);
   const [upload, setUpload] = useState(false);
   const [start, setStart] = useState<StartPhoto | null>(null);
+  // a design picture from the page, opened here as an editable 3D model
+  const [ref, setRef] = useState<{ url: string; name: string; mask?: string } | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ cfg: Partial<Cfg> & Pick<Cfg, 'audience' | 'piece' | 'style'>; url: string; name: string; mask?: string }>).detail;
+      const base = defaultCfg(d.cfg.audience, d.cfg.piece);
+      setOv({}); setSel(null); setUpload(false);
+      setCfg({ ...base, stone: styleStone(d.cfg.style), metal: styleMetal(d.cfg.style), ...d.cfg });
+      setRef({ url: d.url, name: d.name, mask: d.mask });
+    };
+    window.addEventListener('bhavani:design', on);
+    return () => window.removeEventListener('bhavani:design', on);
+  }, []);
   // "Change this design" on a picture elsewhere on the page opens it here, ready to edit
   useEffect(() => {
     const on = (e: Event) => { setStart((e as CustomEvent<StartPhoto>).detail); setUpload(true); };
@@ -84,8 +97,8 @@ export default function Designer() {
 
   const set = (patch: Partial<Cfg>) => setCfg((c) => ({ ...c, ...patch }));
   const fresh = () => { setOv({}); setSel(null); };
-  const pickPiece = (p: Piece) => { fresh(); setCfg((c) => ({ ...defaultCfg(c.audience, p) })); };
-  const pickAudience = (a: Audience) => { if (a === cfg.audience) return; fresh(); setCfg((c) => defaultCfg(a, PIECES[a].some((p) => p.id === c.piece) ? c.piece : undefined)); };
+  const pickPiece = (p: Piece) => { fresh(); setRef(null); setCfg((c) => ({ ...defaultCfg(c.audience, p) })); };
+  const pickAudience = (a: Audience) => { if (a === cfg.audience) return; fresh(); setRef(null); setCfg((c) => defaultCfg(a, PIECES[a].some((p) => p.id === c.piece) ? c.piece : undefined)); };
   const pickStyle = (style: string) => { fresh(); setCfg((c) => ({ ...c, style, stone: styleStone(style), metal: styleMetal(style) })); };
   // a global stone choice clears per-part stone overrides so it visibly applies everywhere
   const pickStone = (stone: Cfg['stone']) => { setOv((o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { ...v, gem: undefined }]))); set({ stone }); };
@@ -116,7 +129,7 @@ export default function Designer() {
   const stones = allStones ? STONE_CHOICES : STONE_CHOICES.slice(0, 7).concat(STONE_CHOICES.slice(7).filter((x) => x.id === cfg.stone));
 
   const message = [
-    `Hello ${SITE.shopName}, I designed this on your website:`,
+    ref ? `Hello ${SITE.shopName}, I started from the "${ref.name}" design on your website and changed it:` : `Hello ${SITE.shopName}, I designed this on your website:`,
     '',
     ...cfgSummary(cfg).map((l) => '• ' + l),
     ...(customLines.length ? ['', 'My changes:', ...customLines.map((l) => '• ' + l)] : []),
@@ -215,6 +228,15 @@ export default function Designer() {
           {!box.isEmpty() && <ContactShadows key={JSON.stringify([box.min, box.max])} frames={1} position={[0, box.min.y - 0.4, 0]} scale={Math.max(...box.getSize(new THREE.Vector3()).toArray()) * 2.2} blur={2.6} opacity={0.5} far={60} color="#000" resolution={512} />}
           <Frame box={box} spin={spin} view={cfg.piece === 'ring' || cfg.piece === 'bangle' ? 'ring' : 'front'} fitKey={JSON.stringify(cfg)} />
         </Canvas>
+        {ref && (
+          <div className="dz-ref">
+            <img src={ref.url} alt="" />
+            <div><b>Started from</b><span>{ref.name}</span>
+              <button onClick={() => { setStart({ url: ref.url, name: ref.name, mask: ref.mask, piece: PIECES[cfg.audience].find((p) => p.id === cfg.piece)?.label }); setUpload(true); }}>Edit the photo itself</button>
+            </div>
+            <button className="dz-ref-x" aria-label="Close" onClick={() => setRef(null)}>×</button>
+          </div>
+        )}
         <div className="dz-badge"><span className="pulse" />{selNode ? `Editing: ${partLabel(design, selNode)}` : 'Tap any part to change it'}</div>
         {hint && !selNode && <button className="dz-hint" onClick={() => { setHint(false); const first = parts.find((n) => n.type === 'stone' || n.type === 'pendantBody' || n.type.startsWith('motif-') || n.type === 'fishHook') ?? parts[0]; if (first) pick(first.id); }}>Tap the hook, a stone or the pendant on the piece to change just that part. <b>Show me</b></button>}
         <div className="dz-tools">
@@ -330,7 +352,7 @@ export default function Designer() {
 
  <div className="dz-step">
           <p className="dz-label"><span>07</span> Have your own design? <em>upload a photo</em></p>
-          <button className="dz-upload" onClick={() => { setStart(null); setUpload(true); }}><Icon name="image" size={18} /> Upload a photo: we cut out the piece so you can change it in 3D</button>
+          <button className="dz-upload" onClick={() => { setStart(null); setUpload(true); }}><Icon name="image" size={18} /> Upload a photo of any jewellery: change its gold and stones, see it in 3D</button>
         </div>
 
         <div className="dz-send">

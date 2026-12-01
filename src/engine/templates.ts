@@ -134,9 +134,9 @@ export const TEMPLATES: Template[] = [
   {
     id: 'stone-bangle', category: 'bangles', name: 'Stone-set bangle', blurb: 'Slim bangle with bezel-set stones all round.', metal: '22k-yellow',
     parts: [
-      { key: 'b', type: 'bangle', params: { size: '2-6', width: 4, thickness: 2.2, profile: 'court', stations: 24 } },
-      { key: 'bz', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 2.8, height: 1.2 } },
-      { key: 'st', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 2.8 }, gem: 'ruby', altGem: 'diamond' },
+      { key: 'b', type: 'bangle', params: { size: '2-6', width: 5.5, thickness: 2.4, profile: 'court', stations: 18 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 4.2, height: 1.5 } },
+      { key: 'st', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 4.2 }, gem: 'ruby', altGem: 'diamond' },
     ],
   },
   // ---------------- pendants

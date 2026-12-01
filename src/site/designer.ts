@@ -91,6 +91,7 @@ export const STONE_CHOICES: { id: StoneChoice; label: string; colour: string }[]
   { id: 'turquoise', label: 'Turquoise', colour: '#2fb5aa' },
   { id: 'opal', label: 'Opal', colour: 'linear-gradient(135deg,#e6ecf4,#f6e0f0,#d9f2ea)' },
   { id: 'coral', label: 'Coral', colour: '#e2603f' },
+  { id: 'pearl', label: 'Pearl', colour: 'radial-gradient(circle at 35% 30%,#fffdf8,#e9dcc6)' },
 ];
 
 export function sizeOptions(piece: Piece, audience: Audience): { label: string; values: (string | number)[]; display: (v: string | number) => string; def: number } {
@@ -281,7 +282,7 @@ export function withAddons(cfg: Cfg, t0: (typeof TEMPLATES)[number]): { t: (type
     const n = root.type === 'bangle' ? 18 : root.type === 'braceletChain' ? 7 : 7;
     root.params!.stations = Number(root.params!.stations) || n;
     parts = dropAt(parts, root.key, 'station');
-    parts.push(...charm(add, root.key, 'station', true, root.type === 'ringBand' ? 0.55 : root.type === 'bangle' ? 0.8 : 1));
+    parts.push(...charm(add, root.key, 'station', true, root.type === 'ringBand' ? 0.55 : root.type === 'bangle' ? 0.8 : add === 'bells' ? 1.9 : add === 'beads' || add === 'pearls' ? 1.5 : 1));
   }
   let pendantKey: string | undefined;
   if (add.startsWith('chain:') && cfg.piece === 'pendant') {

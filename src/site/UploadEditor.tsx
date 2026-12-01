@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '../studio/icons';
 import { SITE } from './site';
-import { autoCut, cutFromMask, cutoutCanvas, detectHints, saliency, paint, refine, workCanvas, type CutState } from './cutout';
+import { autoCut, cutFromMask, cutoutCanvas, wholeCanvas, detectHints, saliency, paint, refine, workCanvas, type CutState } from './cutout';
 import { METAL_TONES, pickStone, renderEdits, STONE_TONES, stoneName, type Edits, type MetalTone, type StoneTone } from './itemEdit';
 import type { Pose } from './Relief3D';
 
@@ -43,6 +43,7 @@ export default function UploadEditor({ onClose, start }: { onClose: () => void; 
   const glCv = useRef<HTMLCanvasElement | null>(null);
   const history = useRef<Uint8Array[]>([]);
   const preset = useRef<HTMLImageElement | null>(null);
+  const [whole, setWhole] = useState(true);
   const painting = useRef(false);
 
   const load = (f?: File) => {
@@ -97,16 +98,21 @@ export default function UploadEditor({ onClose, start }: { onClose: () => void; 
   }, [start?.url]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // the jewellery alone (cropped, transparent), and with the customer's colour edits
+  // by default the photo is kept exactly as it is; the cut only marks where the jewellery is
   const base = useMemo(() => {
     if (!photo || !cut.current) return null;
+    if (whole) {
+      const { canvas, focus } = wholeCanvas(photo, cut.current);
+      return { canvas, x0: 0, y0: 0, focus, data: canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height), fdata: focus.getContext('2d')!.getImageData(0, 0, focus.width, focus.height).data };
+    }
     const { canvas, empty, x0, y0 } = cutoutCanvas(photo, cut.current);
     if (empty) return null;
-    return { canvas, x0, y0, data: canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height) };
-  }, [photo, cutV]); // eslint-disable-line react-hooks/exhaustive-deps
+    return { canvas, x0, y0, focus: null, data: canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height), fdata: undefined };
+  }, [photo, cutV, whole]); // eslint-disable-line react-hooks/exhaustive-deps
   const edited = useMemo(() => {
     if (!base) return null;
     const c = document.createElement('canvas'); c.width = base.canvas.width; c.height = base.canvas.height;
-    c.getContext('2d')!.putImageData(renderEdits(base.data, edits), 0, 0);
+    c.getContext('2d')!.putImageData(renderEdits(base.data, edits, base.fdata), 0, 0);
     return c;
   }, [base, edits]);
   const editV = useMemo(() => Math.random(), [edited]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -250,22 +256,23 @@ export default function UploadEditor({ onClose, start }: { onClose: () => void; 
           <div className="up-left">
             {!photo ? (
               <button className="up-drop" onClick={() => fileRef.current?.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); load(e.dataTransfer.files[0]); }}>
-                <Icon name="image" size={34} /><b>Upload a photo</b><span>Any photo of jewellery, even worn on a hand or neck. We clear the person and background and keep only the piece, so you can change it in 3D.</span>
+                <Icon name="image" size={34} /><b>Upload a photo</b><span>Any photo of jewellery, even worn on a hand or neck. Your photo stays exactly as it is; we find the jewellery in it so you can change its gold colour and stones, and see it in 3D.</span>
               </button>
             ) : (
               <>
                 <div className="up-views">
                   <button className={view === '3d' ? 'on' : ''} onClick={() => setView('3d')}>3D view</button>
-                  <button className={view === 'clean' ? 'on' : ''} onClick={() => setView('clean')}>Fix the cut</button>
+                  <button className={view === 'clean' ? 'on' : ''} onClick={() => setView('clean')}>Mark the jewellery</button>
+                  <button className={'up-whole' + (whole ? '' : ' on')} onClick={() => setWhole((w) => !w)} title="Show only the jewellery, without the background">{whole ? 'Remove background' : 'Show whole photo'}</button>
                   <button className="btn-ghost sm" onClick={() => fileRef.current?.click()}>Change photo</button>
                 </div>
                 <div className="up-stage">
                   {status && <div className="up-status"><span className="spin" />{status}</div>}
-                  {!status && !base && <div className="up-status">We could not find the jewellery. Open <b>Fix the cut</b> and brush over the piece with <b>Keep</b>.</div>}
+                  {!status && !base && <div className="up-status">We could not find the jewellery. Open <b>Mark the jewellery</b> and brush over the piece with <b>Keep</b>.</div>}
                   {view === '3d' && edited && (
                     <div className="up-3d">
                       <Suspense fallback={<div className="up-status"><span className="spin" />Loading 3D…</div>}>
-                        <Relief3D img={edited} pose={pose} version={editV} onGl={(c) => (glCv.current = c)} onTap={(u, v) => stoneTap(u, v, false)} />
+                        <Relief3D img={edited} depthMap={base?.focus} pose={pose} version={editV} onGl={(c) => (glCv.current = c)} onTap={(u, v) => stoneTap(u, v, false)} />
                       </Suspense>
                       <span className="up-hint">Drag to turn · tap a stone to change it · pinch or scroll to zoom</span>
                     </div>
@@ -319,12 +326,13 @@ export default function UploadEditor({ onClose, start }: { onClose: () => void; 
                 </div>
               </>
             )}
+            <p className="up-notehead">Notes for our goldsmith <em>— these don't change the picture; our karigar makes them in the real piece</em></p>
             <div className="nm-row"><span>What is it?</span>{chip(PIECE_TYPES, type, setType)}</div>
             <div className="nm-row"><span>Weight you want</span>{chip(WEIGHTS, weight, setWeight)}</div>
-            <div className="nm-row"><span>Changes</span><div className="nm-seg">{CHANGES.map((x) => <button key={x} className={changes.includes(x) ? 'on' : ''} onClick={() => setChanges((c) => (c.includes(x) ? c.filter((y) => y !== x) : [...c, x]))}>{x}</button>)}</div></div>
+            <div className="nm-row"><span>Changes to make</span><div className="nm-seg">{CHANGES.map((x) => <button key={x} className={changes.includes(x) ? 'on' : ''} onClick={() => setChanges((c) => (c.includes(x) ? c.filter((y) => y !== x) : [...c, x]))}>{x}</button>)}</div></div>
             <div className="nm-row"><span>Anything else?</span><textarea className="up-notes" rows={3} maxLength={400} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Example: same design but with Lakshmi in the centre, for my daughter's wedding in March" /></div>
             <button className="btn-wa" onClick={send} disabled={busy}><Icon name="wa" size={20} /> {busy ? 'Preparing…' : 'Send to Bhavani on WhatsApp'}</button>
-            <p className="nm-fine">Only the jewellery is sent, never the person in the photo. The 3D view is made from your photo, so the real piece can differ; we confirm the design, weight and price on WhatsApp.</p>
+            <p className="nm-fine">The picture is sent to us on WhatsApp just as you see it here; choose Remove background to send only the jewellery. The 3D view is made from your photo, so we confirm the design, weight and price on WhatsApp.</p>
           </div>
         </div>
         {shot && (

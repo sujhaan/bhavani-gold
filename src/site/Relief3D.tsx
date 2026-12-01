@@ -11,15 +11,17 @@ export interface Pose { scale: number; turn: number; flip: boolean; depth: numbe
  * thickness, fine detail in the photo is pressed into the surface, and real
  * reflections move across it as you turn it.
  */
-function buildRelief(img: HTMLCanvasElement, depth: number) {
+function buildRelief(img: HTMLCanvasElement, depth: number, depthMap?: HTMLCanvasElement | null) {
   const W = img.width, H = img.height;
   const gx = Math.max(16, Math.min(420, W)), gy = Math.max(16, Math.round((gx * H) / W));
   const s = document.createElement('canvas'); s.width = gx; s.height = gy;
   const g = s.getContext('2d')!; g.drawImage(img, 0, 0, gx, gy);
+  // whole photo kept: the photo stays flat and only the jewellery (depthMap) rises out of it
+  const dm = depthMap ? (() => { const c2 = document.createElement('canvas'); c2.width = gx; c2.height = gy; const g2 = c2.getContext('2d')!; g2.drawImage(depthMap, 0, 0, gx, gy); return g2.getImageData(0, 0, gx, gy).data; })() : null;
   const d = g.getImageData(0, 0, gx, gy).data, N = gx * gy;
   const inside = new Uint8Array(N), lum = new Float32Array(N);
   const alpha = new Float32Array(N);
-  for (let i = 0; i < N; i++) { alpha[i] = d[i * 4 + 3] / 255; inside[i] = d[i * 4 + 3] > 40 ? 1 : 0; lum[i] = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255; }
+  for (let i = 0; i < N; i++) { const A = dm ? dm[i * 4 + 3] : d[i * 4 + 3]; alpha[i] = A / 255; inside[i] = A > 40 ? 1 : 0; lum[i] = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255; }
   // distance from the outline (two-pass chamfer)
   const dist = new Float32Array(N); const BIG = 1e6;
   for (let i = 0; i < N; i++) dist[i] = inside[i] ? BIG : 0;
@@ -69,6 +71,7 @@ function buildRelief(img: HTMLCanvasElement, depth: number) {
     zs[i] = a / n;
   }
   for (let i = 0; i < N; i++) pos.setZ(i, inside[i] ? Math.max(0.0004, zs[i]) : 0);
+  if (dm) for (let i = 0; i < N; i++) pos.setZ(i, (inside[i] ? zs[i] : 0) + 0.0008);
   geo.computeVertexNormals();
   return { geo, width, height };
 }
@@ -84,10 +87,10 @@ function Env() {
   return null;
 }
 
-function Piece({ img, pose, version, onTap }: { img: HTMLCanvasElement; pose: Pose; version: number; onTap?: (u: number, v: number) => void }) {
+function Piece({ img, depthMap, pose, version, onTap }: { img: HTMLCanvasElement; depthMap?: HTMLCanvasElement | null; pose: Pose; version: number; onTap?: (u: number, v: number) => void }) {
   const grp = useRef<THREE.Group>(null);
   const idle = useRef(0);
-  const { geo, width, height } = useMemo(() => buildRelief(img, pose.depth), [img, pose.depth, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { geo, width, height } = useMemo(() => buildRelief(img, pose.depth, depthMap), [img, depthMap, pose.depth, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const tex = useMemo(() => { const t = new THREE.CanvasTexture(img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, [img, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, color: new THREE.Color(0.5, 0.5, 0.5), emissiveMap: tex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.62, metalness: 0, roughness: 0.55, alphaTest: 0.45, envMapIntensity: 0.12, side: THREE.FrontSide }), [tex]);
   useEffect(() => () => { geo.dispose(); }, [geo]);
@@ -101,7 +104,7 @@ function Piece({ img, pose, version, onTap }: { img: HTMLCanvasElement; pose: Po
     <group ref={grp}>
       <group scale={[fit * pose.scale * (pose.flip ? -1 : 1), fit * pose.scale, fit * pose.scale]} rotation={[0, 0, (-pose.turn * Math.PI) / 180]}>
         <mesh geometry={geo} material={mat} castShadow onClick={(e) => { if (e.delta > 6 || !e.uv) return; e.stopPropagation(); onTap?.(e.uv.x, 1 - e.uv.y); }} />
-        <mesh geometry={geo} material={mat} scale={[1, 1, -1]} />
+        {depthMap ? <mesh geometry={geo} scale={[1, 1, -1]}><meshStandardMaterial color="#2a1f17" roughness={0.8} /></mesh> : <mesh geometry={geo} material={mat} scale={[1, 1, -1]} />}
       </group>
     </group>
   );
@@ -119,7 +122,7 @@ function Fit({ aspect }: { aspect: number }) {
   return null;
 }
 
-export default function Relief3D({ img, pose, version, onGl, onTap }: { img: HTMLCanvasElement; pose: Pose; version: number; onGl?: (c: HTMLCanvasElement) => void; onTap?: (u: number, v: number) => void }) {
+export default function Relief3D({ img, depthMap, pose, version, onGl, onTap }: { img: HTMLCanvasElement; depthMap?: HTMLCanvasElement | null; pose: Pose; version: number; onGl?: (c: HTMLCanvasElement) => void; onTap?: (u: number, v: number) => void }) {
   return (
     <Canvas dpr={[1, 1.5]} gl={{ preserveDrawingBuffer: true, antialias: true, toneMapping: THREE.NoToneMapping }} camera={{ position: [0, 0, 3.4], fov: 38 }}
       onCreated={({ gl }) => onGl?.(gl.domElement)}>
@@ -128,7 +131,7 @@ export default function Relief3D({ img, pose, version, onGl, onTap }: { img: HTM
       <directionalLight position={[2.5, 3, 4]} intensity={0.6} />
       <directionalLight position={[-3, -1, 2]} intensity={0.3} color="#ffe2b8" />
       <Fit aspect={img.height / Math.max(1, img.width)} />
-      <Piece img={img} pose={pose} version={version} onTap={onTap} />
+      <Piece img={img} depthMap={depthMap} pose={pose} version={version} onTap={onTap} />
       <ContactShadows position={[0, -1.35, 0]} opacity={0.45} scale={4} blur={2.6} far={2} />
       <OrbitControls makeDefault enablePan={false} enableDamping minDistance={1.8} maxDistance={9} minPolarAngle={0.6} maxPolarAngle={2.4} minAzimuthAngle={-1.2} maxAzimuthAngle={1.2} />
     </Canvas>
