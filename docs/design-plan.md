@@ -44,3 +44,18 @@ Fusion ideas already used (avoid repeating): peacock + kasu, polki + temple coin
 ### For Day 2 / Day 3
 - Before anything else, check whether a folder is connected (`get_device_info.connectedFolders`). If one is, generate the hero in Gemini, and optionally real photos to replace the `ds-fx-*` renders. Keep the same file names, then the cards and the designMap need no change.
 - New fusion designs can go in `FUSION_TEMPLATES`, the `GOLD` array and `DESIGN_MAP` in the same way. Keep 4 per tab (or 8) so the 4-column grid stays full.
+
+## Day 1 re-run (2026-12-04, second pass): Gemini hero + Gemini photos for all 20 cards
+
+### What changed
+- **New hero:** `public/photos/hero-fusion-chandbali.jpg` (1100×1500, same crop as before). One statement earring that fuses a Lakshmi temple coin top, a polki-and-kemp chandbali crescent with a jhumka bell inside, a pearl kaan chain and emerald drops. Picked from 3 Gemini candidates (the other two were pairs: a chandbali-jhumka with pearl ear chains, and a diamond-edged chandbali-jhumka with emerald tassels). `Hero()` in `Landing.tsx` and the `og:image` in `index.html` now point to it. **`hero-chandbali.jpg` is still in the repo but no longer used.**
+- **All 20 `ds-fx-*.jpg` card pictures replaced with Gemini product photos** (same file names, 1050×700, espresso velvet, warm light), so `GOLD` and `DESIGN_MAP` did not change. New `cut-ds-fx-*.png` masks were made from the photos (edge map + GrabCut, white on transparent). The section fine print no longer says "renders"; it now says "Design pictures, shown for ideas".
+- The Gemini sparkle mark (bottom-right) is removed from every picture by inpainting (`clean.py` idea: find the light grey star in the bottom-right box, inpaint, add grain).
+
+### How images get from Gemini into the repo without a connected folder
+- Gemini runs in the built-in browser (gemini.google.com, signed in). In the page, draw the new `<img>` (blob URL) onto a canvas and return `canvas.toDataURL('image/jpeg', 0.92)` from `javascript_tool`, wrapped as `BEGIN<tag>...END<tag>`. The result is too big to show, so the tool saves it to a file under `/root/.claude/projects/<session>/tool-results/`. Decode the base64 from that file with Python. No folder or download is needed.
+- Keep each `javascript_tool` call under 45 s: send the prompt in one call (fill `div[contenteditable]` with `execCommand('insertText')`, click `button[aria-label*="Send"]`), then wait for the new image in a second call. Gemini returns 1264×848 for "Landscape 3:2" and 896×1200 for "3:4 portrait". Once, a generation hung on "Creating your image"; reloading the chat and sending the prompt again fixed it.
+
+### For Day 2 / Day 3
+- Do not redo the hero or the 20 fusion cards. Fusion ideas already used are listed in the Day 1 section above.
+- Lotus solitaire ring and emerald cluster ring masks miss part of the plain band. Touch them up if the editor looks off on those two.

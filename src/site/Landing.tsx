@@ -174,7 +174,7 @@ function Hero() {
         </div>
       </div>
       <figure className="hero-arch" data-in>
-        <img src={photo('hero-chandbali')} alt="Lakshmi chandbali earrings with ruby and emerald" />
+        <img src={photo('hero-fusion-chandbali')} alt="Fusion earring: Lakshmi coin top, polki and ruby chandbali with a jhumka inside, pearl ear-chain and emerald drops" />
         <figcaption><span className="dot" /> Jenda Street, Vijayawada</figcaption>
       </figure>
       <a href="#design" className="scroll-cue" data-in><span>Scroll</span><i /></a>
@@ -403,7 +403,7 @@ function Styles() {
 }
 
 type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Rings' | 'Pendants';
-/** Fusion designs: each joins 2–3 traditional pieces into one new design. Pictures are renders from our 3D studio. */
+/** Fusion designs: each joins 2–3 traditional pieces into one new design. Pictures are design photos made with Gemini (Day 1 re-run); the 3D studio opens the matching template. */
 const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: string }[] = [
   { tab: 'Necklaces', img: 'ds-fx-peacock-kasu-haram', name: 'Peacock kasu haram', karat: '22K gold, antique finish', note: 'Kasu coin mala with a peacock pendant, kemp stones and pearl drops.' },
   { tab: 'Necklaces', img: 'ds-fx-polki-coin-choker', name: 'Polki choker with Lakshmi coin', karat: '22K gold & polki', note: 'Polki flower choker with pearl drops and a temple coin at the centre.' },
@@ -448,7 +448,7 @@ function GoldJewellery() {
           </article>
         ))}
       </div>
-      <p className="small fine-note">These pictures are renders from our 3D studio, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.</p>
+      <p className="small fine-note">Design pictures, shown for ideas. Tap “Change this design” to edit each one in 3D. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.</p>
     </section>
   );
 }
