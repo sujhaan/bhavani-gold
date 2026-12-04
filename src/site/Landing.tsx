@@ -12,6 +12,20 @@ const Designer = lazy(() => import('./Designer'));
 gsap.registerPlugin(ScrollTrigger);
 
 const photo = (id: string) => `photos/${id}.jpg`;
+/** A link to the picture that works when opened in WhatsApp: the site's own address once it is on a real domain, otherwise the public copy on GitHub. */
+const photoLink = (id: string) => {
+  try {
+    const h = location.hostname;
+    if (/^https?:$/.test(location.protocol) && !/claude|anthropic|usercontent|localhost|127\.0\.0\.1|stackblitz|webcontainer/.test(h)) return new URL(photo(id), location.href).href;
+  } catch { /* sandboxed */ }
+  return `https://raw.githubusercontent.com/sujhaan/bhavani-gold/main/public/photos/${id}.jpg`;
+};
+const designCode = (id: string) => 'BG-' + id.replace(/^ds-/, '').replace(/^real-/, '').toUpperCase();
+/** WhatsApp message for "Ask price": names the piece, its design code and a link to its picture, and asks for grams and price. */
+const askPrice = (id: string, name: string, karat?: string) => wa(
+  `Hello Bhavani Gold, I would like this design from your website:\n\n*${name}*${karat ? ` (${karat})` : ''}\nDesign code: ${designCode(id)}\nPicture: ${photoLink(id)}\n\nPlease tell me how many grams it will take and the exact price to make it.`);
+type ViewItem = { id: string; name: string; karat?: string; note?: string; mask?: string };
+const openView = (v: ViewItem) => window.dispatchEvent(new CustomEvent('bhavani:view', { detail: v }));
 
 type Rates = { gold24: number | null; gold22: number | null; silver: number | null; updatedAt: string };
 /** Rates from the shop's published Google Sheet (if set), else the fixed values in site.ts. */
@@ -315,7 +329,7 @@ function Creations() {
               <p className="mono gold">{cur.cat}</p>
               <h3>{cur.title}</h3>
               <p className="small">Weight and price depend on the exact piece — ask us.</p>
-              <a className="pill gold" href={wa(`Hello Bhavani Gold, I saw "${cur.title}" (${cur.id}) on your website. Can you make one like this? Please share weight and price.`)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask about this</a>
+              <a className="pill gold" href={askPrice(cur.id, cur.title)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
               <button className="pill ghost" onClick={() => { setOpen(null); editDesign(photo(cur.id), cur.title, undefined, cur.id); }}>Change this design</button>
               <div className="lb-nav"><button onClick={() => setOpen((open! - 1 + list.length) % list.length)}><Icon name="back" /></button><button onClick={() => setOpen((open! + 1) % list.length)}><Icon name="arrow" /></button><button onClick={() => setOpen(null)}><Icon name="x" /></button></div>
             </div>
@@ -388,11 +402,11 @@ function Styles() {
         <div className="style-grid">
           {list.map((x) => (
             <article key={tab + x.img} className="style-card in">
-              <div className="style-img"><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></div>
+              <button className="style-img zoomable" onClick={() => openView({ id: x.img, name: x.name, karat: x.karat, note: x.note, mask: `photos/cut-${x.img}.png` })} aria-label={`See ${x.name} bigger`}><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></button>
               <p className="mono">{x.karat}</p>
               <h3>{x.name}</h3>
               <p>{x.note}</p>
-              <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={wa(`Hello Bhavani Gold, I like the ${x.name} (${x.karat}) on your website. Please share weight and price.`)} target="_blank" rel="noreferrer">Ask price</a></div>
+              <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask price</a></div>
             </article>
           ))}
         </div>
@@ -440,11 +454,11 @@ function GoldJewellery() {
       <div className="style-grid fx-grid">
         {list.map((x) => (
           <article key={x.img} className="style-card in">
-            <div className="style-img"><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></div>
+            <button className="style-img zoomable" onClick={() => openView({ id: x.img, name: x.name, karat: x.karat, note: x.note, mask: `photos/cut-${x.img}.png` })} aria-label={`See ${x.name} bigger`}><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></button>
             <p className="mono">{x.karat}</p>
             <h3>{x.name}</h3>
             <p>{x.note}</p>
-            <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={wa(`Hello Bhavani Gold, I like the ${x.name} (${x.karat}) on your website. Please share weight and price.`)} target="_blank" rel="noreferrer">Ask price</a></div>
+            <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask price</a></div>
           </article>
         ))}
       </div>
@@ -460,6 +474,35 @@ function gallerySpan(n: number, i: number): React.CSSProperties {
   const f4 = fill(4, n + (big ? 3 : 0)), f2 = fill(2, n + (big ? 1 : 0));
   const c4 = big && i === 0 ? 2 : f4(i), c2 = big && i === 0 ? 2 : f2(i);
   return { ['--c4' as string]: c4, ['--c2' as string]: c2 } as React.CSSProperties;
+}
+
+/** One viewer for every jewellery picture: fits the screen, with Ask price and Change this design. */
+function ItemViewer() {
+  const [v, setV] = useState<ViewItem | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => setV((e as CustomEvent<ViewItem>).detail);
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setV(null); };
+    addEventListener('bhavani:view', on); addEventListener('keydown', k);
+    return () => { removeEventListener('bhavani:view', on); removeEventListener('keydown', k); };
+  }, []);
+  useEffect(() => { document.documentElement.classList.toggle('lb-open', !!v); }, [v]);
+  if (!v) return null;
+  return (
+    <div className="lightbox" onClick={() => setV(null)} data-lenis-prevent>
+      <div className="lb" onClick={(e) => e.stopPropagation()}>
+        <img src={photo(v.id)} alt={v.name} />
+        <div className="lb-side">
+          {v.karat && <p className="mono gold">{v.karat}</p>}
+          <h3>{v.name}</h3>
+          {v.note && <p className="small">{v.note}</p>}
+          <p className="small">Design code {designCode(v.id)}. Grams and price depend on the size and stones you choose; we confirm both on WhatsApp before anything is made.</p>
+          <a className="pill gold" href={askPrice(v.id, v.name, v.karat)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
+          <button className="pill ghost" onClick={() => { setV(null); editDesign(photo(v.id), v.name, v.mask, v.id); }}>Change this design</button>
+          <div className="lb-nav"><button onClick={() => setV(null)} aria-label="Close"><Icon name="x" /></button></div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Story() {
@@ -660,6 +703,7 @@ export default function Landing() {
       <Creations />
       <Styles />
       <GoldJewellery />
+      <ItemViewer />
       <Story />
       <Why />
       <Process />
