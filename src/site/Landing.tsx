@@ -237,6 +237,7 @@ function DesignSection() {
 }
 
 function ProductImage({ b }: { b: { kind: string; grams: number; purity: string; photo?: string } }) {
+  if (b.photo?.startsWith('bar-')) return <div className="art photo bar"><img src={photo(b.photo)} alt={`${b.grams} g 24K gold ${b.kind.toLowerCase()}`} loading="lazy" /></div>;
   if (b.photo) return <div className={'art photo whole' + (b.photo.startsWith('real') ? ' dark' : '')}><img src={photo(b.photo)} alt={`${b.grams} g gold ${b.kind.toLowerCase()} at Bhavani Gold`} loading="lazy" /></div>;
   return (
     <div className="art plain">
@@ -290,6 +291,7 @@ function Gold() {
           );
         })}
       </div>
+      <p className="small fine-note">Biscuit pictures are illustrations. The biscuits we sell carry their refiner’s own stamp; ask us which ones are in stock today.</p>
     </section>
   );
 }
@@ -310,7 +312,7 @@ function Creations() {
     <section className="creations" id="creations">
       <div className="sec-head row-head" data-reveal>
         <div><p className="kicker gold">03 — Designs we make</p><h2 className="h2">Pick a look.<br /><em>We’ll make it.</em></h2></div>
-        <p className="lead">Pieces from our counter and styles we can make for you. Tap one to see it bigger, or ask us to make one like it.</p>
+        <p className="lead">Necklaces, harams, earrings and pendants we can make for you. Tap one to see it bigger, ask the price on WhatsApp, or change it in 3D.</p>
       </div>
       <div className="chips" data-reveal>{cats.map((c) => <button key={c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>{c}</button>)}</div>
       <div className="gallery">
@@ -321,6 +323,7 @@ function Creations() {
           </button>
         ))}
       </div>
+      <p className="small fine-note">Design pictures, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed on WhatsApp before anything is made.</p>
       {cur && (
         <div className="lightbox" onClick={() => setOpen(null)} data-lenis-prevent>
           <div className="lb" onClick={(e) => e.stopPropagation()}>
@@ -340,6 +343,12 @@ function Creations() {
   );
 }
 
+const BARS24: { img: string; name: string; karat: string; note: string }[] = [
+  { img: 'bar-100', name: '100 g gold biscuit', karat: '24K · 999.0', note: 'The thick cast biscuit families and goldsmiths buy most.' },
+  { img: 'bar-50', name: '50 g gold bar', karat: '24K · 999.9', note: 'A flat minted bar, easy to keep and easy to sell back.' },
+  { img: 'bar-20', name: '20 g Lakshmi bar', karat: '24K · 999.9', note: 'A minted bar with goddess Lakshmi, a favourite for gifts and festivals.' },
+  { img: 'bar-10', name: '10 g bar & coins', karat: '24K · 999.9', note: 'A small bar or coins to start saving in gold.' },
+];
 type StyleTab = 'Diamonds' | 'Rose gold' | 'Beads' | '22K' | '18K' | '24K';
 const STYLES: { tab: StyleTab[]; name: string; karat: string; img: string; note: string }[] = [
   { tab: ['Diamonds', '18K'], name: 'Diamond tennis bracelet', karat: '18K white gold & diamonds', img: 'ds-dia-tennis', note: 'A full circle of round diamonds with a hidden box clasp.' },
@@ -393,11 +402,24 @@ function Styles() {
       </div>
       <div className="tabs dark" data-reveal>{(['Diamonds', 'Rose gold', 'Beads', '22K', '18K', '24K'] as const).map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</div>
       {tab === '24K' ? (
+        <>
+        <div className="style-grid fx-grid">
+          {BARS24.map((x) => (
+            <article key={x.img} className="style-card in">
+              <button className="style-img zoomable" onClick={() => openView({ id: x.img, name: x.name, karat: x.karat, note: x.note })} aria-label={`See ${x.name} bigger`}><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></button>
+              <p className="mono">{x.karat}</p>
+              <h3>{x.name}</h3>
+              <p>{x.note}</p>
+              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask today’s price</a></div>
+            </article>
+          ))}
+        </div>
         <div className="style-24" data-reveal>
-          <figure><img src={photo('real-bars')} alt="24K 999 gold biscuits" loading="lazy" /></figure>
+          <figure><img src={photo('real-bars')} alt="24K 999 gold biscuits" loading="lazy" /><figcaption>From our counter · 100 g · 999.0</figcaption></figure>
           <div><h3>24K is pure gold: 99.9%.</h3><p>It is soft, so most families buy 24K as biscuits and coins and keep it as savings. We sell 24K 999 biscuits of 100 g and 50 g, and small coins. For jewellery, 22K and 18K are stronger for daily wear.</p>
             <a className="pill gold" href="#gold">See biscuits & coins <Icon name="arrow" /></a></div>
         </div>
+        </>
       ) : (
         <div className="style-grid">
           {list.map((x) => (
@@ -497,7 +519,7 @@ function ItemViewer() {
           {v.note && <p className="small">{v.note}</p>}
           <p className="small">Design code {designCode(v.id)}. Grams and price depend on the size and stones you choose; we confirm both on WhatsApp before anything is made.</p>
           <a className="pill gold" href={askPrice(v.id, v.name, v.karat)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
-          <button className="pill ghost" onClick={() => { setV(null); editDesign(photo(v.id), v.name, v.mask, v.id); }}>Change this design</button>
+          {!v.id.startsWith('bar-') && <button className="pill ghost" onClick={() => { setV(null); editDesign(photo(v.id), v.name, v.mask, v.id); }}>Change this design</button>}
           <div className="lb-nav"><button onClick={() => setV(null)} aria-label="Close"><Icon name="x" /></button></div>
         </div>
       </div>

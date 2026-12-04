@@ -623,3 +623,6 @@ body { overflow-x: clip; }
 
 .style-img.zoomable { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 @media (max-width: 760px) { .lb { grid-template-columns: 1fr; gap: 14px; max-height: 92vh; overflow-y: auto; } .lb img { max-height: 52vh; } .lb-side h3 { font-size: 24px; } }
+
+.art.photo.bar { height: 230px; background: #1e150f; }
+.art.photo.bar img { object-fit: cover; }
