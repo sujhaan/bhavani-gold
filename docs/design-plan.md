@@ -59,3 +59,25 @@ Fusion ideas already used (avoid repeating): peacock + kasu, polki + temple coin
 ### For Day 2 / Day 3
 - Do not redo the hero or the 20 fusion cards. Fusion ideas already used are listed in the Day 1 section above.
 - Lotus solitaire ring and emerald cluster ring masks miss part of the plain band. Touch them up if the editor looks off on those two.
+
+## Evening of 2026-12-04 (Sujan's review, done in chat)
+
+### Sujan's rules from his review (follow these)
+- **Do not change the Rose gold or Beads tab pictures.** He wants their original light look. They were briefly restyled and then reverted.
+- Diamonds and 22K-only style cards now use the espresso spotlight look. This was done by cutting out each piece and compositing it; the design is unchanged.
+- He likes bright, colourful AI pictures in the Day-1 spotlight style.
+
+### What was added
+- "Pick a look" now uses Gemini pictures:
+  - **Replaced (same file names):** p100 (mango haram), p124 (three-line emerald), p129 (Lakshmi long haram), p109 (stone drop earrings), p092 (pearl drop pendant).
+  - **10 new variations (ai-*.jpg in GALLERY):** mango emerald, mango choker, emerald coin, emerald pearl peacock, kasu haram, Lakshmi emerald beads, ruby pearl drops, emerald leaf chandeliers, peacock pendant, swan pendant. They are listed in `site.ts` and `designMap.ts`.
+- **24K biscuits (Gemini):**
+  - bar-100 (cast, "100 g 999.0 FINE GOLD"), bar-50 (minted with lotus), bar-20 (Lakshmi), bar-10 (with coins).
+  - They are used in the bullion product cards (BULLION in site.ts) and in a new 4-card grid in the Styles "24K" tab (BARS24 in Landing.tsx).
+  - bullion-banner.jpg is now a Gemini group shot of all the biscuits.
+- A fine note says the biscuit pictures are illustrations.
+- Ask price now sends the design name, a design code and a picture link. Tapping any picture opens the ItemViewer.
+
+### For Day 2
+- **Gold biscuits are already done; do not make more biscuit pictures.** Day 2 should focus on coins (Lakshmi coin, floral coin, plain 999 coin), gift boxes, silver items and the category tabs.
+- Still left in "Pick a look": px-chandbali, px-choker-set and px-bridal-set have props (stand, red plate, box). Sujan has not decided whether to keep, remove or redo them, so leave them.
