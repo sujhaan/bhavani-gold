@@ -1,6 +1,7 @@
 // Ready-made starting designs. Every template is an ordinary, fully editable component tree.
 import { COMPONENT_MAP, defaultParams } from './components';
 import type { GemId, MetalId } from './materials';
+import { FUSION_TEMPLATES } from './fusion';
 import { designId, uid, ZERO_OFFSET, type Category, type Design, type DesignNode, type ParamValue } from './schema';
 
 type Spec = { key: string; type: string; params?: Record<string, ParamValue>; parent?: string; anchor?: string; all?: boolean; gem?: GemId; altGem?: GemId; metal?: MetalId; finish?: 'polished' | 'matte' | 'antique'; name?: string; pos?: [number, number, number]; rot?: [number, number, number] };
@@ -577,6 +578,7 @@ export const TEMPLATES: Template[] = [
       { key: 'g', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'emerald', size: 4.5, ratio: 1 }, gem: 'onyx' },
     ],
   },
+  ...FUSION_TEMPLATES,
 ];
 
 /** stable = node ids are `<template>.<part key>`, so per-part customisations survive rebuilds. */

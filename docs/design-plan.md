@@ -1,0 +1,46 @@
+# Design plan: 3-day fusion jewellery run
+
+Each day adds to this file so the next run can carry on without repeating work.
+
+## Day 1 (2026-12-04): fusion gold jewellery
+
+### What was added
+- **20 new 3D templates** in `src/engine/fusion.ts` (spread into `TEMPLATES` at the end of `src/engine/templates.ts`). Each joins 2–3 traditional designs. They are listed in `PIECES.women` and `STYLE_NAMES` in `src/site/designer.ts`, so they also show up as styles in the 3D studio.
+- **New landing section "Gold jewellery · fusion designs"** (`GoldJewellery()` in `src/site/Landing.tsx`, data in the `GOLD` array, section id `#gold-jewellery`, placed right after the "New styles" section). It uses the same tabs (`.tabs.dark`) and cards (`.style-card`) as the existing styles. Tabs: Necklaces, Earrings, Bangles, Rings, Pendants. There are 4 cards per tab, and `.style-grid.fx-grid` uses 4 columns on desktop, 2 below 1100 px and 1 on phones, so no grid has holes.
+- **20 pictures** `public/photos/ds-fx-*.jpg` (1050×700, the same size as the other ds-* images), each with a `cut-ds-fx-*.png` mask (white on transparent, the same size).
+- **20 `DESIGN_MAP` entries** in `src/site/designMap.ts` (the `ds-fx-*` keys), so "Change this design" opens the exact 3D model.
+
+| Tab | Image id → template id | Card name |
+|---|---|---|
+| Necklaces | ds-fx-peacock-kasu-haram | Peacock kasu haram |
+| Necklaces | ds-fx-polki-coin-choker | Polki choker with Lakshmi coin |
+| Necklaces | ds-fx-mango-diamond-haram | Mango haram on a diamond line |
+| Necklaces | ds-fx-leaf-chandbali-necklace | Emerald leaf necklace with chandbali centre |
+| Earrings | ds-fx-peacock-jhumka-chandbali | Peacock jhumka chandbali |
+| Earrings | ds-fx-polki-jhumka-emerald | Polki jhumka with emerald drops |
+| Earrings | ds-fx-coin-halo-bell-drop | Kasu coin drops with kemp ring and bells |
+| Earrings | ds-fx-diamond-chandbali-pearl | Diamond chandbali with pearl fringe |
+| Bangles | ds-fx-peacock-polki-kada | Peacock polki kada |
+| Bangles | ds-fx-kasu-twist-kada | Kasu coin twisted kada |
+| Bangles | ds-fx-mango-diamond-bangle | Mango bangle with diamond line |
+| Bangles | ds-fx-navratna-flower-kada | Navratna flower kada |
+| Rings | ds-fx-peacock-diamond-ring | Peacock ring on a diamond band |
+| Rings | ds-fx-navratna-polki-ring | Navratna ring on a twisted band |
+| Rings | ds-fx-lotus-solitaire-ring | Kemp lotus ring in a solitaire setting |
+| Rings | ds-fx-halo-beaded-ring | Emerald cluster ring on gold beads |
+| Pendants | ds-fx-peacock-coin-pendant | Peacock on a Lakshmi coin |
+| Pendants | ds-fx-chandbali-jhumka-pendant | Chandbali pendant with jhumka drop |
+| Pendants | ds-fx-lotus-halo-pendant | Emerald lotus pendant with pearl drops |
+| Pendants | ds-fx-leaf-bell-pendant | Emerald leaf pendant with temple bells |
+
+Fusion ideas already used (avoid repeating): peacock + kasu, polki + temple coin, mango + diamond line, leaf + chandbali, peacock + jhumka + chandbali, polki + jhumka, kasu coin + bells, solitaire + chandbali + pearls, peacock + polki kada, kasu + twist kada, navratna + flower, lotus + solitaire, halo + gold beads, chandbali + jhumka pendant.
+
+### How the pictures were made (and what did not happen)
+- **Gemini images could not be saved on Day 1.** The request to connect a Downloads folder on Sujan's PC was declined because nobody was there to approve it. No folder was connected, and the cloud workspace cannot reach Google or Canva image hosts, so a generated image had no way into the repo.
+- So the 20 card pictures are **renders of the site's own 3D models**. They are honest pictures of the editable models, and the section's fine print says "renders from our 3D studio". The render script loads the built site in headless Chromium, sends the `bhavani:design` event with each `DESIGN_MAP` config, reads the transparent WebGL canvas, then composites it onto an espresso radial backdrop (#5c442e → #2a1e16 → #1e150f) with light grain and a soft shadow. The mask comes from the render's alpha channel.
+- **The hero was not changed.** It is still `hero-chandbali.jpg` (1100×1500). Its replacement (a fusion piece, e.g. a chandbali × jhumka × kaan-chain with pearls and emerald drops) still needs a Gemini photo. The `<img>` sits in `Hero()` in `Landing.tsx` (`photo('hero-chandbali')`). When it is replaced, keep the 1100×1500 crop and leave the old file in the repo.
+- **Studio limit:** one global stone choice applies to every `stone` part (pearls in `dropBead` keep their own colour). The card names were written to match what the render actually shows.
+
+### For Day 2 / Day 3
+- Before anything else, check whether a folder is connected (`get_device_info.connectedFolders`). If one is, generate the hero in Gemini, and optionally real photos to replace the `ds-fx-*` renders. Keep the same file names, then the cards and the designMap need no change.
+- New fusion designs can go in `FUSION_TEMPLATES`, the `GOLD` array and `DESIGN_MAP` in the same way. Keep 4 per tab (or 8) so the 4-column grid stays full.

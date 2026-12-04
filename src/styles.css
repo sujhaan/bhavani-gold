@@ -557,6 +557,9 @@ button.btn-wa { width: 100%; border: 0; cursor: pointer; }
 .fine-note { color: var(--mute); margin-top: 22px; }
 @media (max-width: 900px) { .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .style-24 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .style-grid { grid-template-columns: minmax(0, 1fr); } }
+.style-grid.fx-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .fx-grid .style-card h3 { font-size: 21px; }
+@media (max-width: 1100px) { .style-grid.fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .style-grid.fx-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* phones: the floating WhatsApp button would sit on top of the studio's options */
 @media (max-width: 900px) { body.in-studio .wa-float { opacity: 0; pointer-events: none; } }
@@ -615,3 +618,5 @@ html, body { overflow-x: clip; }
 .reader-promise svg { color: var(--gold); flex: none; }
 
 body { overflow-x: clip; }
+/* tab rows wrap on phones instead of running off the screen */
+@media (max-width: 600px) { .tabs { display: flex; flex-wrap: wrap; gap: 2px; border-radius: 22px; } .tabs button { padding: 9px 14px; } }

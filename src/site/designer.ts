@@ -23,11 +23,11 @@ export const CHAIN_PENDANTS: { id: string; label: string }[] = [
 type PieceDef = { id: Piece; label: string; styles: string[] };
 export const PIECES: Record<Audience, PieceDef[]> = {
   women: [
-    { id: 'necklace', label: 'Necklace', styles: ['mango-haram', 'kasu-mala', 'gundla-mala', 'pearl-mala', 'nallapusalu', 'dubai-lira-necklace', 'dubai-filigree-collar', 'station-necklace', 'pearl-haram', 'polki-choker', 'floral-choker', 'layered-set', 'mangalsutra'] },
-    { id: 'earrings', label: 'Earrings', styles: ['temple-jhumka', 'chandbali', 'bead-hoops', 'pearl-drop-studs', 'dubai-chandelier', 'lira-earrings', 'evil-eye-earrings', 'polki-studs', 'solitaire-stud', 'huggies', 'drop-earring', 'floral-stud', 'hoop-bali'] },
-    { id: 'bangle', label: 'Bangle', styles: ['peacock-kada', 'polki-kada', 'bead-bangle', 'dubai-coin-bangle', 'dubai-broad-kada', 'stone-bangle', 'open-cuff', 'twisted-bangle', 'plain-kada'] },
-    { id: 'ring', label: 'Ring', styles: ['solitaire', 'halo-ring', 'navratna-ring', 'bead-ring', 'peacock-ring', 'half-eternity', 'stack-rings', 'plain-band'] },
-    { id: 'pendant', label: 'Pendant', styles: ['art-heart', 'art-butterfly', 'art-evil-eye', 'art-hamsa', 'art-rub-star', 'art-arabesque', 'art-lira', 'art-quatrefoil', 'art-bar', 'art-infinity', 'art-moon-star', 'art-flower', 'art-om', 'art-drop', 'art-star', 'art-clover', 'art-leaf', 'art-sunburst', 'peacock-pendant', 'temple-pendant', 'halo-pendant', 'heart-pendant', 'solitaire-drop'] },
+    { id: 'necklace', label: 'Necklace', styles: ['mango-haram', 'kasu-mala', 'gundla-mala', 'pearl-mala', 'nallapusalu', 'dubai-lira-necklace', 'dubai-filigree-collar', 'station-necklace', 'pearl-haram', 'polki-choker', 'floral-choker', 'layered-set', 'mangalsutra', 'fx-peacock-kasu-haram', 'fx-polki-coin-choker', 'fx-mango-diamond-haram', 'fx-leaf-chandbali-necklace'] },
+    { id: 'earrings', label: 'Earrings', styles: ['temple-jhumka', 'chandbali', 'bead-hoops', 'pearl-drop-studs', 'dubai-chandelier', 'lira-earrings', 'evil-eye-earrings', 'polki-studs', 'solitaire-stud', 'huggies', 'drop-earring', 'floral-stud', 'hoop-bali', 'fx-peacock-jhumka-chandbali', 'fx-polki-jhumka-emerald', 'fx-coin-halo-bell-drop', 'fx-diamond-chandbali-pearl'] },
+    { id: 'bangle', label: 'Bangle', styles: ['peacock-kada', 'polki-kada', 'bead-bangle', 'dubai-coin-bangle', 'dubai-broad-kada', 'stone-bangle', 'open-cuff', 'twisted-bangle', 'plain-kada', 'fx-peacock-polki-kada', 'fx-kasu-twist-kada', 'fx-mango-diamond-bangle', 'fx-navratna-flower-kada'] },
+    { id: 'ring', label: 'Ring', styles: ['solitaire', 'halo-ring', 'navratna-ring', 'bead-ring', 'peacock-ring', 'half-eternity', 'stack-rings', 'plain-band', 'fx-peacock-diamond-ring', 'fx-navratna-polki-ring', 'fx-lotus-solitaire-ring', 'fx-halo-beaded-ring'] },
+    { id: 'pendant', label: 'Pendant', styles: ['art-heart', 'art-butterfly', 'art-evil-eye', 'art-hamsa', 'art-rub-star', 'art-arabesque', 'art-lira', 'art-quatrefoil', 'art-bar', 'art-infinity', 'art-moon-star', 'art-flower', 'art-om', 'art-drop', 'art-star', 'art-clover', 'art-leaf', 'art-sunburst', 'peacock-pendant', 'temple-pendant', 'halo-pendant', 'heart-pendant', 'solitaire-drop', 'fx-peacock-coin-pendant', 'fx-chandbali-jhumka-pendant', 'fx-lotus-halo-pendant', 'fx-leaf-bell-pendant'] },
     { id: 'chain', label: 'Chain', styles: ['singapore-chain', 'rope-chain', 'box-chain', 'paperclip-chain', 'snake-chain', 'cable-chain', 'ball-chain', 'figaro-chain'] },
     { id: 'bracelet', label: 'Bracelet', styles: ['tennis-bracelet', 'snake-bracelet', 'bead-bracelet', 'evil-eye-bracelet', 'lira-bracelet', 'charm-bracelet', 'cable-bracelet'] },
   ],
@@ -57,6 +57,8 @@ export const STYLE_NAMES: Record<string, string> = {
   'men-curb-bracelet': 'Cuban', 'men-box-bracelet': 'Box', 'men-rope-bracelet': 'Rope',
   'men-tablet-pendant': 'Tablet', 'men-stone-pendant': 'Stone tablet', 'men-coin-pendant': 'Coin',
   'men-stud': 'Round stud', 'men-square-stud': 'Square stud',
+  // fusion designs (2–3 traditional pieces in one)
+  'fx-peacock-kasu-haram': 'Peacock kasu haram', 'fx-polki-coin-choker': 'Polki coin choker', 'fx-mango-diamond-haram': 'Mango diamond haram', 'fx-leaf-chandbali-necklace': 'Leaf & chandbali', 'fx-peacock-jhumka-chandbali': 'Peacock jhumka chandbali', 'fx-polki-jhumka-emerald': 'Polki jhumka', 'fx-coin-halo-bell-drop': 'Coin, halo & bells', 'fx-diamond-chandbali-pearl': 'Diamond chandbali', 'fx-peacock-polki-kada': 'Peacock polki kada', 'fx-kasu-twist-kada': 'Kasu twist kada', 'fx-mango-diamond-bangle': 'Mango diamond bangle', 'fx-navratna-flower-kada': 'Navratna flowers', 'fx-peacock-diamond-ring': 'Peacock diamond band', 'fx-navratna-polki-ring': 'Navratna twist', 'fx-lotus-solitaire-ring': 'Lotus solitaire', 'fx-halo-beaded-ring': 'Halo on gold beads', 'fx-peacock-coin-pendant': 'Peacock coin', 'fx-chandbali-jhumka-pendant': 'Chandbali jhumka', 'fx-lotus-halo-pendant': 'Lotus halo', 'fx-leaf-bell-pendant': 'Leaf with bells',
 };
 
 export const METAL_CHOICES: { id: MetalChoice; label: string; sub: string; colour: string }[] = [

@@ -402,6 +402,57 @@ function Styles() {
   );
 }
 
+type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Rings' | 'Pendants';
+/** Fusion designs: each joins 2–3 traditional pieces into one new design. Pictures are renders from our 3D studio. */
+const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: string }[] = [
+  { tab: 'Necklaces', img: 'ds-fx-peacock-kasu-haram', name: 'Peacock kasu haram', karat: '22K gold, antique finish', note: 'Kasu coin mala with a peacock pendant, kemp stones and pearl drops.' },
+  { tab: 'Necklaces', img: 'ds-fx-polki-coin-choker', name: 'Polki choker with Lakshmi coin', karat: '22K gold & polki', note: 'Polki flower choker with pearl drops and a temple coin at the centre.' },
+  { tab: 'Necklaces', img: 'ds-fx-mango-diamond-haram', name: 'Mango haram on a diamond line', karat: '22K gold & diamonds', note: 'Mango motifs each set with a diamond, a diamond drop pendant and pearls.' },
+  { tab: 'Necklaces', img: 'ds-fx-leaf-chandbali-necklace', name: 'Emerald leaf necklace with chandbali centre', karat: '22K gold & emeralds', note: 'A line of emerald leaves with a crescent chandbali pendant and pearl fringe.' },
+  { tab: 'Earrings', img: 'ds-fx-peacock-jhumka-chandbali', name: 'Peacock jhumka chandbali', karat: '22K gold & kemp', note: 'Peacock top, chandbali moon, and a pearl-rimmed jhumka bell below.' },
+  { tab: 'Earrings', img: 'ds-fx-polki-jhumka-emerald', name: 'Polki jhumka with emerald drops', karat: '22K gold, polki & emeralds', note: 'Polki flower stud and a temple jhumka with a rim of emerald drops.' },
+  { tab: 'Earrings', img: 'ds-fx-coin-halo-bell-drop', name: 'Kasu coin drops with kemp ring and bells', karat: '22K gold & kemp', note: 'Hook earrings: a temple coin ringed with kemp stones and ghungroo bells.' },
+  { tab: 'Earrings', img: 'ds-fx-diamond-chandbali-pearl', name: 'Diamond chandbali with pearl fringe', karat: '18K gold & diamonds', note: 'Solitaire stud top, diamond-lined chandbali moon and a pearl fringe.' },
+  { tab: 'Bangles', img: 'ds-fx-peacock-polki-kada', name: 'Peacock polki kada', karat: '22K gold & polki', note: 'Broad kada set with polki all round and a peacock at the front.' },
+  { tab: 'Bangles', img: 'ds-fx-kasu-twist-kada', name: 'Kasu coin twisted kada', karat: '22K gold, antique finish', note: 'Rope-twist kada carrying a ring of small temple coins.' },
+  { tab: 'Bangles', img: 'ds-fx-mango-diamond-bangle', name: 'Mango bangle with diamond line', karat: '18K gold & diamonds', note: 'Mango motifs all round, each set with a diamond.' },
+  { tab: 'Bangles', img: 'ds-fx-navratna-flower-kada', name: 'Navratna flower kada', karat: '22K gold & navratna', note: 'Flowers of nine stones all round the kada, a big ruby at the front.' },
+  { tab: 'Rings', img: 'ds-fx-peacock-diamond-ring', name: 'Peacock ring on a diamond band', karat: '22K gold & diamonds', note: 'A peacock with ruby eyes on a band set with diamonds.' },
+  { tab: 'Rings', img: 'ds-fx-navratna-polki-ring', name: 'Navratna ring on a twisted band', karat: '22K gold & navratna', note: 'A flower of nine stones with a ruby centre, on a rope-twist band.' },
+  { tab: 'Rings', img: 'ds-fx-lotus-solitaire-ring', name: 'Kemp lotus ring in a solitaire setting', karat: '22K gold & kemp', note: 'A raised kemp stone in six prongs, inside a lotus of red and green kemp petals.' },
+  { tab: 'Rings', img: 'ds-fx-halo-beaded-ring', name: 'Emerald cluster ring on gold beads', karat: '22K gold & emeralds', note: 'An oval emerald ringed by small emeralds, on a band of temple gold beads.' },
+  { tab: 'Pendants', img: 'ds-fx-peacock-coin-pendant', name: 'Peacock on a Lakshmi coin', karat: '22K gold, antique finish', note: 'Temple coin carrying a small peacock, with kemp stones and pearl drops.' },
+  { tab: 'Pendants', img: 'ds-fx-chandbali-jhumka-pendant', name: 'Chandbali pendant with jhumka drop', karat: '22K gold & kemp', note: 'A kemp-set chandbali crescent with a small jhumka bell below.' },
+  { tab: 'Pendants', img: 'ds-fx-lotus-halo-pendant', name: 'Emerald lotus pendant with pearl drops', karat: '18K gold & emeralds', note: 'Flower pendant with an emerald cluster at the centre and pearl drops.' },
+  { tab: 'Pendants', img: 'ds-fx-leaf-bell-pendant', name: 'Emerald leaf pendant with temple bells', karat: '22K gold & emeralds', note: 'Leaf pendant with a pear emerald, a line of small emeralds and ghungroo bells.' },
+];
+
+function GoldJewellery() {
+  const [tab, setTab] = useState<GoldTab>('Necklaces');
+  const list = GOLD.filter((x) => x.tab === tab);
+  return (
+    <section className="styles-sec" id="gold-jewellery">
+      <div className="sec-head row-head" data-reveal>
+        <div><p className="kicker gold">Gold jewellery · fusion designs</p><h2 className="h2">Two or three classics,<br /><em>joined into one piece.</em></h2></div>
+        <p className="lead">Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Open any one in the 3D studio and change it.</p>
+      </div>
+      <div className="tabs dark" data-reveal>{(['Necklaces', 'Earrings', 'Bangles', 'Rings', 'Pendants'] as const).map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</div>
+      <div className="style-grid fx-grid">
+        {list.map((x) => (
+          <article key={x.img} className="style-card in">
+            <div className="style-img"><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></div>
+            <p className="mono">{x.karat}</p>
+            <h3>{x.name}</h3>
+            <p>{x.note}</p>
+            <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={wa(`Hello Bhavani Gold, I like the ${x.name} (${x.karat}) on your website. Please share weight and price.`)} target="_blank" rel="noreferrer">Ask price</a></div>
+          </article>
+        ))}
+      </div>
+      <p className="small fine-note">These pictures are renders from our 3D studio, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.</p>
+    </section>
+  );
+}
+
 /** Column spans so the gallery grid never ends with an empty hole (4 columns on desktop, 2 on phones). */
 function gallerySpan(n: number, i: number): React.CSSProperties {
   const big = n >= 6;
@@ -608,6 +659,7 @@ export default function Landing() {
       <Gold />
       <Creations />
       <Styles />
+      <GoldJewellery />
       <Story />
       <Why />
       <Process />
