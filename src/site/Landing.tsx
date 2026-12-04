@@ -265,12 +265,12 @@ function Gold() {
       </div>
       <div className="bull-media" data-reveal>
         <figure><img src={photo('bullion-banner')} alt="Gold biscuits and coins from 1 g to 100 g" loading="lazy" /></figure>
-        <figure><img src={photo('real-bars')} alt="Al Etihad 100 g gold biscuits, 999.0 purity, at Bhavani Gold" loading="lazy" /><figcaption>From our counter · Al Etihad 100 g · 999.0</figcaption></figure>
+        <figure><img src={photo('real-bars')} alt="Al Etihad 100 g gold biscuits, 999.0 purity" loading="lazy" /><figcaption>Al Etihad 100 g · 999.0 · picture redone in HD</figcaption></figure>
       </div>
       <div className="counter-strip" data-reveal>
         <p className="kicker gold">From our counter · this week</p>
         <div className="cs-row">
-          {([['stock-b', 'SAM Precious Metals · 100 g · 999.0'], ['stock-a', 'SAM and Emirates Gold · 100 g each'], ['stock-c', 'Emirates Gold · 100 g · with certificate'], ['stock-d', 'Every bar comes with its certificate']] as const).map(([id, cap]) => (
+          {([['stock-e', 'Heraeus · 100 g · 999.9'], ['stock-f', 'MMTC-PAMP · 100 g · 999.0 · with certificate'], ['stock-b', 'SAM Precious Metals · 100 g · 999.0'], ['stock-a', 'SAM and Emirates Gold · 100 g each'], ['stock-c', 'Emirates Gold · 100 g · with certificate'], ['stock-g', 'Siri Gold · 1 g · 999'], ['stock-d', 'Every bar comes with its certificate']] as const).map(([id, cap]) => (
             <figure key={id}><img src={photo(id)} alt={cap} loading="lazy" style={id === 'stock-c' ? { objectPosition: '18% center' } : undefined} /><figcaption>{cap}</figcaption></figure>
           ))}
         </div>
@@ -415,7 +415,7 @@ function Styles() {
           ))}
         </div>
         <div className="style-24" data-reveal>
-          <figure><img src={photo('real-bars')} alt="24K 999 gold biscuits" loading="lazy" /><figcaption>From our counter · 100 g · 999.0</figcaption></figure>
+          <figure><img src={photo('real-bars')} alt="24K 999 gold biscuits" loading="lazy" /><figcaption>Al Etihad 100 g · 999.0 · picture redone in HD</figcaption></figure>
           <div><h3>24K is pure gold: 99.9%.</h3><p>It is soft, so most families buy 24K as biscuits and coins and keep it as savings. We sell 24K 999 biscuits of 100 g and 50 g, and small coins. For jewellery, 22K and 18K are stronger for daily wear.</p>
             <a className="pill gold" href="#gold">See biscuits & coins <Icon name="arrow" /></a></div>
         </div>

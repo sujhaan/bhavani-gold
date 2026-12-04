@@ -73,5 +73,9 @@ export const GALLERY: { id: string; cat: GalleryCat; title: string }[] = [
   { id: 'ai-swan-pendant', cat: 'Pendants', title: 'Swan pair pendant with pearls' },
   { id: 'px-pendant', cat: 'Pendants', title: 'Sun pendant with ruby drop' },
   { id: 'px-choker-set', cat: 'Sets', title: 'Bridal choker set' },
+  { id: 'ai-polki-choker-set', cat: 'Sets', title: 'Polki choker set with emeralds' },
+  { id: 'ai-temple-choker-set', cat: 'Sets', title: 'Temple choker set, Lakshmi & kemp' },
   { id: 'px-bridal-set', cat: 'Sets', title: 'Wedding set with long haram' },
+  { id: 'ai-lakshmi-wedding-set', cat: 'Sets', title: 'Lakshmi wedding set with vaddanam' },
+  { id: 'ai-nakshi-wedding-set', cat: 'Sets', title: 'Nakshi peacock wedding set' },
 ];

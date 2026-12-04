@@ -579,11 +579,12 @@ html, body { overflow-x: clip; }
 /* real bars from the counter */
 .counter-strip { margin: 34px 0 10px; }
 .counter-strip .kicker { margin-bottom: 14px; }
-.cs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cs-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 42px) / 4); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.cs-row figure { scroll-snap-align: start; }
 .cs-row figure { margin: 0; border-radius: 18px; overflow: hidden; background: #1e150f; border: 1px solid var(--line); }
 .cs-row img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
 .cs-row figcaption { font: 500 12px var(--sans); color: var(--stone); padding: 10px 12px 12px; }
-@media (max-width: 900px) { .cs-row { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; } .cs-row figure { scroll-snap-align: start; } }
+@media (max-width: 900px) { .cs-row { grid-auto-columns: 72%; } }
 /* the design picture a customer started from, beside its 3D model */
 .dz-ref { position: absolute; z-index: 4; left: 16px; bottom: 96px; display: flex; gap: 10px; align-items: center; padding: 8px 34px 8px 8px; border-radius: 16px; background: rgba(20,14,10,.78); backdrop-filter: blur(10px); border: 1px solid var(--line-2); max-width: 300px; }
 .dz-ref img { width: 64px; height: 48px; object-fit: cover; border-radius: 10px; }

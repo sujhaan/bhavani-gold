@@ -75,6 +75,10 @@ export const DESIGN_MAP: Record<string, Start> = {
   'ai-drops-emerald-leaf': { audience: W, piece: 'earrings', style: 'dubai-chandelier', metal: '22k-yellow', stone: 'emerald' },
   'ai-peacock-pendant': { audience: W, piece: 'pendant', style: 'halo-pendant', metal: '22k-yellow', stone: 'emerald', addon: 'chain:rope' },
   'ai-swan-pendant': { audience: W, piece: 'pendant', style: 'solitaire-drop', metal: '22k-yellow', stone: 'ruby', addon: 'chain:rope' },
+  'ai-polki-choker-set': { audience: W, piece: 'necklace', style: 'polki-choker', metal: '22k-yellow', stone: 'emerald' },
+  'ai-temple-choker-set': { audience: W, piece: 'necklace', style: 'polki-choker', metal: '22k-yellow', stone: 'kemp' },
+  'ai-lakshmi-wedding-set': { audience: W, piece: 'necklace', style: 'kasu-mala', metal: '22k-yellow', stone: 'kemp', size: 4 },
+  'ai-nakshi-wedding-set': { audience: W, piece: 'necklace', style: 'mango-haram', metal: '22k-yellow', stone: 'emerald', size: 4 },
   'px-choker-set': { audience: W, piece: 'necklace', style: 'polki-choker', metal: '22k-yellow', stone: 'kemp' },
   'px-bridal-set': { audience: W, piece: 'necklace', style: 'mango-haram', metal: '22k-yellow', stone: 'kemp', size: 4 },
 };
