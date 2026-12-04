@@ -81,3 +81,16 @@ Fusion ideas already used (avoid repeating): peacock + kasu, polki + temple coin
 ### For Day 2
 - **Gold biscuits are already done; do not make more biscuit pictures.** Day 2 should focus on coins (Lakshmi coin, floral coin, plain 999 coin), gift boxes, silver items and the category tabs.
 - Still left in "Pick a look": px-chandbali, px-choker-set and px-bridal-set have props (stand, red plate, box). Sujan has not decided whether to keep, remove or redo them, so leave them.
+
+## Late evening of 2026-12-04
+- **Diamonds tab is back to the original light pictures. Do NOT restyle the Diamonds, Beads or Rose gold tabs.**
+- Counter strip ("From our counter") now has 7 real photos from Sujan and scrolls sideways:
+  - Heraeus 100 g (stock-e)
+  - MMTC-PAMP 100 g with certificate (stock-f)
+  - Siri Gold 1 g (stock-g)
+  - the earlier SAM/Emirates photos
+  
+  Serials and certificate numbers are blurred.
+- real-bars.jpg is now a Gemini HD recreation of the Al Etihad 100 g bars. Its caption says "picture redone in HD".
+- Sets: px-choker-set and px-bridal-set were replaced with Gemini pictures. Four new sets were added: ai-polki-choker-set, ai-temple-choker-set, ai-lakshmi-wedding-set, ai-nakshi-wedding-set.
+- "Pick a look" now has 25 items.
