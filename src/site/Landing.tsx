@@ -265,7 +265,7 @@ function Gold() {
       </div>
       <div className="bull-media" data-reveal>
         <figure><img src={photo('bullion-banner')} alt="Gold biscuits and coins from 1 g to 100 g" loading="lazy" /></figure>
-        <figure><img src={photo('real-bars')} alt="Al Etihad 100 g gold biscuits, 999.0 purity" loading="lazy" /><figcaption>Al Etihad 100 g · 999.0 · picture redone in HD</figcaption></figure>
+        <figure><img src={photo('real-bars')} alt="Al Etihad 100 g gold biscuits, 999.0 purity" loading="lazy" /><figcaption>Al Etihad 100 g · 999.0 · from our counter</figcaption></figure>
       </div>
       <div className="counter-strip" data-reveal>
         <p className="kicker gold">From our counter · this week</p>
@@ -415,7 +415,7 @@ function Styles() {
           ))}
         </div>
         <div className="style-24" data-reveal>
-          <figure><img src={photo('real-bars')} alt="24K 999 gold biscuits" loading="lazy" /><figcaption>Al Etihad 100 g · 999.0 · picture redone in HD</figcaption></figure>
+          <figure><img src={photo('real-bars')} alt="24K 999 gold biscuits" loading="lazy" /><figcaption>Al Etihad 100 g · 999.0 · from our counter</figcaption></figure>
           <div><h3>24K is pure gold: 99.9%.</h3><p>It is soft, so most families buy 24K as biscuits and coins and keep it as savings. We sell 24K 999 biscuits of 100 g and 50 g, and small coins. For jewellery, 22K and 18K are stronger for daily wear.</p>
             <a className="pill gold" href="#gold">See biscuits & coins <Icon name="arrow" /></a></div>
         </div>
@@ -438,7 +438,7 @@ function Styles() {
   );
 }
 
-type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Rings' | 'Pendants';
+type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Bracelets' | 'Rings' | 'Pendants';
 /** Fusion designs: each joins 2–3 traditional pieces into one new design. Pictures are design photos made with Gemini (Day 1 re-run); the 3D studio opens the matching template. */
 const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: string }[] = [
   { tab: 'Necklaces', img: 'ds-fx-peacock-kasu-haram', name: 'Peacock kasu haram', karat: '22K gold, antique finish', note: 'Kasu coin mala with a peacock pendant, kemp stones and pearl drops.' },
@@ -457,6 +457,14 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Rings', img: 'ds-fx-navratna-polki-ring', name: 'Navratna ring on a twisted band', karat: '22K gold & navratna', note: 'A flower of nine stones with a ruby centre, on a rope-twist band.' },
   { tab: 'Rings', img: 'ds-fx-lotus-solitaire-ring', name: 'Kemp lotus ring in a solitaire setting', karat: '22K gold & kemp', note: 'A raised kemp stone in six prongs, inside a lotus of red and green kemp petals.' },
   { tab: 'Rings', img: 'ds-fx-halo-beaded-ring', name: 'Emerald cluster ring on gold beads', karat: '22K gold & emeralds', note: 'An oval emerald ringed by small emeralds, on a band of temple gold beads.' },
+  { tab: 'Bracelets', img: 'ds-br-cuban-men', name: 'Men’s Cuban curb bracelet', karat: '22K gold · for men', note: 'Thick interlocking curb links with a strong box clasp.' },
+  { tab: 'Bracelets', img: 'ds-br-om-box-men', name: 'Men’s box-link bracelet with Om', karat: '22K gold · for men', note: 'Square box links with a raised Om plaque at the centre.' },
+  { tab: 'Bracelets', img: 'ds-br-nawabi-rope-men', name: 'Men’s Nawabi rope bracelet', karat: '22K gold · for men', note: 'Three twisted rope strands joined by lion-head caps.' },
+  { tab: 'Bracelets', img: 'ds-br-rudraksha-men', name: 'Men’s rudraksha bead bracelet', karat: '22K gold · for men', note: 'Textured gold rudraksha beads with an Om charm.' },
+  { tab: 'Bracelets', img: 'ds-br-ruby-flower', name: 'Ruby flower link bracelet', karat: '22K gold & rubies · for women', note: 'Small gold flowers linked together, each with a ruby centre.' },
+  { tab: 'Bracelets', img: 'ds-br-lakshmi-coin', name: 'Lakshmi coin temple bracelet', karat: '22K gold & kemp · for women', note: 'Linked Lakshmi coins edged with kemp stones and gold bead drops.' },
+  { tab: 'Bracelets', img: 'ds-br-pearl-heart', name: 'Pearl and gold bead bracelet', karat: '22K gold & pearls · for girls', note: 'Pearls and filigree beads with a heart charm and an emerald drop.' },
+  { tab: 'Bracelets', img: 'ds-br-dubai-filigree', name: 'Dubai filigree bracelet', karat: '22K gold · for women', note: 'A lacy filigree band with tiny gold leaf and bead drops.' },
   { tab: 'Pendants', img: 'ds-fx-peacock-coin-pendant', name: 'Peacock on a Lakshmi coin', karat: '22K gold, antique finish', note: 'Temple coin carrying a small peacock, with kemp stones and pearl drops.' },
   { tab: 'Pendants', img: 'ds-fx-chandbali-jhumka-pendant', name: 'Chandbali pendant with jhumka drop', karat: '22K gold & kemp', note: 'A kemp-set chandbali crescent with a small jhumka bell below.' },
   { tab: 'Pendants', img: 'ds-fx-lotus-halo-pendant', name: 'Emerald lotus pendant with pearl drops', karat: '18K gold & emeralds', note: 'Flower pendant with an emerald cluster at the centre and pearl drops.' },
@@ -500,7 +508,7 @@ const SILVER_ITEMS: Item[] = [
   { tab: 'Gifts', img: 'ds-sv-gift-tray', name: 'Engraved serving tray', karat: 'Silver · 925', note: 'A paisley-bordered tray with a small dry-fruit bowl.' },
 ];
 const CATS: { id: Cat; label: string; tabs: string[]; items: Item[]; kicker: string; h: [string, string]; lead: string; fine: string }[] = [
-  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Rings', 'Pendants'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
+  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
     lead: 'Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Open any one in the 3D studio and change it.',
     fine: 'Design pictures, shown for ideas. Tap “Change this design” to edit each one in 3D. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.' },
   { id: 'bullion', label: 'Gold bars & coins', tabs: ['Bars', 'Coins', 'Gift boxes'], items: BULLION_ITEMS, kicker: 'Gold bars & coins · 24K', h: ['Biscuits, coins', 'and gift boxes.'],
