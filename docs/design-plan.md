@@ -120,3 +120,8 @@ Fusion ideas already used (avoid repeating): peacock + kasu, polki + temple coin
 ### For Day 3
 - Do not redo the 28 Day 2 pictures or the category switcher. New categories can be added to `CATS` in `Landing.tsx`; keep 4 (or 8) cards per tab.
 - Gift boxes and silver items are designs, not stock. If Sujan sends real photos of what he stocks, swap them in under the same file names.
+
+## 2026-12-05 afternoon (chat)
+- Gold jewellery now has a Bracelets tab with 8 cards (ds-br-*): 4 for men (Cuban, Om box, Nawabi rope, rudraksha) and 4 for women/girls (ruby flower, Lakshmi coin, pearl heart, Dubai filigree). Each has a designMap entry.
+- stock-e (Heraeus, fingers removed) and stock-g (Siri 1 g) are now shown on the espresso background.
+- real-bars has natural grain; its caption is "Al Etihad 100 g · 999.0 · from our counter" (Sujan asked for this).
