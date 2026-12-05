@@ -81,4 +81,12 @@ export const DESIGN_MAP: Record<string, Start> = {
   'ai-nakshi-wedding-set': { audience: W, piece: 'necklace', style: 'mango-haram', metal: '22k-yellow', stone: 'emerald', size: 4 },
   'px-choker-set': { audience: W, piece: 'necklace', style: 'polki-choker', metal: '22k-yellow', stone: 'kemp' },
   'px-bridal-set': { audience: W, piece: 'necklace', style: 'mango-haram', metal: '22k-yellow', stone: 'kemp', size: 4 },
+  // silver jewellery (Day 2): shown in white metal in the studio, the closest look to silver; tell us "silver" when you send it
+  'ds-sv-pattilu-ghungroo': { audience: W, piece: 'bracelet', style: 'cable-bracelet', metal: '18k-white', stone: 'none', addon: 'bells', size: 4 },
+  'ds-sv-pattilu-flower': { audience: W, piece: 'bracelet', style: 'charm-bracelet', metal: '18k-white', stone: 'none', addon: 'flowers', size: 4 },
+  'ds-sv-pattilu-heavy': { audience: W, piece: 'bracelet', style: 'charm-bracelet', metal: '18k-white', finish: 'antique', stone: 'none', addon: 'bells', size: 4 },
+  'ds-sv-pattilu-bead': { audience: W, piece: 'bracelet', style: 'bead-bracelet', metal: '18k-white', stone: 'none', addon: 'hearts', size: 4 },
+  'ds-sv-kada-plain': { audience: 'men', piece: 'bangle', style: 'men-kada', metal: '18k-white', stone: 'none' },
+  'ds-sv-kada-twist': { audience: 'men', piece: 'bangle', style: 'men-kada-twist', metal: '18k-white', stone: 'none' },
+  'ds-sv-kada-oxidised': { audience: W, piece: 'bangle', style: 'open-cuff', metal: '18k-white', finish: 'antique', stone: 'none' },
 };

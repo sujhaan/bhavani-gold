@@ -94,3 +94,29 @@ Fusion ideas already used (avoid repeating): peacock + kasu, polki + temple coin
 - real-bars.jpg is now a Gemini HD recreation of the Al Etihad 100 g bars. Its caption says "picture redone in HD".
 - Sets: px-choker-set and px-bridal-set were replaced with Gemini pictures. Four new sets were added: ai-polki-choker-set, ai-temple-choker-set, ai-lakshmi-wedding-set, ai-nakshi-wedding-set.
 - "Pick a look" now has 25 items.
+
+## Day 2 (2026-12-05): gold bars & coins, silver, category switcher
+
+### What was added
+- **Category switcher** (`Collections()` in `src/site/Landing.tsx`, section `#collections`; the old `#gold-jewellery` anchor still works). It replaces `GoldJewellery()` in the page and has three categories, each with its own sub-tabs (`.tabs.dark.scroll-tabs`) and 4 cards per tab, so the 4-column `fx-grid` never has a hole:
+  - **Gold jewellery** (20): the Day 1 `GOLD` array, unchanged.
+  - **Gold bars & coins** (12): Bars (the existing bar-100/50/20/10 photos, shown whole with `.style-img.tall`), Coins (4 new), Gift boxes (4 new). Data: `BULLION_ITEMS`.
+  - **Silver** (20): Bars & coins, Pooja items, Anklets, Kada & bracelets, Gifts (4 new each). Data: `SILVER_ITEMS`.
+  - Category buttons are `.cat-switch` (pill row with counts, scrolls sideways on phones; sub-tabs also scroll sideways instead of wrapping). Nav has a new "Collections" link.
+  - "Change this design" only shows when the image id is in `DESIGN_MAP`; the ItemViewer hides it too (`noEdit`). Bullion and silver cards say "Ask today’s rate".
+- **28 new Gemini pictures** `public/photos/ds-<id>.jpg` (1050×700) with `cut-ds-<id>.png` masks:
+  - Coins: coin-lakshmi, coin-plain (only "999"), coin-floral, coin-ganesha-set.
+  - Gift boxes: gift-bar-box ("999.9 FINE GOLD"), gift-coin-box, gift-wood-set (bar with a lotus only, no text), gift-pouch-coins.
+  - Silver: sv-bar ("100 g 999 FINE SILVER"), sv-brick ("1 kg 999 FINE SILVER"), sv-coin-lakshmi, sv-coin-stack, sv-diya, sv-kalash, sv-pooja-plate, sv-panchapatra, sv-pattilu-ghungroo, sv-pattilu-flower, sv-pattilu-heavy, sv-pattilu-bead, sv-kada-plain, sv-kada-twist, sv-kada-oxidised, sv-baby-bangles, sv-gift-ganesha, sv-gift-glass-set, sv-gift-kumkum, sv-gift-tray.
+  - No real refiner brands, serials or QR codes. The first wood-box picture had a wrong "959.9" stamp and was regenerated without text.
+- **7 new `DESIGN_MAP` entries** (silver anklets → bracelet templates at the largest size with bells/flowers/hearts; plain and twisted kada → men's kada; oxidised cuff → open cuff, antique). The studio has no silver metal, so they open in 18K white; the fine note says so. Coins, bars, pooja items, gifts and baby bangles have no close template, so they have no 3D button.
+- Copy rules followed: silver and coin/gift designs are described as "we can make or source on order — ask us on WhatsApp"; no prices.
+
+### Method notes
+- Gemini in the built-in browser, one chat. A page helper `__gen(tag, prompt)` sends the prompt, waits for the new image (about 15 s each) and returns `BEGIN<tag>data:...END<tag>` in the same call; `extract.py` decodes every tagged image from the saved tool-result files. A shared prompt suffix kept the espresso velvet + warm spotlight look (silver used "bright polished sterling silver" in the suffix).
+- Gemini's sparkle sits at about (1133, 732) in a 1264×848 image. Remove it by masking pixels brighter than the box median + 14 in a 100 px box there, then inpaint. A median-blur background estimate does NOT work (the star is wider than the kernel).
+- Masks: Canny edges → close → filled contours as GrabCut seeds, on a half-size image. Rings/kadas come out filled (no hole); fine for the editor.
+
+### For Day 3
+- Do not redo the 28 Day 2 pictures or the category switcher. New categories can be added to `CATS` in `Landing.tsx`; keep 4 (or 8) cards per tab.
+- Gift boxes and silver items are designs, not stock. If Sujan sends real photos of what he stocks, swap them in under the same file names.

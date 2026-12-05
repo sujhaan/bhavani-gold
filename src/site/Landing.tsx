@@ -24,7 +24,7 @@ const designCode = (id: string) => 'BG-' + id.replace(/^ds-/, '').replace(/^real
 /** WhatsApp message for "Ask price": names the piece, its design code and a link to its picture, and asks for grams and price. */
 const askPrice = (id: string, name: string, karat?: string) => wa(
   `Hello Bhavani Gold, I would like this design from your website:\n\n*${name}*${karat ? ` (${karat})` : ''}\nDesign code: ${designCode(id)}\nPicture: ${photoLink(id)}\n\nPlease tell me how many grams it will take and the exact price to make it.`);
-type ViewItem = { id: string; name: string; karat?: string; note?: string; mask?: string };
+type ViewItem = { id: string; name: string; karat?: string; note?: string; mask?: string; noEdit?: boolean };
 const openView = (v: ViewItem) => window.dispatchEvent(new CustomEvent('bhavani:view', { detail: v }));
 
 type Rates = { gold24: number | null; gold22: number | null; silver: number | null; updatedAt: string };
@@ -162,7 +162,7 @@ function Header() {
     <header className="hdr">
       <a href="#top" className="logo">BHAVANI<small>Gold · Vijayawada</small></a>
       <nav className="links">
-        <a href="#design">Design in 3D</a><a href="#gold">24K gold</a><a href="#creations">Our work</a><a href="#styles">New styles</a><a href="#story">Our story</a><a href="#journal">Journal</a><a href="#visit">Visit</a>
+        <a href="#design">Design in 3D</a><a href="#gold">24K gold</a><a href="#creations">Our work</a><a href="#collections">Collections</a><a href="#styles">New styles</a><a href="#story">Our story</a><a href="#journal">Journal</a><a href="#visit">Visit</a>
       </nav>
       <a className="pill gold hide-s" href={wa('Hello Bhavani Gold!')} target="_blank" rel="noreferrer"><Icon name="wa" /> WhatsApp</a>
       <button className="menu-btn" onClick={toggle} aria-label="Menu"><span /><span /></button>
@@ -463,28 +463,87 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Pendants', img: 'ds-fx-leaf-bell-pendant', name: 'Emerald leaf pendant with temple bells', karat: '22K gold & emeralds', note: 'Leaf pendant with a pear emerald, a line of small emeralds and ghungroo bells.' },
 ];
 
-function GoldJewellery() {
-  const [tab, setTab] = useState<GoldTab>('Necklaces');
-  const list = GOLD.filter((x) => x.tab === tab);
+type Cat = 'gold' | 'bullion' | 'silver';
+type Item = { tab: string; img: string; name: string; karat: string; note: string; tall?: boolean };
+/** Day 2: gold bars & coins and silver. Pictures made with Gemini; shown as designs we can make or source on order. */
+const BULLION_ITEMS: Item[] = [
+  ...BARS24.map((x) => ({ tab: 'Bars', img: x.img, name: x.name, karat: x.karat, note: x.note, tall: true })),
+  { tab: 'Coins', img: 'ds-coin-lakshmi', name: 'Lakshmi coin', karat: '24K · 999', note: 'Goddess Lakshmi on a lotus with two elephants, beaded rim.' },
+  { tab: 'Coins', img: 'ds-coin-plain', name: 'Plain 999 coin', karat: '24K · 999', note: 'A mirror-polished coin with only the purity stamp.' },
+  { tab: 'Coins', img: 'ds-coin-floral', name: 'Floral border coin', karat: '24K · 999', note: 'A lotus at the centre and a carved border of petals and vines.' },
+  { tab: 'Coins', img: 'ds-coin-ganesha-set', name: 'Ganesha, kalash & lotus coins', karat: '24K · 999', note: 'Three small coins for pooja, festivals and return gifts.' },
+  { tab: 'Gift boxes', img: 'ds-gift-bar-box', name: 'Bar in a velvet gift box', karat: '24K · 999.9', note: 'A small minted bar in a maroon velvet box.' },
+  { tab: 'Gift boxes', img: 'ds-gift-coin-box', name: 'Lakshmi coin gift box', karat: '24K · 999', note: 'One coin in a round silk-lined box, ready for Diwali or a housewarming.' },
+  { tab: 'Gift boxes', img: 'ds-gift-wood-set', name: 'Bar & coin wooden box', karat: '24K · 999.9', note: 'A small bar and a lotus coin side by side in a rosewood box.' },
+  { tab: 'Gift boxes', img: 'ds-gift-pouch-coins', name: 'Coins in a silk potli', karat: '24K · 999', note: 'Small coins in a red brocade pouch for weddings and naming days.' },
+];
+const SILVER_ITEMS: Item[] = [
+  { tab: 'Bars & coins', img: 'ds-sv-bar', name: 'Minted silver bar', karat: 'Silver · 999', note: 'A flat minted bar with a lotus and a plain purity stamp.' },
+  { tab: 'Bars & coins', img: 'ds-sv-brick', name: 'Cast silver brick', karat: 'Silver · 999', note: 'A thick poured brick, the way silver is kept as savings.' },
+  { tab: 'Bars & coins', img: 'ds-sv-coin-lakshmi', name: 'Silver Lakshmi coin', karat: 'Silver · 999', note: 'Lakshmi on a lotus with elephants; a common Dhanteras gift.' },
+  { tab: 'Bars & coins', img: 'ds-sv-coin-stack', name: 'Silver lotus coins', karat: 'Silver · 999', note: 'Plain-edged coins with a lotus and floral border.' },
+  { tab: 'Pooja items', img: 'ds-sv-diya', name: 'Silver lotus diya', karat: 'Silver · 925 / 999', note: 'A diya with a lotus-petal bowl on an engraved stand.' },
+  { tab: 'Pooja items', img: 'ds-sv-kalash', name: 'Silver kalash', karat: 'Silver · 925 / 999', note: 'Engraved kalash with silver mango leaves and coconut.' },
+  { tab: 'Pooja items', img: 'ds-sv-pooja-plate', name: 'Pooja thali set', karat: 'Silver · 925 / 999', note: 'Engraved plate with a diya, kumkum bowl and bell.' },
+  { tab: 'Pooja items', img: 'ds-sv-panchapatra', name: 'Panchapatra & bell', karat: 'Silver · 925 / 999', note: 'Water tumbler, uddharini spoon and a Nandi bell.' },
+  { tab: 'Anklets', img: 'ds-sv-pattilu-ghungroo', name: 'Ghungroo pattilu', karat: 'Silver · 925', note: 'Flexible chain anklets with small bells all round.' },
+  { tab: 'Anklets', img: 'ds-sv-pattilu-flower', name: 'Flower pattilu', karat: 'Silver · 925', note: 'Linked flowers, each with a small drop below.' },
+  { tab: 'Anklets', img: 'ds-sv-pattilu-heavy', name: 'Bridal pattilu', karat: 'Silver · 925', note: 'A broad engraved band with a fringe of bells.' },
+  { tab: 'Anklets', img: 'ds-sv-pattilu-bead', name: 'Bead chain anklets', karat: 'Silver · 925', note: 'A fine chain with silver beads and a small heart charm.' },
+  { tab: 'Kada & bracelets', img: 'ds-sv-kada-plain', name: 'Plain silver kada', karat: 'Silver · 925', note: 'A heavy, rounded kada for daily wear.' },
+  { tab: 'Kada & bracelets', img: 'ds-sv-kada-twist', name: 'Twisted silver kada', karat: 'Silver · 925', note: 'Two rope strands twisted into one kada.' },
+  { tab: 'Kada & bracelets', img: 'ds-sv-kada-oxidised', name: 'Oxidised elephant cuff', karat: 'Silver · 925, oxidised', note: 'Elephants and lotus in dark and bright silver, open at the back.' },
+  { tab: 'Kada & bracelets', img: 'ds-sv-baby-bangles', name: 'Baby bangles with bells', karat: 'Silver · 925', note: 'Small kadiyalu with ghungroo and a black bead, for a naming day.' },
+  { tab: 'Gifts', img: 'ds-sv-gift-ganesha', name: 'Silver Ganesha idol', karat: 'Silver · 925 / 999', note: 'Ganesha seated on a lotus, a housewarming favourite.' },
+  { tab: 'Gifts', img: 'ds-sv-gift-glass-set', name: 'Tumblers & bowl set', karat: 'Silver · 925', note: 'Two engraved tumblers and a small bowl, a return-gift set.' },
+  { tab: 'Gifts', img: 'ds-sv-gift-kumkum', name: 'Peacock kumkum box', karat: 'Silver · 925', note: 'Kumkum and haldi box shaped like a peacock.' },
+  { tab: 'Gifts', img: 'ds-sv-gift-tray', name: 'Engraved serving tray', karat: 'Silver · 925', note: 'A paisley-bordered tray with a small dry-fruit bowl.' },
+];
+const CATS: { id: Cat; label: string; tabs: string[]; items: Item[]; kicker: string; h: [string, string]; lead: string; fine: string }[] = [
+  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Rings', 'Pendants'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
+    lead: 'Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Open any one in the 3D studio and change it.',
+    fine: 'Design pictures, shown for ideas. Tap “Change this design” to edit each one in 3D. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.' },
+  { id: 'bullion', label: 'Gold bars & coins', tabs: ['Bars', 'Coins', 'Gift boxes'], items: BULLION_ITEMS, kicker: 'Gold bars & coins · 24K', h: ['Biscuits, coins', 'and gift boxes.'],
+    lead: 'We sell 24K 999 biscuits of 100 g and 50 g, and small coins. Coin designs and gift packing below are ideas we can make or source on order; ask us on WhatsApp.',
+    fine: 'Pictures are illustrations, not our stock. Ask us for today’s rate and which coin designs are available.' },
+  { id: 'silver', label: 'Silver', tabs: ['Bars & coins', 'Pooja items', 'Anklets', 'Kada & bracelets', 'Gifts'], items: SILVER_ITEMS, kicker: 'Silver · on order', h: ['Silver bars, pooja items,', 'pattilu and gifts.'],
+    lead: 'Silver designs we can make or source on order. Like one? Ask us on WhatsApp; anklets and kadas also open in the 3D studio.',
+    fine: 'Design pictures, shown for ideas; we can make or source these on order — ask us on WhatsApp. The 3D studio shows silver pieces in white metal. Ask us for today’s rate.' },
+];
+
+function Collections() {
+  const [cat, setCat] = useState<Cat>('gold');
+  const c = CATS.find((x) => x.id === cat)!;
+  const [tabs, setTabs] = useState<Record<Cat, string>>({ gold: 'Necklaces', bullion: 'Bars', silver: 'Bars & coins' });
+  const tab = tabs[cat];
+  const list = c.items.filter((x) => x.tab === tab);
   return (
-    <section className="styles-sec" id="gold-jewellery">
-      <div className="sec-head row-head" data-reveal>
-        <div><p className="kicker gold">Gold jewellery · fusion designs</p><h2 className="h2">Two or three classics,<br /><em>joined into one piece.</em></h2></div>
-        <p className="lead">Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Open any one in the 3D studio and change it.</p>
+    <section className="styles-sec collections" id="collections">
+      <span id="gold-jewellery" className="anchor" />
+      <div className="cat-switch" role="tablist" aria-label="Category" data-reveal>
+        {CATS.map((x) => <button key={x.id} role="tab" aria-selected={cat === x.id} className={cat === x.id ? 'on' : ''} onClick={() => setCat(x.id)}>{x.label}<small>{x.items.length}</small></button>)}
       </div>
-      <div className="tabs dark" data-reveal>{(['Necklaces', 'Earrings', 'Bangles', 'Rings', 'Pendants'] as const).map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</div>
+      <div className="sec-head row-head">
+        <div><p className="kicker gold">{c.kicker}</p><h2 className="h2">{c.h[0]}<br /><em>{c.h[1]}</em></h2></div>
+        <p className="lead">{c.lead}</p>
+      </div>
+      <div className="tabs dark scroll-tabs">{c.tabs.map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTabs({ ...tabs, [cat]: t })}>{t}</button>)}</div>
       <div className="style-grid fx-grid">
-        {list.map((x) => (
-          <article key={x.img} className="style-card in">
-            <button className="style-img zoomable" onClick={() => openView({ id: x.img, name: x.name, karat: x.karat, note: x.note, mask: `photos/cut-${x.img}.png` })} aria-label={`See ${x.name} bigger`}><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></button>
-            <p className="mono">{x.karat}</p>
-            <h3>{x.name}</h3>
-            <p>{x.note}</p>
-            <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask price</a></div>
-          </article>
-        ))}
+        {list.map((x) => {
+          const mask = x.tall ? undefined : `photos/cut-${x.img}.png`;
+          const canEdit = !!DESIGN_MAP[x.img];
+          return (
+            <article key={cat + x.img} className="style-card in">
+              <button className={`style-img zoomable${x.tall ? ' tall' : ''}`} onClick={() => openView({ id: x.img, name: x.name, karat: x.karat, note: x.note, mask, noEdit: !canEdit })} aria-label={`See ${x.name} bigger`}><img src={photo(x.img)} alt={`${x.name}, ${x.karat}`} loading="lazy" /></button>
+              <p className="mono">{x.karat}</p>
+              <h3>{x.name}</h3>
+              <p>{x.note}</p>
+              <div className="style-cta">{canEdit && <button className="ul" onClick={() => editDesign(photo(x.img), x.name, mask, x.img)}>Change this design</button>}<a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">{cat === 'gold' ? 'Ask price' : 'Ask today’s rate'}</a></div>
+            </article>
+          );
+        })}
       </div>
-      <p className="small fine-note">Design pictures, shown for ideas. Tap “Change this design” to edit each one in 3D. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.</p>
+      <p className="small fine-note">{c.fine}</p>
     </section>
   );
 }
@@ -519,7 +578,7 @@ function ItemViewer() {
           {v.note && <p className="small">{v.note}</p>}
           <p className="small">Design code {designCode(v.id)}. Grams and price depend on the size and stones you choose; we confirm both on WhatsApp before anything is made.</p>
           <a className="pill gold" href={askPrice(v.id, v.name, v.karat)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
-          {!v.id.startsWith('bar-') && <button className="pill ghost" onClick={() => { setV(null); editDesign(photo(v.id), v.name, v.mask, v.id); }}>Change this design</button>}
+          {!v.id.startsWith('bar-') && !v.noEdit && <button className="pill ghost" onClick={() => { setV(null); editDesign(photo(v.id), v.name, v.mask, v.id); }}>Change this design</button>}
           <div className="lb-nav"><button onClick={() => setV(null)} aria-label="Close"><Icon name="x" /></button></div>
         </div>
       </div>
@@ -713,7 +772,7 @@ export default function Landing() {
       <div className="intro" aria-hidden><div className="door-l" /><div className="door-r" /><div className="intro-logo">BHAVANI<small>Gold · Vijayawada</small></div></div>
       <div className="cursor" aria-hidden />
       <div className="mobile-menu" onClick={() => document.documentElement.classList.remove('menu-open')}>
-        <a href="#design">Design in 3D</a><a href="#gold">24K gold</a><a href="#creations">Our work</a><a href="#styles">New styles</a><a href="#story">Our story</a><a href="#journal">Journal</a><a href="#visit">Visit</a>
+        <a href="#design">Design in 3D</a><a href="#gold">24K gold</a><a href="#creations">Our work</a><a href="#collections">Collections</a><a href="#styles">New styles</a><a href="#story">Our story</a><a href="#journal">Journal</a><a href="#visit">Visit</a>
         <a className="pill gold big" href={wa('Hello Bhavani Gold!')} target="_blank" rel="noreferrer"><Icon name="wa" /> WhatsApp us</a>
       </div>
       <Header />
@@ -724,7 +783,7 @@ export default function Landing() {
       <Gold />
       <Creations />
       <Styles />
-      <GoldJewellery />
+      <Collections />
       <ItemViewer />
       <Story />
       <Why />
