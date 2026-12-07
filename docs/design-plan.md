@@ -177,3 +177,11 @@ Fusion ideas now used (add to the Day 1 list): gold beads + charms, black beads 
 - This run found Day 3 already committed and the share link already serving the same build (bundle `index-BBDkXKrG.js`), so it changed no code and did not republish.
 - Re-verified: 33/33 tests, build OK; all 17 new styles render in the studio (none collapse); all 24 stones on the rose heart pendant and all 4 gold colours on the bead charm bracelet; desktop 1440 / mobile 390 with no overflow, no broken images, no page errors, no "Chitti".
 - Screenshot tip: in headless Chromium, open a fresh page for each studio shot and wait about 2.5 s after the canvas appears. Reusing one page for 7+ renders loses the WebGL canvas (a test problem, not a site bug).
+
+## Dec 7 — version update (published 1796637821-2d8e)
+- "Change this design" buttons switched off everywhere (gold, silver, collections, viewer). Code kept for a later version.
+- Silver tab: new "From our counter · silver" strip — live counter granules (2 photos) + 4 silver coin photos, espresso background, soft grade.
+- Gold counter strip: SAM Precious Metals 100 g with certificate (cert no. + serial blurred).
+- 20 Day-2 silver pictures toned down to a softer, lighter silver (originals kept in /tmp/svorig).
+- Left out: dreamstime-watermarked bar stack (not shop photo), bank-branded coin, scattered-balls cutout (quality).
+- Going forward: small versioned releases instead of one big change.
