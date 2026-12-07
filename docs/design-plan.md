@@ -172,3 +172,8 @@ Fusion ideas now used (add to the Day 1 list): gold beads + charms, black beads 
 - Note: Playwright full-page screenshots of this long page come out white at the bottom; scroll-and-viewport screenshots show the footer is fine.
 - No new landing pictures were made on Day 3 (the new designs live in the 3D studio). If Sujan wants cards for them, add a "Beads & daily wear" tab with 4 or 8 Gemini pictures and point each at the template above.
 - Publishing: the `claude-artifacts publish_files` tool was not available in this session; dist/ was published to the same artifact with the Artifact tool (same link).
+
+### Day 3 re-check (second scheduled run, 2026-12-07)
+- This run found Day 3 already committed and the share link already serving the same build (bundle `index-BBDkXKrG.js`), so it changed no code and did not republish.
+- Re-verified: 33/33 tests, build OK; all 17 new styles render in the studio (none collapse); all 24 stones on the rose heart pendant and all 4 gold colours on the bead charm bracelet; desktop 1440 / mobile 390 with no overflow, no broken images, no page errors, no "Chitti".
+- Screenshot tip: in headless Chromium, open a fresh page for each studio shot and wait about 2.5 s after the canvas appears. Reusing one page for 7+ renders loses the WebGL canvas (a test problem, not a site bug).
