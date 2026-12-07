@@ -185,3 +185,8 @@ Fusion ideas now used (add to the Day 1 list): gold beads + charms, black beads 
 - 20 Day-2 silver pictures toned down to a softer, lighter silver (originals kept in /tmp/svorig).
 - Left out: dreamstime-watermarked bar stack (not shop photo), bank-branded coin, scattered-balls cutout (quality).
 - Going forward: small versioned releases instead of one big change.
+
+## Dec 7 (evening) — v-next
+- 3D studio pendants: 12 new variants first in the list (ruby halo teardrop, polki lotus, Lakshmi kemp coin, emerald lozenge, navratna medallion, sapphire oval halo, polki chandbali, peacock emerald, ruby heart halo, marquise leaf, mango ruby, modern tablet). Removed the plainest art pendants from the women's list (still in the engine).
+- New stone option "As designed (mixed colours)": designs with more than one stone colour now open with their real colours instead of one colour everywhere.
+- Photo editor fixes found in the upload test: one tap now changes the whole colour family (all emeralds, light and dark, incl. drops the cut missed); gold colour change no longer tints pearls/white stones or the smooth backdrop.

@@ -70,7 +70,7 @@ describe('modern pendant designs in the studio', () => {
     const { PIECES, buildDesign: bd, defaultCfg: dc } = await import('./designer');
     const { estimateWeight: ew } = await import('../engine/assembly');
     const styles = PIECES.women.find((p) => p.id === 'pendant')!.styles.filter((s) => s.startsWith('art-'));
-    expect(styles.length).toBe(18);
+    expect(styles.length).toBe(9);
     for (const style of styles) {
       const d = bd({ ...dc('women', 'pendant'), style }, {});
       const g = ew(d).theoreticalG;
@@ -79,6 +79,24 @@ describe('modern pendant designs in the studio', () => {
     }
     const chain = bd({ ...dc('women', 'chain'), pendant: 'art:butterfly' }, {});
     expect(chain.nodes.some((n) => n.type === 'pendantArt')).toBe(true);
+  });
+});
+
+describe('new pendant variants (Dec 7)', () => {
+  it('every pd- pendant builds with stones, sits first in the list and weighs a pendant-like amount', async () => {
+    const { PIECES, buildDesign: bd, defaultCfg: dc } = await import('./designer');
+    const { estimateWeight: ew } = await import('../engine/assembly');
+    const styles = PIECES.women.find((p) => p.id === 'pendant')!.styles;
+    const pd = styles.filter((s) => s.startsWith('pd-'));
+    expect(pd.length).toBe(12);
+    expect(styles[0].startsWith('pd-')).toBe(true);
+    for (const style of pd) {
+      const d = bd({ ...dc('women', 'pendant'), style }, {});
+      const w = ew(d);
+      console.log(style.padEnd(24), w.theoreticalG.toFixed(2), 'g', w.stoneCount, 'stones');
+      expect(w.stoneCount).toBeGreaterThan(0);
+      expect(w.theoreticalG).toBeGreaterThan(0.8); expect(w.theoreticalG).toBeLessThan(25);
+    }
   });
 });
 

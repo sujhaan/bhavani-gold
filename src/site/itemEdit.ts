@@ -66,17 +66,45 @@ export function renderEdits(base: ImageData, e: Edits, focus?: Uint8ClampedArray
   const out = new ImageData(new Uint8ClampedArray(base.data), base.width, base.height), d = out.data;
   const swaps = e.swaps;
   const k = 1 + e.shine * 0.35;
+  // local texture (std of brightness in a 7×7 box): gold, stones and beads are busy, studio backdrop is smooth
+  const W = base.width, H = base.height;
+  let tex: Float32Array | null = null;
+  if (e.metal !== 'photo') {
+    const S = new Float64Array((W + 1) * (H + 1)), Q = new Float64Array((W + 1) * (H + 1));
+    for (let y = 0; y < H; y++) {
+      let rs = 0, rq = 0;
+      for (let x = 0; x < W; x++) {
+        const j = (y * W + x) * 4, l = 0.3 * base.data[j] + 0.59 * base.data[j + 1] + 0.11 * base.data[j + 2];
+        rs += l; rq += l * l;
+        S[(y + 1) * (W + 1) + x + 1] = S[y * (W + 1) + x + 1] + rs; Q[(y + 1) * (W + 1) + x + 1] = Q[y * (W + 1) + x + 1] + rq;
+      }
+    }
+    tex = new Float32Array(W * H); const R = 3;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const x0 = Math.max(0, x - R), x1 = Math.min(W, x + R + 1), y0 = Math.max(0, y - R), y1 = Math.min(H, y + R + 1), n = (x1 - x0) * (y1 - y0);
+      const a = (A: Float64Array) => A[y1 * (W + 1) + x1] - A[y0 * (W + 1) + x1] - A[y1 * (W + 1) + x0] + A[y0 * (W + 1) + x0];
+      const m = a(S) / n; tex[y * W + x] = Math.sqrt(Math.max(0, a(Q) / n - m * m));
+    }
+  }
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] === 0) continue;
-    if (focus && focus[i + 3] < 128) continue;
+    // outside the found jewellery only clearly coloured stones can change (the cut can miss small drops and beads)
+    const out_ = !!focus && focus[i + 3] < 128;
+    if (out_ && !swaps.some((sw) => Math.hypot(sw.a, sw.b) >= 12)) continue;
     let r = d[i], g = d[i + 1], b = d[i + 2];
     const [h, s, v] = rgbToHsv(r, g, b);
     let done = false;
     if (swaps.length && !isMetal(h, s, v)) {
       const [L, A, B] = lab(r, g, b);
       for (const sw of swaps) {
-        const dE = Math.hypot((L - sw.L) * 0.5, A - sw.a, B - sw.b);
-        if (dE < 24) {
+        // coloured stones: match the whole colour family (light and dark emeralds alike), not just the tapped shade
+        const seedC = Math.hypot(sw.a, sw.b), c = Math.hypot(A, B);
+        let hit: boolean;
+        if (seedC >= 12) {
+          const dh = Math.abs(((Math.atan2(B, A) - Math.atan2(sw.b, sw.a)) * 180) / Math.PI);
+          hit = c >= (out_ ? Math.max(16, seedC * 0.45) : Math.max(9, seedC * 0.35)) && Math.min(dh, 360 - dh) < 32;
+        } else hit = !out_ && Math.hypot((L - sw.L) * 0.5, A - sw.a, B - sw.b) < 24;
+        if (hit) {
           const vv = Math.min(1, v * 1.05);
           [r, g, b] = sw.to === 'ruby' ? hsvToRgb(350, 0.85, vv) : sw.to === 'emerald' ? hsvToRgb(148, 0.78, vv * 0.85) : sw.to === 'sapphire' ? hsvToRgb(222, 0.85, vv * 0.9)
             : sw.to === 'pink' ? hsvToRgb(332, 0.55, Math.min(1, vv * 1.1)) : sw.to === 'kemp' ? hsvToRgb(355, 0.85, vv * 0.7)
@@ -86,10 +114,16 @@ export function renderEdits(base: ImageData, e: Edits, focus?: Uint8ClampedArray
         }
       }
     }
+    if (out_ && !done) continue;
     if (!done && e.metal !== 'photo' && isMetal(h, s, v)) {
-      if (e.metal === 'yellow') [r, g, b] = hsvToRgb(39, Math.min(0.82, 0.42 + s * 0.55), v * 0.94);
-      else if (e.metal === 'rose') [r, g, b] = hsvToRgb(16, Math.min(1, s * 0.62), Math.min(1, v * 1.02));
-      else { const [rr, gg, bb] = hsvToRgb(215, Math.min(0.06, s * 0.1), Math.min(1, 0.08 + v * 0.98)); r = rr; g = gg; b = bb; }
+      let nr: number, ng: number, nb: number;
+      if (e.metal === 'yellow') [nr, ng, nb] = hsvToRgb(39, Math.min(0.82, 0.42 + s * 0.55), v * 0.94);
+      else if (e.metal === 'rose') [nr, ng, nb] = hsvToRgb(16, Math.min(1, s * 0.62), Math.min(1, v * 1.02));
+      else [nr, ng, nb] = hsvToRgb(215, Math.min(0.06, s * 0.1), Math.min(1, 0.08 + v * 0.98));
+      // pale, low-colour pixels (pearls, white stones, highlights) keep most of their own colour; real gold changes fully
+      const t = Math.max(0, Math.min(1, (s - 0.2) / 0.18)), u = tex ? Math.max(0, Math.min(1, (tex[i >> 2] - 5) / 9)) : 1;
+      const w = t * t * (3 - 2 * t) * u * u * (3 - 2 * u);
+      r = r + (nr - r) * w; g = g + (ng - g) * w; b = b + (nb - b) * w;
     }
     if (k !== 1) { r = Math.min(255, r * k); g = Math.min(255, g * k); b = Math.min(255, b * k); }
     d[i] = r; d[i + 1] = g; d[i + 2] = b;

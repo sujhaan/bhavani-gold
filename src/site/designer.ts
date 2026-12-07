@@ -7,7 +7,7 @@ import type { GemId, MetalId } from '../engine/materials';
 
 export type Audience = 'women' | 'men';
 export type Piece = 'necklace' | 'earrings' | 'bangle' | 'ring' | 'pendant' | 'chain' | 'bracelet';
-export type StoneChoice = GemId | 'kemp' | 'none';
+export type StoneChoice = GemId | 'kemp' | 'mix' | 'none';
 export type MetalChoice = '22k-yellow' | '18k-yellow' | '18k-rose' | '18k-white';
 
 export interface Cfg { audience: Audience; piece: Piece; style: string; metal: MetalChoice; finish: 'polished' | 'antique'; stone: StoneChoice; size: number; thick: number; pendant?: string; addon?: string }
@@ -27,7 +27,7 @@ export const PIECES: Record<Audience, PieceDef[]> = {
     { id: 'earrings', label: 'Earrings', styles: ['temple-jhumka', 'chandbali', 'bead-hoops', 'pearl-drop-studs', 'dubai-chandelier', 'lira-earrings', 'evil-eye-earrings', 'polki-studs', 'solitaire-stud', 'huggies', 'drop-earring', 'floral-stud', 'hoop-bali', 'fx-peacock-jhumka-chandbali', 'fx-polki-jhumka-emerald', 'fx-coin-halo-bell-drop', 'fx-diamond-chandbali-pearl', 'rg-flower-stud', 'dl-tiny-studs', 'dl-nose-pin'] },
     { id: 'bangle', label: 'Bangle', styles: ['peacock-kada', 'polki-kada', 'bead-bangle', 'dubai-coin-bangle', 'dubai-broad-kada', 'stone-bangle', 'open-cuff', 'twisted-bangle', 'plain-kada', 'fx-peacock-polki-kada', 'fx-kasu-twist-kada', 'fx-mango-diamond-bangle', 'fx-navratna-flower-kada', 'rg-stone-bangle', 'fx-rose-heart-bangle', 'dl-baby-bangle'] },
     { id: 'ring', label: 'Ring', styles: ['solitaire', 'halo-ring', 'navratna-ring', 'bead-ring', 'peacock-ring', 'half-eternity', 'stack-rings', 'plain-band', 'fx-peacock-diamond-ring', 'fx-navratna-polki-ring', 'fx-lotus-solitaire-ring', 'fx-halo-beaded-ring', 'rg-stacking-ring', 'dl-toe-ring'] },
-    { id: 'pendant', label: 'Pendant', styles: ['art-heart', 'art-butterfly', 'art-evil-eye', 'art-hamsa', 'art-rub-star', 'art-arabesque', 'art-lira', 'art-quatrefoil', 'art-bar', 'art-infinity', 'art-moon-star', 'art-flower', 'art-om', 'art-drop', 'art-star', 'art-clover', 'art-leaf', 'art-sunburst', 'peacock-pendant', 'temple-pendant', 'halo-pendant', 'heart-pendant', 'solitaire-drop', 'fx-peacock-coin-pendant', 'fx-chandbali-jhumka-pendant', 'fx-lotus-halo-pendant', 'fx-leaf-bell-pendant', 'rg-heart-pendant', 'dl-charm-pendant'] },
+    { id: 'pendant', label: 'Pendant', styles: ['pd-ruby-halo-drop', 'pd-polki-lotus', 'pd-lakshmi-kemp-coin', 'pd-emerald-lozenge', 'pd-navratna-medallion', 'pd-sapphire-oval-halo', 'pd-polki-chandbali', 'pd-peacock-emerald', 'pd-heart-ruby-halo', 'pd-leaf-marquise', 'pd-mango-ruby', 'pd-tablet-baguette', 'fx-peacock-coin-pendant', 'fx-chandbali-jhumka-pendant', 'fx-lotus-halo-pendant', 'fx-leaf-bell-pendant', 'rg-heart-pendant', 'art-om', 'art-evil-eye', 'art-hamsa', 'art-rub-star', 'art-arabesque', 'art-lira', 'art-moon-star', 'art-butterfly', 'art-infinity', 'dl-charm-pendant'] },
     { id: 'chain', label: 'Chain', styles: ['singapore-chain', 'rope-chain', 'box-chain', 'paperclip-chain', 'snake-chain', 'cable-chain', 'ball-chain', 'figaro-chain', 'dl-daily-chain'] },
     { id: 'bracelet', label: 'Bracelet', styles: ['tennis-bracelet', 'snake-bracelet', 'bead-bracelet', 'evil-eye-bracelet', 'lira-bracelet', 'charm-bracelet', 'cable-bracelet', 'bd-bead-bracelet', 'fx-bead-charm-bracelet'] },
   ],
@@ -42,6 +42,7 @@ export const PIECES: Record<Audience, PieceDef[]> = {
 };
 
 export const STYLE_NAMES: Record<string, string> = {
+  'pd-ruby-halo-drop': 'Ruby halo teardrop', 'pd-polki-lotus': 'Polki lotus', 'pd-lakshmi-kemp-coin': 'Lakshmi kemp coin', 'pd-emerald-lozenge': 'Emerald lozenge', 'pd-navratna-medallion': 'Navratna medallion', 'pd-sapphire-oval-halo': 'Sapphire oval halo', 'pd-polki-chandbali': 'Polki chandbali', 'pd-peacock-emerald': 'Peacock emerald', 'pd-heart-ruby-halo': 'Ruby heart halo', 'pd-leaf-marquise': 'Marquise leaf', 'pd-mango-ruby': 'Mango ruby', 'pd-tablet-baguette': 'Modern tablet',
   'mango-haram': 'Mango haram', 'kasu-mala': 'Kasu mala', 'floral-choker': 'Flower choker', 'pearl-haram': 'Pearl haram', 'polki-choker': 'Polki choker', 'layered-set': 'Layered', mangalsutra: 'Mangalsutra',
   'temple-jhumka': 'Jhumka', chandbali: 'Chandbali', 'polki-studs': 'Polki studs', 'solitaire-stud': 'Solitaire studs', huggies: 'Huggies', 'floral-stud': 'Flower stud', 'drop-earring': 'Peacock drop', 'hoop-bali': 'Hoop bali',
   'peacock-kada': 'Peacock kada', 'polki-kada': 'Polki kada', 'stone-bangle': 'Stone bangle', 'open-cuff': 'Open cuff', 'twisted-bangle': 'Twisted', 'plain-kada': 'Plain kada',
@@ -75,6 +76,7 @@ export const METAL_CHOICES: { id: MetalChoice; label: string; sub: string; colou
 
 /** Stones in the order customers usually ask for them; the first 7 are always shown. */
 export const STONE_CHOICES: { id: StoneChoice; label: string; colour: string }[] = [
+  { id: 'mix', label: 'As designed (mixed colours)', colour: 'conic-gradient(#c0122f 0 33%,#11834a 0 66%,#eef0f2 0)' },
   { id: 'kemp', label: 'Kemp red + green', colour: 'linear-gradient(135deg,#9c1027 50%,#0f6a3c 50%)' },
   { id: 'diamond', label: 'Diamond / CZ', colour: 'radial-gradient(circle at 35% 30%,#fff,#cfd6dc)' },
   { id: 'ruby', label: 'Ruby', colour: '#c0122f' },
@@ -127,6 +129,8 @@ export function styleStone(style: string): StoneChoice {
   if (stones.some((q) => q.gem === 'navratna')) return 'navratna';
   const first = stones[0];
   if (first.gem === 'kemp-red' || first.gem === 'kemp-green') return 'kemp';
+  // designs made with more than one stone colour (ruby in a diamond halo, polki with emeralds…) open as designed
+  if (new Set(stones.map((q) => q.gem)).size > 1) return 'mix';
   return (stones.find((q) => q.params?.shape !== 'bead')?.gem ?? first.gem ?? 'diamond') as StoneChoice;
 }
 
@@ -318,6 +322,7 @@ function baseDesign(cfg: Cfg): Design {
       if (cfg.stone === 'none') { n.visible = false; continue; }
     }
     if (n.type === 'stone') {
+      if (cfg.stone === 'mix') continue; // keep each stone's own colour from the design
       if (cfg.stone === 'kemp') {
         n.material.gem = 'kemp-red';
         n.material.altGem = n.attach?.all ? 'kemp-green' : 'none';

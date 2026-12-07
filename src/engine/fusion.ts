@@ -415,3 +415,128 @@ export const DAILY_TEMPLATES: Template[] = [
     ],
   },
 ];
+
+// Dec 7: new pendant variants for the 3D studio (richer stone work, drops and halos).
+export const PENDANT_TEMPLATES: Template[] = [
+  {
+    id: 'pd-ruby-halo-drop', category: 'pendants', name: 'Ruby halo teardrop', blurb: 'Teardrop with a pear ruby in a diamond halo, diamond edge and a pearl drop.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'teardrop', height: 24, thickness: 1.6, ring: 12, drops: 1 } },
+      { key: 'h', type: 'setting-halo', parent: 'p', anchor: 'socket', params: { shape: 'pear', size: 7, ratio: 1.35, height: 2.4 } },
+      { key: 'c', type: 'stone', parent: 'h', anchor: 'stone', params: { shape: 'pear', size: 7, ratio: 1.35 }, gem: 'ruby' },
+      { key: 'hs', type: 'stone', parent: 'h', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.3 }, gem: 'diamond' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 4, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'pd-polki-lotus', category: 'pendants', name: 'Polki lotus pendant', blurb: 'Eight-petal lotus with a polki centre, emerald petals and pearl drops.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'floral', height: 23, thickness: 1.5, ring: 8, drops: 5 } },
+      { key: 'k', type: 'setting-kundan', parent: 'p', anchor: 'socket', params: { shape: 'polki', size: 7, height: 1.4 } },
+      { key: 'c', type: 'stone', parent: 'k', anchor: 'stone', params: { shape: 'polki', size: 7 }, gem: 'polki' },
+      { key: 'pe', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 2.2 }, gem: 'emerald' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3.2, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'pd-lakshmi-kemp-coin', category: 'pendants', name: 'Lakshmi kemp coin with bells', blurb: 'Antique temple coin with a ruby kemp centre, green kemp rim and ghungroo bells.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'temple-coin', height: 26, thickness: 1.7, ring: 12, drops: 9 } },
+      { key: 'k', type: 'setting-kundan', parent: 'p', anchor: 'socket', params: { shape: 'cabochon', size: 6, height: 1.4 } },
+      { key: 'c', type: 'stone', parent: 'k', anchor: 'stone', params: { shape: 'cabochon', size: 6 }, gem: 'kemp-red' },
+      { key: 'rim', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 1.8 }, gem: 'kemp-green', altGem: 'kemp-red' },
+      { key: 'b', type: 'ghungroo', parent: 'p', anchor: 'drop', all: true, params: { size: 2.6 } },
+    ],
+  },
+  {
+    id: 'pd-emerald-lozenge', category: 'pendants', name: 'Emerald-cut lozenge', blurb: 'Diamond-shape frame with an emerald-cut emerald in claws and a diamond border.', metal: '18k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'lozenge', height: 24, thickness: 1.5, ring: 12, drops: 1 } },
+      { key: 'pr', type: 'setting-prong', parent: 'p', anchor: 'socket', params: { shape: 'emerald', size: 6, ratio: 1.3, height: 2.4, prongs: 4 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'emerald', size: 6, ratio: 1.3 }, gem: 'emerald' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.4 }, gem: 'diamond' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3.2, mat: 'stone' }, gem: 'emerald' },
+    ],
+  },
+  {
+    id: 'pd-navratna-medallion', category: 'pendants', name: 'Navratna medallion', blurb: 'Round medallion with nine stones around a ruby centre and gold drops.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'medallion', height: 24, thickness: 1.8, ring: 9, drops: 5 } },
+      { key: 'k', type: 'setting-bezel', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 5.5, height: 1.4 } },
+      { key: 'c', type: 'stone', parent: 'k', anchor: 'stone', params: { shape: 'round', size: 5.5 }, gem: 'ruby' },
+      { key: 'nr', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 2.4 }, gem: 'navratna' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3, mat: 'metal' } },
+    ],
+  },
+  {
+    id: 'pd-sapphire-oval-halo', category: 'pendants', name: 'Sapphire oval halo', blurb: 'Oval sapphire in a double diamond halo, a modern classic.', metal: '18k-white',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'medallion', height: 14, thickness: 1.3, ring: 12 } },
+      { key: 'h', type: 'setting-halo', parent: 'p', anchor: 'socket', params: { shape: 'oval', size: 6.5, ratio: 1.3, height: 2.6 } },
+      { key: 'c', type: 'stone', parent: 'h', anchor: 'stone', params: { shape: 'oval', size: 6.5, ratio: 1.3 }, gem: 'sapphire' },
+      { key: 'hs', type: 'stone', parent: 'h', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'pd-polki-chandbali', category: 'pendants', name: 'Polki chandbali pendant', blurb: 'Crescent with a polki row, ruby centre and a fringe of pearls.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'crescent', height: 28, thickness: 1.8, ring: 9, drops: 11 } },
+      { key: 'ms', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'polki', size: 2.4 }, gem: 'polki' },
+      { key: 'k', type: 'setting-kundan', parent: 'p', anchor: 'socket', params: { shape: 'cabochon', size: 4, height: 1.2 } },
+      { key: 'c', type: 'stone', parent: 'k', anchor: 'stone', params: { shape: 'cabochon', size: 4 }, gem: 'ruby' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 2.6, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'pd-peacock-emerald', category: 'pendants', name: 'Peacock with emerald drop', blurb: 'Peacock pendant with ruby feather eyes, a pear emerald and pearl drops.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'peacock', height: 28, thickness: 1.6, ring: 7, drops: 5 } },
+      { key: 'eyes', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 2 }, gem: 'ruby', altGem: 'emerald' },
+      { key: 'pr', type: 'setting-prong', parent: 'p', anchor: 'socket', params: { shape: 'pear', size: 6, ratio: 1.4, height: 2.2, prongs: 3 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'pear', size: 6, ratio: 1.4 }, gem: 'emerald' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'pd-heart-ruby-halo', category: 'pendants', name: 'Ruby heart halo', blurb: 'Gold heart with a ruby in a diamond halo and a small ruby drop.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'heart', height: 18, thickness: 1.5, ring: 12, drops: 1 } },
+      { key: 'h', type: 'setting-halo', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 5, height: 2.2 } },
+      { key: 'c', type: 'stone', parent: 'h', anchor: 'stone', params: { shape: 'round', size: 5 }, gem: 'ruby' },
+      { key: 'hs', type: 'stone', parent: 'h', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.1 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3, mat: 'stone' }, gem: 'ruby' },
+    ],
+  },
+  {
+    id: 'pd-leaf-marquise', category: 'pendants', name: 'Marquise leaf pendant', blurb: 'Leaf with a marquise diamond in claws and a line of small diamonds.', metal: '18k-rose',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'leaf', height: 22, thickness: 1.4, ring: 10, drops: 1 } },
+      { key: 'pr', type: 'setting-prong', parent: 'p', anchor: 'socket', params: { shape: 'marquise', size: 5.5, ratio: 1.9, height: 2.2, prongs: 4 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'marquise', size: 5.5, ratio: 1.9 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 2.6, mat: 'stone' }, gem: 'morganite' },
+    ],
+  },
+  {
+    id: 'pd-mango-ruby', category: 'pendants', name: 'Mango ruby pendant', blurb: 'Teardrop with a raised mango motif, ruby head and pearl drops.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'teardrop', height: 28, thickness: 1.8, ring: 10, drops: 5 } },
+      { key: 'm', type: 'motif-mango', parent: 'p', anchor: 'socket', params: { size: 13, thickness: 1.4 } },
+      { key: 'mc', type: 'stone', parent: 'm', anchor: 'socket', params: { shape: 'cabochon', size: 3.4 }, gem: 'ruby' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 1.8 }, gem: 'kemp-green' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'pd-tablet-baguette', category: 'pendants', name: 'Modern tablet pendant', blurb: 'Slim tablet with a bezel solitaire and a diamond frame, everyday modern.', metal: '18k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'tablet', height: 18, thickness: 1.3, ring: 12 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 4.5, height: 1.4 } },
+      { key: 'c', type: 'stone', parent: 'bz', anchor: 'stone', params: { shape: 'round', size: 4.5 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+    ],
+  },
+];
