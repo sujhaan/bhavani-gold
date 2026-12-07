@@ -1,10 +1,10 @@
 // Ready-made starting designs. Every template is an ordinary, fully editable component tree.
 import { COMPONENT_MAP, defaultParams } from './components';
 import type { GemId, MetalId } from './materials';
-import { FUSION_TEMPLATES } from './fusion';
+import { DAILY_TEMPLATES, FUSION_TEMPLATES } from './fusion';
 import { designId, uid, ZERO_OFFSET, type Category, type Design, type DesignNode, type ParamValue } from './schema';
 
-type Spec = { key: string; type: string; params?: Record<string, ParamValue>; parent?: string; anchor?: string; all?: boolean; gem?: GemId; altGem?: GemId; metal?: MetalId; finish?: 'polished' | 'matte' | 'antique'; name?: string; pos?: [number, number, number]; rot?: [number, number, number] };
+type Spec = { key: string; type: string; params?: Record<string, ParamValue>; parent?: string; anchor?: string; all?: boolean; gem?: GemId; altGem?: GemId; metal?: MetalId; finish?: 'polished' | 'matte' | 'antique'; name?: string; pos?: [number, number, number]; rot?: [number, number, number]; index?: number };
 
 export interface Template { id: string; category: Category; name: string; blurb: string; pair?: boolean; metal: MetalId; finish?: 'polished' | 'matte' | 'antique'; parts: Spec[] }
 
@@ -579,6 +579,7 @@ export const TEMPLATES: Template[] = [
     ],
   },
   ...FUSION_TEMPLATES,
+  ...DAILY_TEMPLATES,
 ];
 
 /** stable = node ids are `<template>.<part key>`, so per-part customisations survive rebuilds. */
@@ -595,7 +596,7 @@ export function instantiate(t: Template, stable = false): Design {
       attach: undefined, offset: { ...ZERO_OFFSET, pos: s.pos ?? [0, 0, 0], rot: s.rot ?? [0, 0, 0] }, visible: true, locked: false,
     };
   });
-  t.parts.forEach((s, i) => { if (s.parent) nodes[i].attach = { parent: keyToId.get(s.parent)!, anchor: s.anchor!, all: !!s.all }; });
+  t.parts.forEach((s, i) => { if (s.parent) nodes[i].attach = { parent: keyToId.get(s.parent)!, anchor: s.anchor!, all: !!s.all, ...(s.index != null && !s.all ? { index: s.index } : {}) }; });
   const now = new Date().toISOString();
   return { schema: 'bhavani.design/1', id: designId(), name: t.name, category: t.category, templateId: t.id, pair: !!t.pair, nodes, refs: [], notes: '', createdAt: now, updatedAt: now, version: 1 };
 }

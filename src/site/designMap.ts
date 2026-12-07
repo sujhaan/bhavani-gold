@@ -16,10 +16,10 @@ export const DESIGN_MAP: Record<string, Start> = {
   // rose gold
   'ds-rose-velvet': { audience: W, piece: 'bracelet', style: 'charm-bracelet', metal: '18k-rose', stone: 'diamond', addon: 'pearls' },
   'ds-rose-pearl-vine': { audience: W, piece: 'bangle', style: 'stone-bangle', metal: '18k-rose', stone: 'diamond', addon: 'pearls' },
-  'ds-rose-pink-flower': { audience: W, piece: 'bangle', style: 'stone-bangle', metal: '18k-rose', stone: 'pink-sapphire', addon: 'flowers' },
+  'ds-rose-pink-flower': { audience: W, piece: 'bangle', style: 'rg-stone-bangle', metal: '18k-rose', stone: 'pink-sapphire', addon: 'pearls' },
   'ds-rose-pink-vine': { audience: W, piece: 'bangle', style: 'twisted-bangle', metal: '18k-rose', stone: 'morganite', addon: 'flowers' },
   'ds-rose-pearl-wave': { audience: W, piece: 'bangle', style: 'twisted-bangle', metal: '18k-rose', stone: 'diamond', addon: 'pearls' },
-  'ds-rose-flower-bangle': { audience: W, piece: 'bangle', style: 'open-cuff', metal: '18k-rose', stone: 'diamond', addon: 'flowers' },
+  'ds-rose-flower-bangle': { audience: W, piece: 'bangle', style: 'rg-stone-bangle', metal: '18k-rose', stone: 'diamond' },
   'ds-rose-pearl-weave': { audience: W, piece: 'bracelet', style: 'cable-bracelet', metal: '18k-rose', stone: 'diamond', addon: 'pearls' },
   'ds-rose-pearl-bar': { audience: W, piece: 'necklace', style: 'station-necklace', metal: '18k-rose', stone: 'pearl' },
   // beads and pearls
@@ -96,5 +96,6 @@ export const DESIGN_MAP: Record<string, Start> = {
   'ds-sv-pattilu-bead': { audience: W, piece: 'bracelet', style: 'bead-bracelet', metal: '18k-white', stone: 'none', addon: 'hearts', size: 4 },
   'ds-sv-kada-plain': { audience: 'men', piece: 'bangle', style: 'men-kada', metal: '18k-white', stone: 'none' },
   'ds-sv-kada-twist': { audience: 'men', piece: 'bangle', style: 'men-kada-twist', metal: '18k-white', stone: 'none' },
+  'ds-sv-baby-bangles': { audience: W, piece: 'bangle', style: 'dl-baby-bangle', metal: '18k-white', stone: 'onyx' },
   'ds-sv-kada-oxidised': { audience: W, piece: 'bangle', style: 'open-cuff', metal: '18k-white', finish: 'antique', stone: 'none' },
 };

@@ -224,3 +224,194 @@ export const FUSION_TEMPLATES: Template[] = [
     ],
   },
 ];
+
+// Day 3: bead jewellery, rose gold pieces, small everyday items and three more fusion designs.
+// Every piece carries at least one real stone part so the studio's stone picker changes it.
+export const DAILY_TEMPLATES: Template[] = [
+  // ---------------- bead jewellery
+  {
+    id: 'bd-gold-bead-chain', category: 'necklaces', name: 'Gold bead chain', blurb: 'A fine chain strung with round gold beads and a small stone medallion.', metal: '22k-yellow',
+    parts: [
+      { key: 'base', type: 'necklaceBase', params: { length: 18, shape: 'round', stations: 58, coverage: 84, gap: 4, style: 'cable', wire: 0.6 } },
+      { key: 'bead', type: 'motif-bead', parent: 'base', anchor: 'station', all: true, params: { size: 3.6, beadMat: 'metal' } },
+      { key: 'pend', type: 'pendantBody', parent: 'base', anchor: 'center', params: { shape: 'medallion', height: 13, thickness: 1.4, ring: 8, drops: 0, bail: true } },
+      { key: 'pb', type: 'setting-bezel', parent: 'pend', anchor: 'socket', params: { shape: 'round', size: 4, height: 1.2 } },
+      { key: 'ps', type: 'stone', parent: 'pb', anchor: 'stone', params: { shape: 'round', size: 4 }, gem: 'ruby' },
+      { key: 'pr', type: 'stone', parent: 'pend', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.3 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'bd-bead-bracelet', category: 'bracelets', name: 'Round bead bracelet', blurb: 'Big round gold beads with one flower charm and a stone at the front.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: { wrist: 17, style: 'cable', wire: 0.8, stations: 15 } },
+      { key: 'bead', type: 'motif-bead', parent: 'b', anchor: 'station', all: true, params: { size: 5, beadMat: 'metal' } },
+      { key: 'f', type: 'pendantArt', parent: 'b', anchor: 'station', index: 7, params: { design: 'flower', height: 12, thickness: 0.9 } },
+      { key: 'fs', type: 'stone', parent: 'f', anchor: 'socket', params: { shape: 'round', size: 3.2 }, gem: 'emerald' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'bd-nallapusalu-gold-beads', category: 'necklaces', name: 'Black beads with gold bead clusters', blurb: 'Nallapusalu chain with gold beads all along the front and a flower pendant.', metal: '22k-yellow',
+    parts: [
+      { key: 'base', type: 'necklaceBase', params: { length: 24, shape: 'V', stations: 17, coverage: 70, gap: 6, style: 'blackbeads', wire: 1.1 } },
+      { key: 'bead', type: 'motif-bead', parent: 'base', anchor: 'station', all: true, params: { size: 4.6, beadMat: 'metal' } },
+      { key: 'pend', type: 'pendantBody', parent: 'base', anchor: 'center', params: { shape: 'floral', height: 18, thickness: 1.5, ring: 6, drops: 3, bail: true } },
+      { key: 'pc', type: 'setting-prong', parent: 'pend', anchor: 'socket', params: { shape: 'round', size: 4, height: 1.8, prongs: 6 } },
+      { key: 'ps', type: 'stone', parent: 'pc', anchor: 'stone', params: { shape: 'round', size: 4 }, gem: 'diamond' },
+      { key: 'pr', type: 'stone', parent: 'pend', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.6 }, gem: 'diamond' },
+      { key: 'pd', type: 'dropBead', parent: 'pend', anchor: 'drop', all: true, params: { size: 2.8, mat: 'metal' } },
+    ],
+  },
+  {
+    id: 'bd-pearl-gold-mala', category: 'necklaces', name: 'Pearl and gold bead mala', blurb: 'Round gold beads, each with a pearl drop, and a stone medallion with pearls.', metal: '22k-yellow',
+    parts: [
+      { key: 'base', type: 'necklaceBase', params: { length: 24, shape: 'U', stations: 40, coverage: 80, gap: 5, style: 'wire', wire: 0.6 } },
+      { key: 'bead', type: 'motif-bead', parent: 'base', anchor: 'station', all: true, params: { size: 4.4, beadMat: 'metal' } },
+      { key: 'pearl', type: 'dropBead', parent: 'bead', anchor: 'drop', all: true, params: { size: 3, mat: 'stone' }, gem: 'pearl' },
+      { key: 'pend', type: 'pendantBody', parent: 'base', anchor: 'center', params: { shape: 'medallion', height: 22, thickness: 1.8, ring: 8, drops: 5, bail: true } },
+      { key: 'pk', type: 'setting-kundan', parent: 'pend', anchor: 'socket', params: { shape: 'cabochon', size: 6, height: 1.3 } },
+      { key: 'ps', type: 'stone', parent: 'pk', anchor: 'stone', params: { shape: 'cabochon', size: 6 }, gem: 'ruby' },
+      { key: 'pr', type: 'stone', parent: 'pend', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 1.8 }, gem: 'emerald' },
+      { key: 'pd', type: 'dropBead', parent: 'pend', anchor: 'drop', all: true, params: { size: 3.4, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  // ---------------- rose gold
+  {
+    id: 'rg-stacking-ring', category: 'rings', name: 'Rose gold stacking ring', blurb: 'Slim rose gold band with a row of small stones and a raised centre stone.', metal: '18k-rose',
+    parts: [
+      { key: 'band', type: 'ringBand', params: { size: 14, width: 1.8, thickness: 1.4, profile: 'court', stations: 6, arc: 64 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'band', anchor: 'station', all: true, params: { shape: 'round', size: 1.7, height: 0.8 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 1.7 }, gem: 'diamond' },
+      { key: 'pr', type: 'setting-prong', parent: 'band', anchor: 'top', params: { shape: 'round', size: 3.2, height: 1.8, prongs: 4 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 3.2 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'rg-heart-pendant', category: 'pendants', name: 'Rose gold heart pendant', blurb: 'Rose gold heart with a halo-set centre stone and a pearl drop.', metal: '18k-rose',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: { shape: 'heart', height: 16, thickness: 1.4, ring: 10, drops: 1 } },
+      { key: 'h', type: 'setting-halo', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 4.4, height: 2 } },
+      { key: 'c', type: 'stone', parent: 'h', anchor: 'stone', params: { shape: 'round', size: 4.4 }, gem: 'morganite' },
+      { key: 'hs', type: 'stone', parent: 'h', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.1 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'rg-flower-stud', category: 'earrings', name: 'Rose gold flower studs', blurb: 'Rose gold flower with a pink centre stone and small stones on the petals.', pair: true, metal: '18k-rose',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'floral', size: 9, thickness: 1.2, ring: 6 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'pr', type: 'setting-prong', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 3.4, height: 1.6, prongs: 6 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 3.4 }, gem: 'pink-sapphire' },
+      { key: 'r', type: 'stone', parent: 'top', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.4 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'rg-stone-bangle', category: 'bangles', name: 'Rose gold bangle with small stones', blurb: 'Slim rose gold bangle with small bezel stones all round and a flower at the front.', metal: '18k-rose',
+    parts: [
+      { key: 'b', type: 'bangle', params: { size: '2-6', width: 3.2, thickness: 2, profile: 'court', stations: 26 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 2.2, height: 0.9 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 2.2 }, gem: 'diamond' },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'top', params: { size: 10, petals: 6, thickness: 1.3 } },
+      { key: 'fc', type: 'stone', parent: 'f', anchor: 'socket', params: { shape: 'round', size: 3.4 }, gem: 'diamond' },
+      { key: 'fp', type: 'stone', parent: 'f', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.6 }, gem: 'diamond' },
+    ],
+  },
+  // ---------------- small everyday pieces
+  {
+    id: 'dl-tiny-studs', category: 'earrings', name: 'Tiny daily studs', blurb: 'Very small round studs with one bezel-set stone, for every day.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'medallion', size: 5, thickness: 1 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post', params: { length: 8 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 3.4, height: 1.1 } },
+      { key: 'g', type: 'stone', parent: 'bz', anchor: 'stone', params: { shape: 'round', size: 3.4 }, gem: 'ruby' },
+    ],
+  },
+  {
+    id: 'dl-nose-pin', category: 'earrings', name: 'Nose pin', blurb: 'A single small flower nose pin with a stone. Made one at a time.', metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'floral', size: 5, thickness: 0.9, ring: 6 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post', params: { length: 6, back: false } },
+      { key: 'pr', type: 'setting-prong', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 2.4, height: 1.3, prongs: 4 } },
+      { key: 'g', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 2.4 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'top', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 0.9 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'dl-toe-ring', category: 'rings', name: 'Toe ring (mettelu)', blurb: 'Small wave-pattern toe ring with a flower and a centre stone.', metal: '22k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: { size: 3, width: 2.4, thickness: 1.3, profile: 'half-round', pattern: 'wave', stations: 2, arc: 60 } },
+      { key: 'bd', type: 'motif-bead', parent: 'band', anchor: 'station', all: true, params: { size: 2, beadMat: 'metal' } },
+      { key: 'f', type: 'motif-floral', parent: 'band', anchor: 'top', params: { size: 7.5, petals: 6, thickness: 1.2 } },
+      { key: 'c', type: 'stone', parent: 'f', anchor: 'socket', params: { shape: 'cabochon', size: 2.8 }, gem: 'ruby' },
+    ],
+  },
+  {
+    id: 'dl-baby-bangle', category: 'bangles', name: 'Baby bangle', blurb: 'Small smooth bangle for a baby, with tiny bells, a flower and a black bead.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { size: '1-8', width: 3, thickness: 1.8, profile: 'half-round', stations: 6 } },
+      { key: 'bells', type: 'ghungroo', parent: 'b', anchor: 'station', all: true, params: { size: 2.2 } },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'top', params: { size: 8.5, petals: 5, thickness: 1.2 } },
+      { key: 'c', type: 'stone', parent: 'f', anchor: 'socket', params: { shape: 'cabochon', size: 3.2 }, gem: 'ruby' },
+      { key: 'nazar', type: 'dropBead', parent: 'f', anchor: 'drop', params: { size: 3, mat: 'stone' }, gem: 'onyx' },
+    ],
+  },
+  {
+    id: 'dl-charm-pendant', category: 'pendants', name: 'Small charm pendant', blurb: 'A light clover charm with a centre stone, to hang on any chain.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantArt', params: { design: 'clover', height: 11, thickness: 0.9 } },
+      { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 2.6 }, gem: 'emerald' },
+    ],
+  },
+  {
+    id: 'dl-daily-chain', category: 'chains', name: 'Thin daily-wear chain', blurb: 'Light Singapore chain with one small solitaire slider at the front.', metal: '22k-yellow',
+    parts: [
+      { key: 'c', type: 'chainBase', params: { length: 18, style: 'singapore', wire: 0.6 } },
+      { key: 'bz', type: 'setting-prong', parent: 'c', anchor: 'center', params: { shape: 'round', size: 5, height: 2, prongs: 4 } },
+      { key: 'g', type: 'stone', parent: 'bz', anchor: 'stone', params: { shape: 'round', size: 5 }, gem: 'diamond' },
+      { key: 'cl', type: 'clasp', parent: 'c', anchor: 'clasp', params: { size: 6 } },
+    ],
+  },
+  // ---------------- fusion (new combinations)
+  {
+    id: 'fx-bead-charm-bracelet', category: 'bracelets', name: 'Gold bead bracelet with charms', blurb: 'Round gold beads with a heart, a clover and an evil-eye charm hanging at the front.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: { wrist: 17, style: 'cable', wire: 0.8, stations: 15 } },
+      { key: 'bead', type: 'motif-bead', parent: 'b', anchor: 'station', all: true, params: { size: 4.4, beadMat: 'metal' } },
+      { key: 'c1', type: 'pendantArt', parent: 'b', anchor: 'station', index: 4, params: { design: 'heart', height: 10, thickness: 0.8 } },
+      { key: 'c1s', type: 'stone', parent: 'c1', anchor: 'socket', params: { shape: 'round', size: 2 }, gem: 'ruby' },
+      { key: 'c2', type: 'pendantArt', parent: 'b', anchor: 'station', index: 7, params: { design: 'clover', height: 10, thickness: 0.8 } },
+      { key: 'c2s', type: 'stone', parent: 'c2', anchor: 'socket', params: { shape: 'round', size: 2.2 }, gem: 'ruby' },
+      { key: 'c3', type: 'pendantArt', parent: 'b', anchor: 'station', index: 10, params: { design: 'evil-eye', height: 10, thickness: 0.8 } },
+      { key: 'c3s', type: 'stone', parent: 'c3', anchor: 'socket', params: { shape: 'cabochon', size: 3.6 }, gem: 'ruby' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'fx-blackbead-kasu-mango', category: 'necklaces', name: 'Black beads with kasu coins and a mango pendant', blurb: 'Nallapusalu chain carrying temple coins, with a big mango motif pendant and bells.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'base', type: 'necklaceBase', params: { length: 24, shape: 'V', stations: 10, coverage: 62, gap: 8, style: 'blackbeads', wire: 1.1 } },
+      { key: 'coin', type: 'motif-kasu', parent: 'base', anchor: 'station', all: true, params: { size: 8, thickness: 1 } },
+      { key: 'cs', type: 'stone', parent: 'coin', anchor: 'socket', all: true, params: { shape: 'cabochon', size: 1.8 }, gem: 'kemp-red', altGem: 'kemp-green' },
+      { key: 'mango', type: 'motif-mango', parent: 'base', anchor: 'center', params: { size: 22, thickness: 1.8 } },
+      { key: 'ms', type: 'stone', parent: 'mango', anchor: 'socket', params: { shape: 'cabochon', size: 5, ratio: 1.25 }, gem: 'kemp-green' },
+      { key: 'mr', type: 'stone', parent: 'mango', anchor: 'socket-ring', params: { shape: 'cabochon', size: 2.4 }, gem: 'kemp-red' },
+      { key: 'mb', type: 'ghungroo', parent: 'mango', anchor: 'drop', params: { size: 3 } },
+    ],
+  },
+  {
+    id: 'fx-rose-heart-bangle', category: 'bangles', name: 'Rose gold stone bangle with heart charms', blurb: 'Slim rose gold bangle set with small stones, three heart charms hanging at the front.', metal: '18k-rose',
+    parts: [
+      { key: 'b', type: 'bangle', params: { size: '2-6', width: 3, thickness: 2, profile: 'court', stations: 18 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 2, height: 0.9 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 2 }, gem: 'diamond' },
+      { key: 'h1', type: 'pendantArt', parent: 'b', anchor: 'station', index: 17, params: { design: 'heart', height: 10, thickness: 0.8 } },
+      { key: 'h1s', type: 'stone', parent: 'h1', anchor: 'socket', params: { shape: 'round', size: 2 }, gem: 'diamond' },
+      { key: 'h2', type: 'pendantArt', parent: 'b', anchor: 'station', index: 0, params: { design: 'heart', height: 10, thickness: 0.8 } },
+      { key: 'h2s', type: 'stone', parent: 'h2', anchor: 'socket', params: { shape: 'round', size: 2 }, gem: 'diamond' },
+      { key: 'h3', type: 'pendantArt', parent: 'b', anchor: 'station', index: 1, params: { design: 'heart', height: 10, thickness: 0.8 } },
+      { key: 'h3s', type: 'stone', parent: 'h3', anchor: 'socket', params: { shape: 'round', size: 2 }, gem: 'diamond' },
+    ],
+  },
+];

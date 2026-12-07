@@ -125,3 +125,50 @@ Fusion ideas already used (avoid repeating): peacock + kasu, polki + temple coin
 - Gold jewellery now has a Bracelets tab with 8 cards (ds-br-*): 4 for men (Cuban, Om box, Nawabi rope, rudraksha) and 4 for women/girls (ruby flower, Lakshmi coin, pearl heart, Dubai filigree). Each has a designMap entry.
 - stock-e (Heraeus, fingers removed) and stock-g (Siri 1 g) are now shown on the espresso background.
 - real-bars has natural grain; its caption is "Al Etihad 100 g · 999.0 · from our counter" (Sujan asked for this).
+
+## Day 3 (2026-12-07): new 3D studio designs and final polish
+
+### What was added
+- **17 new 3D templates** in `DAILY_TEMPLATES` (`src/engine/fusion.ts`, spread into `TEMPLATES` after `FUSION_TEMPLATES`). All are listed in `PIECES.women` and `STYLE_NAMES` in `src/site/designer.ts`, and every one has at least one real `stone` part, so the stone picker, gold colour, size and (for chains/bracelets) thickness all change it.
+
+| Group | Template id | Studio piece | Default metal |
+|---|---|---|---|
+| Beads | bd-gold-bead-chain (round beads + small stone medallion) | Necklace | 22K yellow |
+| Beads | bd-bead-bracelet (big round beads + flower charm with stone) | Bracelet | 22K yellow |
+| Beads | bd-nallapusalu-gold-beads (black beads, gold bead stations, flower pendant) | Necklace | 22K yellow |
+| Beads | bd-pearl-gold-mala (gold beads each with a pearl drop, kundan medallion) | Necklace | 22K yellow |
+| Rose gold | rg-stacking-ring | Ring | 18K rose |
+| Rose gold | rg-heart-pendant (halo centre + pearl drop) | Pendant | 18K rose |
+| Rose gold | rg-flower-stud | Earrings | 18K rose |
+| Rose gold | rg-stone-bangle (small bezel stones + front flower) | Bangle | 18K rose |
+| Everyday | dl-tiny-studs | Earrings | 22K yellow |
+| Everyday | dl-nose-pin (single, not a pair) | Earrings | 22K yellow |
+| Everyday | dl-toe-ring (mettelu, wave band) | Ring | 22K yellow |
+| Everyday | dl-baby-bangle (bells, flower, black bead) | Bangle | 22K yellow |
+| Everyday | dl-charm-pendant (small clover) | Pendant | 22K yellow |
+| Everyday | dl-daily-chain (thin Singapore chain + solitaire slider) | Chain | 22K yellow |
+| Fusion | fx-bead-charm-bracelet (gold beads + heart, clover, evil-eye charms) | Bracelet | 22K yellow |
+| Fusion | fx-blackbead-kasu-mango (black beads + kasu coins + mango pendant) | Necklace | 22K yellow, antique |
+| Fusion | fx-rose-heart-bangle (rose stone bangle + three heart charms) | Bangle | 18K rose |
+
+Fusion ideas now used (add to the Day 1 list): gold beads + charms, black beads + kasu + mango, rose stone bangle + heart charms.
+
+### Engine changes
+- Template parts can take `index` (place one part at one anchor, e.g. a single charm on station 7 of a bracelet). Used by the bead bracelet, bead charm bracelet and rose heart bangle.
+- Baby bangle sizes `1-4`…`1-12` added to `BANGLE_SIZES`. `sizeOptions(piece, audience, style)` now takes the style: the baby bangle offers 1-4…1-12 (age shown) and the toe ring sizes 1–8.
+- Test: `day 3 styles` in `designer.test.ts` builds every new style with every stone and every gold colour and checks stones are present (none when "No stones"). The add-on test timeout went up to 30 s because there are more styles.
+
+### Checks done
+- Every new style opened in the built studio with the `bhavani:design` event and screenshotted: nothing collapses to the centre, stones visible. All 24 stones were tried on the rose heart pendant and all 4 gold colours on the stacking ring (plus rose/white on the pearl mala).
+- First render of a bracelet with a flower motif on a station showed the stone edge-on; it was changed to a hanging flower charm so the stone faces the viewer.
+
+### designMap
+- `ds-sv-baby-bangles` → `dl-baby-bangle` (white metal, onyx centre). The baby bangle card in Silver now has "Change this design".
+- `ds-rose-flower-bangle` and `ds-rose-pink-flower` → `rg-stone-bangle` (pictures unchanged).
+- Coins, bars, gift boxes and silver pooja/gift items still have no 3D template (on purpose).
+
+### Final pass
+- Desktop 1440 and mobile 390: no horizontal overflow (scrollWidth = viewport), no broken images, no page errors, "Chitti" appears nowhere. Only console error is the Google Fonts request failing in the sandbox.
+- Note: Playwright full-page screenshots of this long page come out white at the bottom; scroll-and-viewport screenshots show the footer is fine.
+- No new landing pictures were made on Day 3 (the new designs live in the 3D studio). If Sujan wants cards for them, add a "Beads & daily wear" tab with 4 or 8 Gemini pictures and point each at the template above.
+- Publishing: the `claude-artifacts publish_files` tool was not available in this session; dist/ was published to the same artifact with the Artifact tool (same link).

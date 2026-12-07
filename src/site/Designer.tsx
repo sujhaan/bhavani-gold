@@ -91,7 +91,7 @@ export default function Designer() {
   const parts = design.nodes.filter((n) => n.visible && (copies[n.id] ?? 0) > 0);
   const box = useMemo(() => pairBounds(design), [design]);
   const w = useMemo(() => estimateWeight(design), [design]);
-  const sz = sizeOptions(cfg.piece, cfg.audience);
+  const sz = sizeOptions(cfg.piece, cfg.audience, cfg.style);
   const piece = PIECES[cfg.audience].find((p) => p.id === cfg.piece) ?? PIECES[cfg.audience][0];
   const dims = box.isEmpty() ? null : box.getSize(new THREE.Vector3());
 

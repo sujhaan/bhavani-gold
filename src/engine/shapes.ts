@@ -20,7 +20,7 @@ class ArcCurve extends THREE.Curve<THREE.Vector3> {
 }
 export const RING_SIZES = Array.from({ length: 30 }, (_, i) => i + 1);
 export function ringInnerDiameter(indianSize: number): number { return 12.75 + 0.327 * indianSize; }
-export const BANGLE_SIZES: Record<string, number> = { '2-2': 54.0, '2-4': 57.2, '2-6': 60.3, '2-8': 63.5, '2-10': 66.7, '2-12': 69.9 };
+export const BANGLE_SIZES: Record<string, number> = { '1-4': 34.9, '1-6': 38.1, '1-8': 41.3, '1-10': 44.5, '1-12': 47.6, '2-2': 54.0, '2-4': 57.2, '2-6': 60.3, '2-8': 63.5, '2-10': 66.7, '2-12': 69.9 };
 
 export function band(innerD: number, width: number, thick: number, profile: string, pattern: string, stations: number, arcDeg: number, full: boolean, openingDeg = 0): Built {
   const R = innerD / 2 + thick / 2;

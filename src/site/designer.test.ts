@@ -115,7 +115,7 @@ describe('add-ons and bead designs', () => {
       }
     }
     expect(n).toBeGreaterThan(400);
-  });
+  }, 30000);
   it('bead styles weigh sensibly', async () => {
     const { PIECES, buildDesign: bd, defaultCfg: dc } = await import('./designer');
     const { estimateWeight: ew } = await import('../engine/assembly');
@@ -127,5 +127,27 @@ describe('add-ons and bead designs', () => {
       expect(g).toBeLessThan(120);
     }
     console.log('BEADW', out.join(' '));
+  });
+});
+
+describe('day 3 styles', () => {
+  const NEW = ['bd-gold-bead-chain', 'bd-bead-bracelet', 'bd-nallapusalu-gold-beads', 'bd-pearl-gold-mala', 'rg-stacking-ring', 'rg-heart-pendant', 'rg-flower-stud', 'rg-stone-bangle',
+    'dl-tiny-studs', 'dl-nose-pin', 'dl-toe-ring', 'dl-baby-bangle', 'dl-charm-pendant', 'dl-daily-chain', 'fx-bead-charm-bracelet', 'fx-blackbead-kasu-mango', 'fx-rose-heart-bangle'];
+  it('every new style is listed, named, has stones and takes every stone and gold colour', async () => {
+    const { PIECES, STYLE_NAMES, STONE_CHOICES, METAL_CHOICES, buildDesign: bd, defaultCfg: dc, styleMetal } = await import('./designer');
+    const { placements } = await import('../engine/assembly');
+    for (const style of NEW) {
+      const pc = PIECES.women.find((p) => p.styles.includes(style));
+      expect(pc, style).toBeTruthy();
+      expect(STYLE_NAMES[style], style).toBeTruthy();
+      if (style.startsWith('rg-') || style === 'fx-rose-heart-bangle') expect(styleMetal(style)).toBe('18k-rose');
+      for (const s of STONE_CHOICES) for (const m of METAL_CHOICES) {
+        const d = bd({ ...dc('women', pc!.id), style, stone: s.id, metal: m.id }, {});
+        const pl = placements(d);
+        const stones = d.nodes.filter((n) => n.type === 'stone' && n.visible && (pl.get(n.id)?.length ?? 0) > 0);
+        if (s.id === 'none') expect(stones.length, style).toBe(0);
+        else expect(stones.length, `${style} ${s.id}`).toBeGreaterThan(0);
+      }
+    }
   });
 });

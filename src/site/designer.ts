@@ -23,13 +23,13 @@ export const CHAIN_PENDANTS: { id: string; label: string }[] = [
 type PieceDef = { id: Piece; label: string; styles: string[] };
 export const PIECES: Record<Audience, PieceDef[]> = {
   women: [
-    { id: 'necklace', label: 'Necklace', styles: ['mango-haram', 'kasu-mala', 'gundla-mala', 'pearl-mala', 'nallapusalu', 'dubai-lira-necklace', 'dubai-filigree-collar', 'station-necklace', 'pearl-haram', 'polki-choker', 'floral-choker', 'layered-set', 'mangalsutra', 'fx-peacock-kasu-haram', 'fx-polki-coin-choker', 'fx-mango-diamond-haram', 'fx-leaf-chandbali-necklace'] },
-    { id: 'earrings', label: 'Earrings', styles: ['temple-jhumka', 'chandbali', 'bead-hoops', 'pearl-drop-studs', 'dubai-chandelier', 'lira-earrings', 'evil-eye-earrings', 'polki-studs', 'solitaire-stud', 'huggies', 'drop-earring', 'floral-stud', 'hoop-bali', 'fx-peacock-jhumka-chandbali', 'fx-polki-jhumka-emerald', 'fx-coin-halo-bell-drop', 'fx-diamond-chandbali-pearl'] },
-    { id: 'bangle', label: 'Bangle', styles: ['peacock-kada', 'polki-kada', 'bead-bangle', 'dubai-coin-bangle', 'dubai-broad-kada', 'stone-bangle', 'open-cuff', 'twisted-bangle', 'plain-kada', 'fx-peacock-polki-kada', 'fx-kasu-twist-kada', 'fx-mango-diamond-bangle', 'fx-navratna-flower-kada'] },
-    { id: 'ring', label: 'Ring', styles: ['solitaire', 'halo-ring', 'navratna-ring', 'bead-ring', 'peacock-ring', 'half-eternity', 'stack-rings', 'plain-band', 'fx-peacock-diamond-ring', 'fx-navratna-polki-ring', 'fx-lotus-solitaire-ring', 'fx-halo-beaded-ring'] },
-    { id: 'pendant', label: 'Pendant', styles: ['art-heart', 'art-butterfly', 'art-evil-eye', 'art-hamsa', 'art-rub-star', 'art-arabesque', 'art-lira', 'art-quatrefoil', 'art-bar', 'art-infinity', 'art-moon-star', 'art-flower', 'art-om', 'art-drop', 'art-star', 'art-clover', 'art-leaf', 'art-sunburst', 'peacock-pendant', 'temple-pendant', 'halo-pendant', 'heart-pendant', 'solitaire-drop', 'fx-peacock-coin-pendant', 'fx-chandbali-jhumka-pendant', 'fx-lotus-halo-pendant', 'fx-leaf-bell-pendant'] },
-    { id: 'chain', label: 'Chain', styles: ['singapore-chain', 'rope-chain', 'box-chain', 'paperclip-chain', 'snake-chain', 'cable-chain', 'ball-chain', 'figaro-chain'] },
-    { id: 'bracelet', label: 'Bracelet', styles: ['tennis-bracelet', 'snake-bracelet', 'bead-bracelet', 'evil-eye-bracelet', 'lira-bracelet', 'charm-bracelet', 'cable-bracelet'] },
+    { id: 'necklace', label: 'Necklace', styles: ['mango-haram', 'kasu-mala', 'gundla-mala', 'pearl-mala', 'nallapusalu', 'dubai-lira-necklace', 'dubai-filigree-collar', 'station-necklace', 'pearl-haram', 'polki-choker', 'floral-choker', 'layered-set', 'mangalsutra', 'fx-peacock-kasu-haram', 'fx-polki-coin-choker', 'fx-mango-diamond-haram', 'fx-leaf-chandbali-necklace', 'bd-gold-bead-chain', 'bd-nallapusalu-gold-beads', 'bd-pearl-gold-mala', 'fx-blackbead-kasu-mango'] },
+    { id: 'earrings', label: 'Earrings', styles: ['temple-jhumka', 'chandbali', 'bead-hoops', 'pearl-drop-studs', 'dubai-chandelier', 'lira-earrings', 'evil-eye-earrings', 'polki-studs', 'solitaire-stud', 'huggies', 'drop-earring', 'floral-stud', 'hoop-bali', 'fx-peacock-jhumka-chandbali', 'fx-polki-jhumka-emerald', 'fx-coin-halo-bell-drop', 'fx-diamond-chandbali-pearl', 'rg-flower-stud', 'dl-tiny-studs', 'dl-nose-pin'] },
+    { id: 'bangle', label: 'Bangle', styles: ['peacock-kada', 'polki-kada', 'bead-bangle', 'dubai-coin-bangle', 'dubai-broad-kada', 'stone-bangle', 'open-cuff', 'twisted-bangle', 'plain-kada', 'fx-peacock-polki-kada', 'fx-kasu-twist-kada', 'fx-mango-diamond-bangle', 'fx-navratna-flower-kada', 'rg-stone-bangle', 'fx-rose-heart-bangle', 'dl-baby-bangle'] },
+    { id: 'ring', label: 'Ring', styles: ['solitaire', 'halo-ring', 'navratna-ring', 'bead-ring', 'peacock-ring', 'half-eternity', 'stack-rings', 'plain-band', 'fx-peacock-diamond-ring', 'fx-navratna-polki-ring', 'fx-lotus-solitaire-ring', 'fx-halo-beaded-ring', 'rg-stacking-ring', 'dl-toe-ring'] },
+    { id: 'pendant', label: 'Pendant', styles: ['art-heart', 'art-butterfly', 'art-evil-eye', 'art-hamsa', 'art-rub-star', 'art-arabesque', 'art-lira', 'art-quatrefoil', 'art-bar', 'art-infinity', 'art-moon-star', 'art-flower', 'art-om', 'art-drop', 'art-star', 'art-clover', 'art-leaf', 'art-sunburst', 'peacock-pendant', 'temple-pendant', 'halo-pendant', 'heart-pendant', 'solitaire-drop', 'fx-peacock-coin-pendant', 'fx-chandbali-jhumka-pendant', 'fx-lotus-halo-pendant', 'fx-leaf-bell-pendant', 'rg-heart-pendant', 'dl-charm-pendant'] },
+    { id: 'chain', label: 'Chain', styles: ['singapore-chain', 'rope-chain', 'box-chain', 'paperclip-chain', 'snake-chain', 'cable-chain', 'ball-chain', 'figaro-chain', 'dl-daily-chain'] },
+    { id: 'bracelet', label: 'Bracelet', styles: ['tennis-bracelet', 'snake-bracelet', 'bead-bracelet', 'evil-eye-bracelet', 'lira-bracelet', 'charm-bracelet', 'cable-bracelet', 'bd-bead-bracelet', 'fx-bead-charm-bracelet'] },
   ],
   men: [
     { id: 'chain', label: 'Chain', styles: ['men-cuban', 'men-rope', 'men-box', 'men-figaro', 'men-snake'] },
@@ -59,6 +59,11 @@ export const STYLE_NAMES: Record<string, string> = {
   'men-stud': 'Round stud', 'men-square-stud': 'Square stud',
   // fusion designs (2–3 traditional pieces in one)
   'fx-peacock-kasu-haram': 'Peacock kasu haram', 'fx-polki-coin-choker': 'Polki coin choker', 'fx-mango-diamond-haram': 'Mango diamond haram', 'fx-leaf-chandbali-necklace': 'Leaf & chandbali', 'fx-peacock-jhumka-chandbali': 'Peacock jhumka chandbali', 'fx-polki-jhumka-emerald': 'Polki jhumka', 'fx-coin-halo-bell-drop': 'Coin, halo & bells', 'fx-diamond-chandbali-pearl': 'Diamond chandbali', 'fx-peacock-polki-kada': 'Peacock polki kada', 'fx-kasu-twist-kada': 'Kasu twist kada', 'fx-mango-diamond-bangle': 'Mango diamond bangle', 'fx-navratna-flower-kada': 'Navratna flowers', 'fx-peacock-diamond-ring': 'Peacock diamond band', 'fx-navratna-polki-ring': 'Navratna twist', 'fx-lotus-solitaire-ring': 'Lotus solitaire', 'fx-halo-beaded-ring': 'Halo on gold beads', 'fx-peacock-coin-pendant': 'Peacock coin', 'fx-chandbali-jhumka-pendant': 'Chandbali jhumka', 'fx-lotus-halo-pendant': 'Lotus halo', 'fx-leaf-bell-pendant': 'Leaf with bells',
+  // Day 3: beads, rose gold, small everyday pieces, more fusion
+  'bd-gold-bead-chain': 'Gold bead chain', 'bd-bead-bracelet': 'Round beads + stone', 'bd-nallapusalu-gold-beads': 'Black beads + gold clusters', 'bd-pearl-gold-mala': 'Pearl & gold bead mala',
+  'rg-stacking-ring': 'Rose stacking ring', 'rg-heart-pendant': 'Rose heart', 'rg-flower-stud': 'Rose flower studs', 'rg-stone-bangle': 'Rose bangle, small stones',
+  'dl-tiny-studs': 'Tiny studs', 'dl-nose-pin': 'Nose pin', 'dl-toe-ring': 'Toe ring (mettelu)', 'dl-baby-bangle': 'Baby bangle', 'dl-charm-pendant': 'Small charm', 'dl-daily-chain': 'Thin daily chain',
+  'fx-bead-charm-bracelet': 'Beads with charms', 'fx-blackbead-kasu-mango': 'Black beads, kasu & mango', 'fx-rose-heart-bangle': 'Rose bangle with hearts',
 };
 
 export const METAL_CHOICES: { id: MetalChoice; label: string; sub: string; colour: string }[] = [
@@ -96,8 +101,11 @@ export const STONE_CHOICES: { id: StoneChoice; label: string; colour: string }[]
   { id: 'pearl', label: 'Pearl', colour: 'radial-gradient(circle at 35% 30%,#fffdf8,#e9dcc6)' },
 ];
 
-export function sizeOptions(piece: Piece, audience: Audience): { label: string; values: (string | number)[]; display: (v: string | number) => string; def: number } {
+export function sizeOptions(piece: Piece, audience: Audience, style = ''): { label: string; values: (string | number)[]; display: (v: string | number) => string; def: number } {
   const men = audience === 'men';
+  // small pieces with their own size range
+  if (style === 'dl-baby-bangle') return { label: 'Baby bangle size', values: ['1-4', '1-6', '1-8', '1-10', '1-12'], display: (v) => `${v} (${({ '1-4': '0–6 months', '1-6': '6–12 months', '1-8': '1–2 years', '1-10': '2–4 years', '1-12': '4–6 years' } as Record<string, string>)[String(v)]})`, def: 2 };
+  if (style === 'dl-toe-ring') return { label: 'Toe ring size', values: [1, 2, 3, 4, 5, 6, 7, 8], display: (v) => `Size ${v}`, def: 2 };
   switch (piece) {
     case 'ring': return men ? { label: 'Ring size', values: [16, 18, 20, 22, 24, 26], display: (v) => `Size ${v}`, def: 2 } : { label: 'Ring size', values: [8, 10, 12, 14, 16, 18, 20, 22], display: (v) => `Size ${v}`, def: 3 };
     case 'bangle': return men ? { label: 'Kada size', values: ['2-8', '2-10', '2-12'], display: (v) => String(v), def: 1 } : { label: 'Bangle size', values: ['2-2', '2-4', '2-6', '2-8', '2-10'], display: (v) => String(v), def: 2 };
@@ -131,7 +139,7 @@ export function defaultCfg(audience: Audience = 'women', piece?: Piece): Cfg {
   const p = PIECES[audience].find((x) => x.id === piece) ?? PIECES[audience][0];
   const style = p.styles[0];
   const t = TEMPLATES.find((x) => x.id === style)!;
-  return { audience, piece: p.id, style, metal: (t.metal === '24k-yellow' || t.metal === 'silver-925' ? '22k-yellow' : t.metal) as MetalChoice, finish: t.finish === 'antique' ? 'antique' : 'polished', stone: styleStone(style), size: sizeOptions(p.id, audience).def, thick: 1 };
+  return { audience, piece: p.id, style, metal: (t.metal === '24k-yellow' || t.metal === 'silver-925' ? '22k-yellow' : t.metal) as MetalChoice, finish: t.finish === 'antique' ? 'antique' : 'polished', stone: styleStone(style), size: sizeOptions(p.id, audience, style).def, thick: 1 };
 }
 
 /** A customer's change to one part (keyed by stable node id). */
@@ -300,7 +308,7 @@ function baseDesign(cfg: Cfg): Design {
   const t0 = TEMPLATES.find((x) => x.id === cfg.style) ?? TEMPLATES[0];
   const { t, pendantKey } = withAddons(cfg, t0);
   const d = instantiate(t as typeof t0, true);
-  const sz = sizeOptions(cfg.piece, cfg.audience);
+  const sz = sizeOptions(cfg.piece, cfg.audience, cfg.style);
   const sizeVal = sz.values[cfg.size] ?? sz.values[sz.def];
   for (const n of d.nodes) {
     n.material.metal = cfg.metal as MetalId;
@@ -352,7 +360,7 @@ function baseDesign(cfg: Cfg): Design {
 }
 
 export function cfgSummary(cfg: Cfg): string[] {
-  const sz = sizeOptions(cfg.piece, cfg.audience);
+  const sz = sizeOptions(cfg.piece, cfg.audience, cfg.style);
   const metal = METAL_CHOICES.find((m) => m.id === cfg.metal)!;
   const piece = PIECES[cfg.audience].find((p) => p.id === cfg.piece)!;
   return [
