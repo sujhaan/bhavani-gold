@@ -646,3 +646,6 @@ body { overflow-x: clip; }
   .cat-switch button { padding: 11px 16px; font-size: 17px; }
   .collections .tabs.scroll-tabs { flex-wrap: nowrap; border-radius: 999px; display: flex; }
 }
+
+.silver-counter { margin-top: 34px; }
+.silver-counter .cs-row figure img { aspect-ratio: 3 / 2; object-fit: cover; }

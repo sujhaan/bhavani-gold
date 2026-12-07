@@ -270,7 +270,7 @@ function Gold() {
       <div className="counter-strip" data-reveal>
         <p className="kicker gold">From our counter · this week</p>
         <div className="cs-row">
-          {([['stock-e', 'Heraeus · 100 g · 999.9'], ['stock-f', 'MMTC-PAMP · 100 g · 999.0 · with certificate'], ['stock-b', 'SAM Precious Metals · 100 g · 999.0'], ['stock-a', 'SAM and Emirates Gold · 100 g each'], ['stock-c', 'Emirates Gold · 100 g · with certificate'], ['stock-g', 'Siri Gold · 1 g · 999'], ['stock-d', 'Every bar comes with its certificate']] as const).map(([id, cap]) => (
+          {([['stock-e', 'Heraeus · 100 g · 999.9'], ['stock-f', 'MMTC-PAMP · 100 g · 999.0 · with certificate'], ['stock-h', 'SAM Precious Metals · 100 g · 999.0 · with certificate'], ['stock-b', 'SAM Precious Metals · 100 g · 999.0'], ['stock-a', 'SAM and Emirates Gold · 100 g each'], ['stock-c', 'Emirates Gold · 100 g · with certificate'], ['stock-g', 'Siri Gold · 1 g · 999'], ['stock-d', 'Every bar comes with its certificate']] as const).map(([id, cap]) => (
             <figure key={id}><img src={photo(id)} alt={cap} loading="lazy" style={id === 'stock-c' ? { objectPosition: '18% center' } : undefined} /><figcaption>{cap}</figcaption></figure>
           ))}
         </div>
@@ -312,7 +312,7 @@ function Creations() {
     <section className="creations" id="creations">
       <div className="sec-head row-head" data-reveal>
         <div><p className="kicker gold">03 — Designs we make</p><h2 className="h2">Pick a look.<br /><em>We’ll make it.</em></h2></div>
-        <p className="lead">Necklaces, harams, earrings and pendants we can make for you. Tap one to see it bigger, ask the price on WhatsApp, or change it in 3D.</p>
+        <p className="lead">Necklaces, harams, earrings and pendants we can make for you. Tap one to see it bigger and ask the price on WhatsApp.</p>
       </div>
       <div className="chips" data-reveal>{cats.map((c) => <button key={c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>{c}</button>)}</div>
       <div className="gallery">
@@ -333,7 +333,6 @@ function Creations() {
               <h3>{cur.title}</h3>
               <p className="small">Weight and price depend on the exact piece — ask us.</p>
               <a className="pill gold" href={askPrice(cur.id, cur.title)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
-              <button className="pill ghost" onClick={() => { setOpen(null); editDesign(photo(cur.id), cur.title, undefined, cur.id); }}>Change this design</button>
               <div className="lb-nav"><button onClick={() => setOpen((open! - 1 + list.length) % list.length)}><Icon name="back" /></button><button onClick={() => setOpen((open! + 1) % list.length)}><Icon name="arrow" /></button><button onClick={() => setOpen(null)}><Icon name="x" /></button></div>
             </div>
           </div>
@@ -390,6 +389,8 @@ function editDesign(url: string, name: string, mask?: string, id?: string) {
   document.getElementById('design')?.scrollIntoView({ behavior: 'smooth' });
   window.dispatchEvent(new CustomEvent('bhavani:edit', { detail: { url, name, piece, mask } }));
 }
+// "Change this design" buttons are switched off for this version; kept for a later release.
+void editDesign;
 
 function Styles() {
   const [tab, setTab] = useState<StyleTab>('Diamonds');
@@ -428,7 +429,7 @@ function Styles() {
               <p className="mono">{x.karat}</p>
               <h3>{x.name}</h3>
               <p>{x.note}</p>
-              <div className="style-cta"><button className="ul" onClick={() => editDesign(photo(x.img), x.name, `photos/cut-${x.img}.png`, x.img)}>Change this design</button><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask price</a></div>
+              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask price</a></div>
             </article>
           ))}
         </div>
@@ -509,14 +510,14 @@ const SILVER_ITEMS: Item[] = [
 ];
 const CATS: { id: Cat; label: string; tabs: string[]; items: Item[]; kicker: string; h: [string, string]; lead: string; fine: string }[] = [
   { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
-    lead: 'Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Open any one in the 3D studio and change it.',
-    fine: 'Design pictures, shown for ideas. Tap “Change this design” to edit each one in 3D. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.' },
+    lead: 'Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Tap one to see it bigger and ask the price on WhatsApp.',
+    fine: 'Design pictures, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.' },
   { id: 'bullion', label: 'Gold bars & coins', tabs: ['Bars', 'Coins', 'Gift boxes'], items: BULLION_ITEMS, kicker: 'Gold bars & coins · 24K', h: ['Biscuits, coins', 'and gift boxes.'],
     lead: 'We sell 24K 999 biscuits of 100 g and 50 g, and small coins. Coin designs and gift packing below are ideas we can make or source on order; ask us on WhatsApp.',
     fine: 'Pictures are illustrations, not our stock. Ask us for today’s rate and which coin designs are available.' },
   { id: 'silver', label: 'Silver', tabs: ['Bars & coins', 'Pooja items', 'Anklets', 'Kada & bracelets', 'Gifts'], items: SILVER_ITEMS, kicker: 'Silver · on order', h: ['Silver bars, pooja items,', 'pattilu and gifts.'],
-    lead: 'Silver designs we can make or source on order. Like one? Ask us on WhatsApp; anklets and kadas also open in the 3D studio.',
-    fine: 'Design pictures, shown for ideas; we can make or source these on order — ask us on WhatsApp. The 3D studio shows silver pieces in white metal. Ask us for today’s rate.' },
+    lead: 'Silver designs we can make or source on order. Like one? Ask us on WhatsApp.',
+    fine: 'Design pictures, shown for ideas; we can make or source these on order — ask us on WhatsApp. Ask us for today’s rate.' },
 ];
 
 function Collections() {
@@ -546,12 +547,22 @@ function Collections() {
               <p className="mono">{x.karat}</p>
               <h3>{x.name}</h3>
               <p>{x.note}</p>
-              <div className="style-cta">{canEdit && <button className="ul" onClick={() => editDesign(photo(x.img), x.name, mask, x.img)}>Change this design</button>}<a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">{cat === 'gold' ? 'Ask price' : 'Ask today’s rate'}</a></div>
+              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">{cat === 'gold' ? 'Ask price' : 'Ask today’s rate'}</a></div>
             </article>
           );
         })}
       </div>
       <p className="small fine-note">{c.fine}</p>
+      {cat === 'silver' && (
+        <div className="counter-strip silver-counter">
+          <p className="kicker gold">From our counter · silver</p>
+          <div className="cs-row">
+            {([['sv-counter-granules', 'Live counter · pure silver granules'], ['sv-counter-granules-tray', 'Live counter · silver granules by weight'], ['sv-counter-coin-set', 'Silver coins · Lakshmi, Ganesha & more'], ['sv-counter-lakshmi-pair', 'Lakshmi–Ganesha silver coins'], ['sv-counter-ganesha-coin', 'Ganesha silver coin'], ['sv-counter-om-coin', 'Om silver coin']] as const).map(([id, cap]) => (
+              <figure key={id}><img src={photo(id)} alt={cap} loading="lazy" /><figcaption>{cap}</figcaption></figure>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -565,7 +576,7 @@ function gallerySpan(n: number, i: number): React.CSSProperties {
   return { ['--c4' as string]: c4, ['--c2' as string]: c2 } as React.CSSProperties;
 }
 
-/** One viewer for every jewellery picture: fits the screen, with Ask price and Change this design. */
+/** One viewer for every jewellery picture: fits the screen, with Ask price. */
 function ItemViewer() {
   const [v, setV] = useState<ViewItem | null>(null);
   useEffect(() => {
@@ -586,7 +597,6 @@ function ItemViewer() {
           {v.note && <p className="small">{v.note}</p>}
           <p className="small">Design code {designCode(v.id)}. Grams and price depend on the size and stones you choose; we confirm both on WhatsApp before anything is made.</p>
           <a className="pill gold" href={askPrice(v.id, v.name, v.karat)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
-          {!v.id.startsWith('bar-') && !v.noEdit && <button className="pill ghost" onClick={() => { setV(null); editDesign(photo(v.id), v.name, v.mask, v.id); }}>Change this design</button>}
           <div className="lb-nav"><button onClick={() => setV(null)} aria-label="Close"><Icon name="x" /></button></div>
         </div>
       </div>
