@@ -161,7 +161,7 @@ export default function NameStudio() {
         <div className="nm-row"><span>Gold</span><div className="nm-seg">{NAME_METALS.map((m) => <button key={m} className={cfg.metal === m ? 'on' : ''} onClick={() => set({ metal: m })}><i style={{ background: METALS[m].colour }} />{METAL_LABEL[m]}</button>)}</div></div>
         <div className="nm-row"><span>Width</span><div className="nm-seg">{NAME_WIDTH.map((x, i) => <button key={x.label} className={cfg.width === i ? 'on' : ''} onClick={() => set({ width: i })}>{x.label}</button>)}</div></div>
         <div className="nm-row"><span>Thickness</span><div className="nm-seg">{NAME_THICK.map((x, i) => <button key={x.label} className={cfg.thick === i ? 'on' : ''} onClick={() => set({ thick: i })}>{x.label}</button>)}</div></div>
-        <button className="btn-wa" onClick={send} disabled={busy}><Icon name="wa" size={20} /> {busy ? 'Preparing picture…' : `Send this ${dLabel.toLowerCase()} on WhatsApp`}</button>
+        <button data-lead="Send name jewellery design" className="btn-wa" onClick={send} disabled={busy}><Icon name="wa" size={20} /> {busy ? 'Preparing picture…' : `Send this ${dLabel.toLowerCase()} on WhatsApp`}</button>
         <p className="nm-fine">Gold weight is a 3D estimate (the real piece can differ by about 0.3–1 g). Chain is priced separately. We confirm exact weight and price on WhatsApp.</p>
       </div>
       {shot && (

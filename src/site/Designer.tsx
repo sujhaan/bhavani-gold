@@ -7,6 +7,7 @@ import { estimateWeight } from '../engine/assembly';
 import { designThumb } from '../studio/thumbs';
 import { Icon } from '../studio/icons';
 import { SITE } from './site';
+import { track } from './leads';
 import PartEditor from './PartEditor';
 import UploadEditor, { type StartPhoto } from './UploadEditor';
 import { startRealPhoto, type PhotoJob } from './realPhoto';
@@ -125,6 +126,8 @@ export default function Designer() {
     // the editor opens next to the piece (desktop) or as a sheet at the bottom (phone): the page never scrolls
     setSel(id); setSpin(false); setHint(false);
   };
+  const touched = useRef(false);
+  useEffect(() => { if (!touched.current) { touched.current = true; return; } const l = cfgSummary(cfg); track('studio', [l[1], l[3], l[4]].filter(Boolean).join(', ').replace(/Metal: |Stones?: /g, '')); }, [cfg]);
   const customLines = overrideSummary(design, ov);
   const stones = allStones ? STONE_CHOICES : STONE_CHOICES.slice(0, 7).concat(STONE_CHOICES.slice(7).filter((x) => x.id === cfg.stone));
 
@@ -357,7 +360,7 @@ export default function Designer() {
 
         <div className="dz-send">
           <button className="btn-real" onClick={makePhoto}>✦ {photoReady ? 'View the real photo' : 'See it as a real photo'}</button>
-          <button className="btn-wa" onClick={sendDesign} disabled={sending}><Icon name="wa" size={20} /> {sending ? 'Preparing picture…' : 'Send this design on WhatsApp'}</button>
+          <button data-lead="Send 3D studio design" className="btn-wa" onClick={sendDesign} disabled={sending}><Icon name="wa" size={20} /> {sending ? 'Preparing picture…' : 'Send this design on WhatsApp'}</button>
           <p className="dz-fine">Sends a picture of your design with its details. Choose WhatsApp, then Bhavani Gold ({SITE.whatsappDisplay}). The gold weight is a 3D estimate; the real piece can differ by 1–5 g. We reply with the exact weight, today’s rate and making charges.</p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { LeadCapture } from './leads';
 import { DESIGN_MAP } from './designMap';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
@@ -261,7 +262,7 @@ function Gold() {
         {[['24K · 999', r.gold24], ['22K · 916', r.gold22]].map(([l, v]) => (
           <div key={l as string}><span className="mono">{l as string}</span><b>{v ? inr(v as number) : 'Ask us'}</b><small>{v ? 'per gram today' : 'today’s rate on WhatsApp'}</small></div>
         ))}
-        <a className="pill dark" href={wa('Hello Bhavani Gold, please share today’s 24K and 22K gold rate.')} target="_blank" rel="noreferrer"><Icon name="wa" /> Get today’s rate</a>
+        <a className="pill dark" href={wa('Hello Bhavani Gold, please share today’s 24K and 22K gold rate.')} data-lead="Today's gold rate" target="_blank" rel="noreferrer"><Icon name="wa" /> Get today’s rate</a>
       </div>
       <div className="bull-media" data-reveal>
         <figure><img src={photo('bullion-banner')} alt="Gold biscuits and coins from 1 g to 100 g" loading="lazy" /></figure>
@@ -286,7 +287,7 @@ function Gold() {
               <p className="mono">{b.kind} · {b.purity}</p>
               <h3>{b.grams >= 1000 ? b.grams / 1000 + ' kg' : b.grams + ' g'}</h3>
               <p className="small">{rate ? `≈ ${inr(rate * b.grams)} before GST` : b.note ?? 'Price at today’s rate'}</p>
-              <a className="pill outline" href={wa(`Hello Bhavani Gold, I want to buy a ${b.grams} g ${b.purity} gold ${b.kind.toLowerCase()}. Please share today’s price.`)} target="_blank" rel="noreferrer">Enquire <Icon name="arrow" /></a>
+              <a className="pill outline" href={wa(`Hello Bhavani Gold, I want to buy a ${b.grams} g ${b.purity} gold ${b.kind.toLowerCase()}. Please share today’s price.`)} data-lead={`Buy ${b.grams} g ${b.purity} ${b.kind}`} target="_blank" rel="noreferrer">Enquire <Icon name="arrow" /></a>
             </article>
           );
         })}
@@ -332,7 +333,7 @@ function Creations() {
               <p className="mono gold">{cur.cat}</p>
               <h3>{cur.title}</h3>
               <p className="small">Weight and price depend on the exact piece — ask us.</p>
-              <a className="pill gold" href={askPrice(cur.id, cur.title)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
+              <a className="pill gold" href={askPrice(cur.id, cur.title)} data-lead={`Price: ${cur.title}`} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
               <div className="lb-nav"><button onClick={() => setOpen((open! - 1 + list.length) % list.length)}><Icon name="back" /></button><button onClick={() => setOpen((open! + 1) % list.length)}><Icon name="arrow" /></button><button onClick={() => setOpen(null)}><Icon name="x" /></button></div>
             </div>
           </div>
@@ -411,7 +412,7 @@ function Styles() {
               <p className="mono">{x.karat}</p>
               <h3>{x.name}</h3>
               <p>{x.note}</p>
-              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask today’s price</a></div>
+              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} data-lead={`Price: ${x.name}`} target="_blank" rel="noreferrer">Ask today’s price</a></div>
             </article>
           ))}
         </div>
@@ -429,7 +430,7 @@ function Styles() {
               <p className="mono">{x.karat}</p>
               <h3>{x.name}</h3>
               <p>{x.note}</p>
-              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">Ask price</a></div>
+              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} data-lead={`Price: ${x.name}`} target="_blank" rel="noreferrer">Ask price</a></div>
             </article>
           ))}
         </div>
@@ -547,7 +548,7 @@ function Collections() {
               <p className="mono">{x.karat}</p>
               <h3>{x.name}</h3>
               <p>{x.note}</p>
-              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} target="_blank" rel="noreferrer">{cat === 'gold' ? 'Ask price' : 'Ask today’s rate'}</a></div>
+              <div className="style-cta"><a className="ul" href={askPrice(x.img, x.name, x.karat)} data-lead={`Price: ${x.name}`} target="_blank" rel="noreferrer">{cat === 'gold' ? 'Ask price' : 'Ask today’s rate'}</a></div>
             </article>
           );
         })}
@@ -596,7 +597,7 @@ function ItemViewer() {
           <h3>{v.name}</h3>
           {v.note && <p className="small">{v.note}</p>}
           <p className="small">Design code {designCode(v.id)}. Grams and price depend on the size and stones you choose; we confirm both on WhatsApp before anything is made.</p>
-          <a className="pill gold" href={askPrice(v.id, v.name, v.karat)} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
+          <a className="pill gold" href={askPrice(v.id, v.name, v.karat)} data-lead={`Price: ${v.name}`} target="_blank" rel="noreferrer"><Icon name="wa" /> Ask price on WhatsApp</a>
           <div className="lb-nav"><button onClick={() => setV(null)} aria-label="Close"><Icon name="x" /></button></div>
         </div>
       </div>
@@ -809,6 +810,7 @@ export default function Landing() {
       <Journal />
       <Cta />
       <Visit />
+      <LeadCapture />
       <a className="wa-float" id="wa-float" href={wa('Hello Bhavani Gold!')} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="wa" size={26} /></a>
     </div>
   );

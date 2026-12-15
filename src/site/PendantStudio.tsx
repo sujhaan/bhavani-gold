@@ -151,7 +151,7 @@ export default function PendantStudio() {
         {d.stones && <div className="nm-row"><span>Stone</span><div className="nm-seg">{P_STONES.map((s) => <button key={s.id} className={cfg.stone === s.id ? 'on' : ''} onClick={() => set({ stone: s.id })}>{s.colour && <i style={{ background: s.colour }} />}{s.label}</button>)}</div></div>}
         <div className="nm-row"><span>Size</span><div className="nm-seg">{P_SIZES.map((x, i) => <button key={x.label} className={cfg.size === i ? 'on' : ''} onClick={() => set({ size: i })}>{x.label}</button>)}</div></div>
         <div className="nm-row"><span>Thickness</span><div className="nm-seg">{P_THICK.map((x, i) => <button key={x.label} className={cfg.thick === i ? 'on' : ''} onClick={() => set({ thick: i })}>{x.label}</button>)}</div></div>
-        <button className="btn-wa" onClick={send} disabled={busy}><Icon name="wa" size={20} /> {busy ? 'Preparing picture…' : `Send this ${d.label.toLowerCase()} on WhatsApp`}</button>
+        <button data-lead="Send pendant design" className="btn-wa" onClick={send} disabled={busy}><Icon name="wa" size={20} /> {busy ? 'Preparing picture…' : `Send this ${d.label.toLowerCase()} on WhatsApp`}</button>
         <p className="nm-fine">Gold weight is a 3D estimate (the real piece can differ by about 0.3–1 g). Chain is priced separately. We confirm exact weight and price on WhatsApp.</p>
       </div>
       {shot && (

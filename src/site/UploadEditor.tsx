@@ -1,3 +1,4 @@
+import { track } from './leads';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '../studio/icons';
@@ -301,7 +302,7 @@ export default function UploadEditor({ onClose, start }: { onClose: () => void; 
                 )}
               </>
             )}
-            <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { load(e.target.files?.[0]); e.target.value = ''; }} />
+            <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { track('other', 'Uploaded own photo in studio'); load(e.target.files?.[0]); e.target.value = ''; }} />
             {err && <p className="error small">{err}</p>}
           </div>
           <div className="up-right">
@@ -331,7 +332,7 @@ export default function UploadEditor({ onClose, start }: { onClose: () => void; 
             <div className="nm-row"><span>Weight you want</span>{chip(WEIGHTS, weight, setWeight)}</div>
             <div className="nm-row"><span>Changes to make</span><div className="nm-seg">{CHANGES.map((x) => <button key={x} className={changes.includes(x) ? 'on' : ''} onClick={() => setChanges((c) => (c.includes(x) ? c.filter((y) => y !== x) : [...c, x]))}>{x}</button>)}</div></div>
             <div className="nm-row"><span>Anything else?</span><textarea className="up-notes" rows={3} maxLength={400} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Example: same design but with Lakshmi in the centre, for my daughter's wedding in March" /></div>
-            <button className="btn-wa" onClick={send} disabled={busy}><Icon name="wa" size={20} /> {busy ? 'Preparing…' : 'Send to Bhavani on WhatsApp'}</button>
+            <button data-lead="Send edited photo design" className="btn-wa" onClick={send} disabled={busy}><Icon name="wa" size={20} /> {busy ? 'Preparing…' : 'Send to Bhavani on WhatsApp'}</button>
             <p className="nm-fine">The picture is sent to us on WhatsApp just as you see it here; choose Remove background to send only the jewellery. The 3D view is made from your photo, so we confirm the design, weight and price on WhatsApp.</p>
           </div>
         </div>
