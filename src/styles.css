@@ -662,3 +662,18 @@ body { overflow-x: clip; }
 .lead-err{margin:0;color:#ff9a8a;font-size:13px}
 .lead-fine{margin:0;font-size:12px;color:#a8998a}
 .lead-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#cdbfa9;font-size:26px;cursor:pointer}
+
+/* phone: 3D studio full screen */
+.dzf-open { display: none; margin-top: 18px; }
+@media (max-width: 900px) { .dzf-open { display: inline-flex; } }
+.design.dz-full { position: fixed; inset: 0; z-index: 70; padding: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.design.dz-full > .sec-head { display: none; }
+.design.dz-full [data-reveal] { opacity: 1 !important; transform: none !important; }
+.dzf-bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; background: rgba(30,21,15,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-2); }
+.dzf-back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--ivory); font: 600 14px/1 var(--sans); cursor: pointer; }
+.dzf-back span { font-size: 18px; color: var(--gold); }
+.dzf-title { margin: 0; font-size: 13px; color: var(--ivory-2); letter-spacing: .02em; }
+.dzf-title b { color: var(--gold); font-weight: 600; }
+.design.dz-full .dz-stage { top: calc(57px + env(safe-area-inset-top)); }
+body.studio-full { overflow: hidden; }
+body.studio-full .hdr, body.studio-full .wa-float { display: none; }

@@ -190,3 +190,7 @@ Fusion ideas now used (add to the Day 1 list): gold beads + charms, black beads 
 - 3D studio pendants: 12 new variants first in the list (ruby halo teardrop, polki lotus, Lakshmi kemp coin, emerald lozenge, navratna medallion, sapphire oval halo, polki chandbali, peacock emerald, ruby heart halo, marquise leaf, mango ruby, modern tablet). Removed the plainest art pendants from the women's list (still in the engine).
 - New stone option "As designed (mixed colours)": designs with more than one stone colour now open with their real colours instead of one colour everywhere.
 - Photo editor fixes found in the upload test: one tap now changes the whole colour family (all emeralds, light and dark, incl. drops the cut missed); gold colour change no longer tints pearls/white stones or the smooth backdrop.
+
+## Dec 17 — phone: 3D studio full screen
+- On phones (≤900 px) the 3D studio opens full screen when the site opens (once per visit/session). Top bar: "← Website" + "Bhavani Gold · 3D studio".
+- "← Website" or the phone's Back returns to the normal page. "Design in 3D" links and a new "Open 3D studio full screen" button reopen it. Desktop unchanged.

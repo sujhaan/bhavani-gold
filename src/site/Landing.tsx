@@ -222,13 +222,52 @@ function Statement() {
   );
 }
 
+const isPhone = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches;
 function DesignSection() {
+  // Phones: the 3D studio opens full screen when the site opens; Back (button or phone back) returns to the normal page.
+  const [full, setFull] = useState(() => {
+    if (!isPhone()) return false;
+    try { return sessionStorage.getItem('bg-studio-full') !== 'done'; } catch { return true; }
+  });
+  const pushed = useRef(false);
+  useEffect(() => {
+    document.body.classList.toggle('studio-full', full);
+    if (!full) return;
+    if (!pushed.current) { history.pushState({ studioFull: 1 }, ''); pushed.current = true; }
+    const onPop = () => { pushed.current = false; setFull(false); };
+    window.addEventListener('popstate', onPop);
+    return () => { window.removeEventListener('popstate', onPop); document.body.classList.remove('studio-full'); };
+  }, [full]);
+  const exit = () => {
+    try { sessionStorage.setItem('bg-studio-full', 'done'); } catch { /* private mode */ }
+    if (pushed.current) history.back(); else setFull(false);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  };
+  const enter = () => { pushed.current = false; setFull(true); };
+  useEffect(() => {
+    // on phones every "Design yours in 3D" link opens the studio full screen
+    const on = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest('a[href="#design"]');
+      if (!a || !isPhone()) return;
+      e.preventDefault(); enter();
+    };
+    document.addEventListener('click', on, true);
+    return () => document.removeEventListener('click', on, true);
+  }, []);
+  useEffect(() => { if (!full) try { sessionStorage.setItem('bg-studio-full', 'done'); } catch { /* */ } }, [full]);
   return (
-    <section className="design" id="design">
+    <section className={`design${full ? ' dz-full' : ''}`} id="design" data-lenis-prevent={full ? '' : undefined}>
+      {full && (
+        <div className="dzf-bar">
+          <button className="dzf-back" onClick={exit} aria-label="Back to the website"><span aria-hidden>←</span> Website</button>
+          <p className="dzf-title"><b>Bhavani Gold</b> · 3D studio</p>
+        </div>
+      )}
       <div className="sec-head" data-reveal>
         <p className="kicker gold">01 — Design it yourself</p>
         <h2 className="h2">Make it yours.<br /><em>In five taps.</em></h2>
         <p className="lead">For women and men — harams, chandbalis, polki, Cuban chains, signet rings, kadas and more, with 20+ stones from kemp and polki to lab-grown diamonds. Turn it around in 3D, then send it to us. It’s a starting idea: our goldsmith refines the details and tells you the exact weight and price.</p>
+        {!full && <button className="pill gold dzf-open" onClick={enter}>Open 3D studio full screen</button>}
       </div>
       <div data-reveal>
         <Suspense fallback={<div className="dz-loading"><span className="spinner" /> Loading 3D studio…</div>}><Designer /></Suspense>
