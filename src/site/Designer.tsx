@@ -308,7 +308,7 @@ export default function Designer() {
                 </button>
               ))}
             </div>
-            <button className="dz-link" onClick={() => setAllStones(!allStones)}>{allStones ? 'Fewer stones' : `More stones (${STONE_CHOICES.length - 7}) — lab diamond, moissanite, navratna…`}</button>
+            <button className="dz-link" onClick={() => setAllStones(!allStones)}>{allStones ? 'Fewer stones' : `More stones (${STONE_CHOICES.length - 7}) — Gomedh, cat's eye, aquamarine, lab diamond, navratna…`}</button>
           </div>
         </div>
 

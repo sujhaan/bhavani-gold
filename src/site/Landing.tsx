@@ -266,7 +266,7 @@ function DesignSection() {
       <div className="sec-head" data-reveal>
         <p className="kicker gold">01 — Design it yourself</p>
         <h2 className="h2">Make it yours.<br /><em>In five taps.</em></h2>
-        <p className="lead">For women and men — harams, chandbalis, polki, Cuban chains, signet rings, kadas and more, with 20+ stones from kemp and polki to lab-grown diamonds. Turn it around in 3D, then send it to us. It’s a starting idea: our goldsmith refines the details and tells you the exact weight and price.</p>
+        <p className="lead">For women and men — harams, chandbalis, polki, Cuban chains, signet rings, kadas and more, with 35+ stones from kemp, polki and Gomedh to lab-grown diamonds. Turn it around in 3D, then send it to us. It’s a starting idea: our goldsmith refines the details and tells you the exact weight and price.</p>
         {!full && <button className="pill gold dzf-open" onClick={enter}>Open 3D studio full screen</button>}
       </div>
       <div data-reveal>

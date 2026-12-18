@@ -3,7 +3,8 @@ export type MetalId = '24k-yellow' | '22k-yellow' | '18k-yellow' | '18k-rose' | 
 export type FinishId = 'polished' | 'matte' | 'antique';
 export type GemId = 'ruby' | 'emerald' | 'sapphire' | 'diamond' | 'kemp-red' | 'kemp-green' | 'pearl' | 'coral' | 'topaz'
   | 'lab-diamond' | 'moissanite' | 'polki' | 'champagne' | 'pink-sapphire' | 'amethyst' | 'blue-topaz' | 'morganite' | 'tanzanite'
-  | 'peridot' | 'garnet' | 'onyx' | 'turquoise' | 'opal' | 'navratna';
+  | 'peridot' | 'garnet' | 'onyx' | 'turquoise' | 'opal' | 'navratna'
+  | 'hessonite' | 'cats-eye' | 'citrine' | 'aquamarine' | 'red-spinel' | 'black-diamond' | 'alexandrite' | 'paraiba' | 'tsavorite' | 'moonstone' | 'lapis' | 'white-sapphire' | 'rose-quartz' | 'smoky-quartz' | 'green-onyx';
 
 export interface MetalDef { id: MetalId; label: string; purity: string; colourName: string; colour: string; density: number }
 export const METALS: Record<MetalId, MetalDef> = {
@@ -47,6 +48,21 @@ export const GEMS: Record<GemId, GemDef> = {
   turquoise: { id: 'turquoise', label: 'Turquoise', colour: '#2fb5aa', density: 2.7, transparent: false, ior: 1.61, roughness: 0.35 },
   opal: { id: 'opal', label: 'Opal', colour: '#e6ecf4', density: 2.1, transparent: false, ior: 1.45, roughness: 0.15 },
   navratna: { id: 'navratna', label: 'Navratna (9 stones)', colour: '#ffffff', density: 3.6, transparent: true, ior: 1.7, roughness: 0.02 },
+  'hessonite': { id: 'hessonite', label: "Gomedh (hessonite)", colour: '#b5651d', density: 3.65, transparent: true, ior: 1.74, roughness: 0.02 },
+  'cats-eye': { id: 'cats-eye', label: "Cat's eye (vaidurya)", colour: '#a08a3e', density: 3.72, transparent: false, ior: 1.75, roughness: 0.08 },
+  'citrine': { id: 'citrine', label: "Citrine", colour: '#e8a317', density: 2.65, transparent: true, ior: 1.55, roughness: 0.02 },
+  'aquamarine': { id: 'aquamarine', label: "Aquamarine", colour: '#8fd3e8', density: 2.7, transparent: true, ior: 1.58, roughness: 0.02 },
+  'red-spinel': { id: 'red-spinel', label: "Red spinel", colour: '#d4143c', density: 3.6, transparent: true, ior: 1.72, roughness: 0.02 },
+  'black-diamond': { id: 'black-diamond', label: "Black diamond", colour: '#1a1a1c', density: 3.52, transparent: false, ior: 2.42, roughness: 0.02 },
+  'alexandrite': { id: 'alexandrite', label: "Alexandrite (green ↔ red)", colour: '#2e7d6b', density: 3.73, transparent: true, ior: 1.75, roughness: 0.02 },
+  'paraiba': { id: 'paraiba', label: "Paraiba-blue tourmaline", colour: '#1fd1d6', density: 3.06, transparent: true, ior: 1.62, roughness: 0.02 },
+  'tsavorite': { id: 'tsavorite', label: "Tsavorite (green garnet)", colour: '#2bb24c', density: 3.6, transparent: true, ior: 1.74, roughness: 0.02 },
+  'moonstone': { id: 'moonstone', label: "Moonstone", colour: '#e8eef6', density: 2.57, transparent: false, ior: 1.53, roughness: 0.18 },
+  'lapis': { id: 'lapis', label: "Lapis lazuli", colour: '#132c70', density: 2.8, transparent: false, ior: 1.5, roughness: 0.3 },
+  'white-sapphire': { id: 'white-sapphire', label: "White sapphire", colour: '#f6f8fb', density: 4.0, transparent: true, ior: 1.77, roughness: 0.0 },
+  'rose-quartz': { id: 'rose-quartz', label: "Rose quartz", colour: '#f2b8c6', density: 2.65, transparent: false, ior: 1.54, roughness: 0.12 },
+  'smoky-quartz': { id: 'smoky-quartz', label: "Smoky quartz", colour: '#7a5c44', density: 2.65, transparent: true, ior: 1.54, roughness: 0.02 },
+  'green-onyx': { id: 'green-onyx', label: "Green onyx", colour: '#2a8a4c', density: 2.65, transparent: false, ior: 1.54, roughness: 0.1 },
 };
 
 /** Navratna: ruby, pearl, coral, emerald, yellow sapphire, diamond, blue sapphire, hessonite, cat's eye. */
