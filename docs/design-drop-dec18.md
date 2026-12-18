@@ -85,3 +85,11 @@ If Sujan answers differently, follow his answer.
 - Necklaces added (15): Temple kemp choker, Diamond tennis choker, Daily leaf vine, Diamond flower cluster, Hyderabadi pearl, Light Lakshmi coin | rare: Gold bib, Quatrefoil collar, Emerald drop choker, Mango choker with pearl drops, Kasu addigai | regular: Heart station, Bar, Y (lariat), Butterfly charm.
 - Swaps: Polki choker → Diamond tennis choker; 2-line layered → Hyderabadi pearl; Short nallapusalu → Light Lakshmi coin; Filigree collar → Quatrefoil collar; Station necklace → Heart station; Evil-eye charm → Butterfly charm.
 - Fix found while checking: necklaces/harams now open at the length they were designed for (chokers were opening at 24").
+
+## Batch 2 done (18 Dec evening) — Bangles & kadas + Bracelets
+- Bangles added (15): Slim stackable set (3), Openable kada, Kemp temple kada (kadiyam), Gajjelu (bells) bangle, Diamond eternity bangle, Antique nakshi bangle | rare: Lozenge-front kada, Kamalam (lotus) kada, Pearl drop bangle, Leaf vine bangle, Infinity bangle | regular: Machine-cut bangle, Wave bangle pair, Flat daily bangle, Gold dot bangle.
+- Swaps: Kemp stone bangle (= stone-set bangle) → Gajjelu; Gaja kada (no elephant shape in the studio) → Lozenge-front kada; Polki screw kada → Kamalam kada; Peacock latkan kada → Pearl drop bangle; Navratna bangle → Leaf vine bangle; Rose flower + pearl → Infinity bangle; Twisted pair → Wave bangle pair; Baby bells bangle → Flat daily bangle.
+- Men's kadas (+4): Heavy knife-edge kada, Om charm kada, Onyx stone kada, Gold stud kada.
+- Bracelets added (15): Mangalsutra bracelet, Diamond flower link, Paperclip, Heart charm, Ruby station, Leaf link | rare: Three-line pearl, ID bar, Lotus bracelet, Kemp temple, Mango | regular: Figaro, Slim rope, Singapore, Slim curb.
+- Swaps: Heart charm (flower charm exists) kept as hearts only; CZ tennis → Diamond flower link; Evil-eye → Ruby station; Haath phool (needs a ring link the studio can't build) → Leaf link; Lion cuff → Lotus bracelet; Cable / ball bead → Figaro / Singapore.
+- Men's bracelets (+4): Heavy Figaro, Om curb, ID plate, Onyx bead. (Rudraksha skipped: no rudraksha bead in the studio yet.)

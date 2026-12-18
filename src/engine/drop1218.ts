@@ -342,3 +342,273 @@ export const NECKLACE_TEMPLATES: Template[] = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------- batch 2: bangles & kadas, bracelets
+const B = (size = '2-6') => ({ size });
+export const BANGLE_TEMPLATES: Template[] = [
+  // popular
+  {
+    id: 'bg-slim-stack-3', category: 'bangles', name: 'Slim stackable set (3)', blurb: 'Three slim bangles worn together: plain, twisted and diamond-set.', metal: '22k-yellow',
+    parts: [
+      { key: 'a', type: 'bangle', params: { ...B(), width: 2.4, thickness: 1.8, profile: 'half-round' }, pos: [0, 0, -3.6] },
+      { key: 'b', type: 'bangle', params: { ...B(), width: 2.4, thickness: 1.8, profile: 'flat', pattern: 'twist' } },
+      { key: 'c', type: 'bangle', params: { ...B(), width: 2.6, thickness: 1.8, profile: 'court', stations: 30 }, pos: [0, 0, 3.6] },
+      { key: 'cz', type: 'setting-bezel', parent: 'c', anchor: 'station', all: true, params: { shape: 'round', size: 1.6, height: 0.7 } },
+      { key: 'cs', type: 'stone', parent: 'cz', anchor: 'stone', all: true, params: { shape: 'round', size: 1.6 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'bg-openable-kada', category: 'bangles', name: 'Openable kada', blurb: 'Broad flat kada that opens on a hinge, with screw knobs at the sides and a flower at the front.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 8, thickness: 1.9, profile: 'flat', stations: 2 } },
+      { key: 'knob', type: 'motif-bead', parent: 'b', anchor: 'station', all: true, params: { size: 4.6, beadMat: 'metal' } },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'top', params: { size: 9, petals: 6, thickness: 1.2 } },
+      { key: 'fs', type: 'stone', parent: 'f', anchor: 'socket', params: { shape: 'round', size: 2.8 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'bg-lakshmi-kadiyam', category: 'bangles', name: 'Kemp temple kada (kadiyam)', blurb: 'Temple kada with a big kemp flower at the front and kemp stones in kundan cups all round.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 7, thickness: 2.4, profile: 'court', stations: 14 } },
+      { key: 'k', type: 'setting-kundan', parent: 'b', anchor: 'station', all: true, params: { shape: 'cabochon', size: 3.4, height: 1.1 } },
+      { key: 'ks', type: 'stone', parent: 'k', anchor: 'stone', all: true, params: { shape: 'cabochon', size: 3.4 }, gem: 'kemp-red', altGem: 'kemp-green' },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'top', params: { size: 17, petals: 8, thickness: 1.5 } },
+      { key: 'fk', type: 'setting-kundan', parent: 'f', anchor: 'socket', params: { shape: 'cabochon', size: 5, height: 1.2 } },
+      { key: 'fks', type: 'stone', parent: 'fk', anchor: 'stone', params: { shape: 'cabochon', size: 5 }, gem: 'kemp-red' },
+      { key: 'fr', type: 'stone', parent: 'f', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 1.8 }, gem: 'kemp-green' },
+    ],
+  },
+  {
+    id: 'bg-gajjelu', category: 'bangles', name: 'Gajjelu (bells) bangle', blurb: 'Slim bangle ringed with tiny gold bells that chime as you move.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 3.4, thickness: 2, profile: 'half-round', stations: 16 } },
+      { key: 'g', type: 'ghungroo', parent: 'b', anchor: 'station', all: true, params: { size: 3 } },
+    ],
+  },
+  {
+    id: 'bg-diamond-eternity', category: 'bangles', name: 'Diamond eternity bangle', blurb: 'White gold bangle with claw-set diamonds all the way round.', metal: '18k-white',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 3.6, thickness: 2.2, profile: 'court', stations: 30 } },
+      { key: 'p', type: 'setting-prong', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 2.8, height: 1.4, prongs: 4 } },
+      { key: 'ps', type: 'stone', parent: 'p', anchor: 'stone', all: true, params: { shape: 'round', size: 2.8 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'bg-antique-nakshi', category: 'bangles', name: 'Antique nakshi bangle', blurb: 'Broad antique bangle with small carved flowers set with rubies all round.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 7, thickness: 2, profile: 'flat', stations: 8 } },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'station', all: true, params: { size: 7.5, petals: 8, thickness: 1.1 } },
+      { key: 'fs', type: 'stone', parent: 'f', anchor: 'socket', all: true, params: { shape: 'cabochon', size: 2.4 }, gem: 'ruby' },
+    ],
+  },
+  // rare
+  {
+    id: 'bg-lozenge-kada', category: 'bangles', name: 'Lozenge-front kada', blurb: 'Rare ribbed kada with an open diamond-shape plate at the front and a ruby centre.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 6.5, thickness: 2.4, profile: 'court', pattern: 'ribbed' } },
+      { key: 'l', type: 'motif-lozenge', parent: 'b', anchor: 'top', params: { size: 20, thickness: 1.5, openwork: true } },
+      { key: 'ls', type: 'stone', parent: 'l', anchor: 'socket', params: { shape: 'cabochon', size: 4 }, gem: 'ruby' },
+    ],
+  },
+  {
+    id: 'bg-lotus-kada', category: 'bangles', name: 'Kamalam (lotus) kada', blurb: 'Rare kada with a big lotus at the front, pink sapphire centre and ribbed sides.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 6, thickness: 2.4, profile: 'court', pattern: 'ribbed', stations: 2 } },
+      { key: 'l', type: 'motif-floral', parent: 'b', anchor: 'top', params: { size: 20, petals: 10, thickness: 1.6 } },
+      { key: 'lk', type: 'setting-kundan', parent: 'l', anchor: 'socket', params: { shape: 'cabochon', size: 5.5, height: 1.3 } },
+      { key: 'lks', type: 'stone', parent: 'lk', anchor: 'stone', params: { shape: 'cabochon', size: 5.5 }, gem: 'morganite' },
+      { key: 'lr', type: 'stone', parent: 'l', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.7 }, gem: 'diamond' },
+      { key: 'side', type: 'motif-floral', parent: 'b', anchor: 'station', all: true, params: { size: 7, petals: 6, thickness: 1.1 } },
+    ],
+  },
+  {
+    id: 'bg-pearl-latkan', category: 'bangles', name: 'Pearl drop bangle', blurb: 'Rare: bangle ringed with pearl drops and a ruby flower at the front.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 4.5, thickness: 2.2, profile: 'court', stations: 18 } },
+      { key: 'd', type: 'dropBead', parent: 'b', anchor: 'station', all: true, params: { size: 3.6, mat: 'stone' }, gem: 'pearl' },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'top', params: { size: 9, petals: 6, thickness: 1.2 } },
+      { key: 'fs', type: 'stone', parent: 'f', anchor: 'socket', params: { shape: 'cabochon', size: 3 }, gem: 'ruby' },
+    ],
+  },
+  {
+    id: 'bg-leaf-vine', category: 'bangles', name: 'Leaf vine bangle', blurb: 'Rare: a vine of gold leaves all round, each with a tiny diamond.', metal: '18k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 2.6, thickness: 1.8, profile: 'half-round', stations: 24 } },
+      { key: 'l', type: 'motif-leaf', parent: 'b', anchor: 'station', all: true, params: { size: 6.5, thickness: 0.8 } },
+      { key: 'ls', type: 'stone', parent: 'l', anchor: 'socket', all: true, params: { shape: 'round', size: 1.4 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'bg-infinity-rose', category: 'bangles', name: 'Infinity bangle', blurb: 'Rare slim rose gold bangle with an infinity charm at the front.', metal: '18k-rose',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 2.6, thickness: 1.9, profile: 'court', stations: 2 } },
+      { key: 'i', type: 'pendantArt', parent: 'b', anchor: 'station', index: 1, params: { design: 'infinity', height: 11, thickness: 1 } },
+    ],
+  },
+  // regular
+  {
+    id: 'bg-machine-cut', category: 'bangles', name: 'Machine-cut bangle', blurb: 'Everyday slim bangle with a sparkling machine-cut ribbed edge.', metal: '22k-yellow',
+    parts: [{ key: 'b', type: 'bangle', params: { ...B(), width: 3.2, thickness: 2, profile: 'knife', pattern: 'ribbed' } }],
+  },
+  {
+    id: 'bg-wave-pair', category: 'bangles', name: 'Wave bangle pair', blurb: 'Two slim wave-pattern bangles worn as a pair.', metal: '22k-yellow',
+    parts: [
+      { key: 'a', type: 'bangle', params: { ...B(), width: 3, thickness: 1.8, profile: 'half-round', pattern: 'wave' }, pos: [0, 0, -2] },
+      { key: 'b', type: 'bangle', params: { ...B(), width: 3, thickness: 1.8, profile: 'half-round', pattern: 'wave' }, pos: [0, 0, 2] },
+    ],
+  },
+  {
+    id: 'bg-flat-daily', category: 'bangles', name: 'Flat daily bangle', blurb: 'Flat-edge everyday bangle with four small diamonds.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 4, thickness: 1.8, profile: 'flat', stations: 4 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 1.8, height: 0.8 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 1.8 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'bg-bead-edge', category: 'bangles', name: 'Gold dot bangle', blurb: 'Plain court bangle dotted with small gold beads all round.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { ...B(), width: 3.4, thickness: 2, profile: 'court', stations: 11 } },
+      { key: 'bd', type: 'motif-bead', parent: 'b', anchor: 'station', all: true, params: { size: 2.6, beadMat: 'metal' } },
+    ],
+  },
+];
+
+export const MEN_BANGLE_TEMPLATES: Template[] = [
+  { id: 'mk-knife-heavy', category: 'bangles', name: 'Heavy knife-edge kada', blurb: 'Solid kada with a sharp knife-edge profile.', metal: '22k-yellow', parts: [{ key: 'b', type: 'bangle', params: { size: '2-10', width: 8, thickness: 3.6, profile: 'knife' } }] },
+  { id: 'mk-om-kada', category: 'bangles', name: 'Om charm kada', blurb: 'Court kada with a hanging Om charm.', metal: '22k-yellow', parts: [{ key: 'b', type: 'bangle', params: { size: '2-10', width: 7, thickness: 3, profile: 'court', stations: 2 } }, { key: 'o', type: 'pendantArt', parent: 'b', anchor: 'station', index: 1, params: { design: 'om', height: 16, thickness: 1.4 } }] },
+  {
+    id: 'mk-onyx-kada', category: 'bangles', name: 'Onyx stone kada', blurb: 'Flat kada with black onyx stones set round it.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'bangle', params: { size: '2-10', width: 7, thickness: 2.5, profile: 'flat', stations: 10 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 3.8, height: 1.2 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'cabochon', size: 3.8 }, gem: 'onyx' },
+    ],
+  },
+  { id: 'mk-stud-kada', category: 'bangles', name: 'Gold stud kada', blurb: 'Court kada with round gold studs all round.', metal: '22k-yellow', parts: [{ key: 'b', type: 'bangle', params: { size: '2-10', width: 7, thickness: 2.8, profile: 'court', stations: 12 } }, { key: 'st', type: 'motif-bead', parent: 'b', anchor: 'station', all: true, params: { size: 4, beadMat: 'metal' } }] },
+];
+
+const BR = (wrist: number, style: string, wire: number, stations = 0) => ({ wrist, style, wire, stations });
+export const BRACELET_TEMPLATES: Template[] = [
+  // popular
+  {
+    id: 'br-mangalsutra', category: 'bracelets', name: 'Mangalsutra bracelet', blurb: 'Black beads with three gold flowers and a small diamond in each.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'blackbeads', 1.1, 3) },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'station', all: true, params: { size: 7.5, petals: 6, thickness: 1 } },
+      { key: 'fs', type: 'stone', parent: 'f', anchor: 'socket', all: true, params: { shape: 'round', size: 2 }, gem: 'diamond' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'br-flower-link-diamond', category: 'bracelets', name: 'Diamond flower link bracelet', blurb: 'Seven diamond flowers linked by a fine box chain.', metal: '18k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'box', 0.9, 7) },
+      { key: 'f', type: 'motif-floral', parent: 'b', anchor: 'station', all: true, params: { size: 7.5, petals: 6, thickness: 1 } },
+      { key: 'fs', type: 'stone', parent: 'f', anchor: 'socket', all: true, params: { shape: 'round', size: 2.4 }, gem: 'diamond' },
+      { key: 'fr', type: 'stone', parent: 'f', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.2 }, gem: 'diamond' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  { id: 'br-paperclip', category: 'bracelets', name: 'Paperclip bracelet', blurb: 'Long flat paperclip links — the most-worn trend.', metal: '22k-yellow', parts: [{ key: 'b', type: 'braceletChain', params: BR(17, 'paperclip', 1.2) }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }] },
+  {
+    id: 'br-heart-link', category: 'bracelets', name: 'Heart charm bracelet', blurb: 'Cable bracelet with five little hearts, each with a diamond.', metal: '18k-rose',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'cable', 1, 5) },
+      { key: 'h', type: 'pendantArt', parent: 'b', anchor: 'station', all: true, params: { design: 'heart', height: 8, thickness: 0.8 } },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'br-ruby-station', category: 'bracelets', name: 'Ruby station bracelet', blurb: 'Fine chain with bezel-set rubies spaced along it.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'cable', 0.9, 6) },
+      { key: 'bz', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'oval', size: 3.6, ratio: 1.3, height: 1.2 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'oval', size: 3.6, ratio: 1.3 }, gem: 'ruby' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'br-leaf-link', category: 'bracelets', name: 'Leaf link bracelet', blurb: 'Box chain with gold leaves along the front.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'box', 1, 11) },
+      { key: 'l', type: 'motif-leaf', parent: 'b', anchor: 'station', all: true, params: { size: 5.6, thickness: 0.8 } },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  // rare
+  {
+    id: 'br-pearl-3line', category: 'bracelets', name: 'Three-line pearl bracelet', blurb: 'Rare: three strands of pearls with a gold flower clasp.', metal: '22k-yellow',
+    parts: [
+      { key: 'a', type: 'braceletChain', params: BR(17, 'cable', 0.6, 20), pos: [0, 0, -5] },
+      { key: 'ap', type: 'motif-bead', parent: 'a', anchor: 'station', all: true, params: { size: 3.8, beadMat: 'pearl' }, gem: 'pearl' },
+      { key: 'b', type: 'braceletChain', params: BR(17, 'cable', 0.6, 20) },
+      { key: 'bp', type: 'motif-bead', parent: 'b', anchor: 'station', all: true, params: { size: 3.8, beadMat: 'pearl' }, gem: 'pearl' },
+      { key: 'c', type: 'braceletChain', params: BR(17, 'cable', 0.6, 20), pos: [0, 0, 5] },
+      { key: 'cp', type: 'motif-bead', parent: 'c', anchor: 'station', all: true, params: { size: 3.8, beadMat: 'pearl' }, gem: 'pearl' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'br-id-bar', category: 'bracelets', name: 'ID bar bracelet', blurb: 'Rare: curb bracelet with one gold bar at the front for a name or date.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'curb', 1, 1) },
+      { key: 'bar', type: 'motif-tablet', parent: 'b', anchor: 'station', all: true, params: { size: 16, thickness: 1.2 } },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'br-lotus', category: 'bracelets', name: 'Lotus bracelet', blurb: 'Rare: one big gold lotus with a pink stone and diamonds at the front of a box chain.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'box', 1.1, 1) },
+      { key: 'l', type: 'motif-floral', parent: 'b', anchor: 'station', all: true, params: { size: 15, petals: 10, thickness: 1.4 } },
+      { key: 'lc', type: 'stone', parent: 'l', anchor: 'socket', all: true, params: { shape: 'cabochon', size: 4 }, gem: 'morganite' },
+      { key: 'lr', type: 'stone', parent: 'l', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.5 }, gem: 'diamond' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'br-kemp-temple', category: 'bracelets', name: 'Kemp temple bracelet', blurb: 'Rare antique bracelet with kemp stones in kundan cups and little bells.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'rope', 1.1, 9) },
+      { key: 'k', type: 'setting-kundan', parent: 'b', anchor: 'station', all: true, params: { shape: 'cabochon', size: 3.6, height: 1.1 } },
+      { key: 'ks', type: 'stone', parent: 'k', anchor: 'stone', all: true, params: { shape: 'cabochon', size: 3.6 }, gem: 'kemp-red', altGem: 'kemp-green' },
+      { key: 'g', type: 'ghungroo', parent: 'k', anchor: 'drop', all: true, params: { size: 1.8 } },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  {
+    id: 'br-mango', category: 'bracelets', name: 'Mango bracelet', blurb: 'Rare: small mango motifs with ruby heads on a box chain.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(17, 'box', 1, 7) },
+      { key: 'm', type: 'motif-mango', parent: 'b', anchor: 'station', all: true, params: { size: 9, thickness: 1.1 } },
+      { key: 'ms', type: 'stone', parent: 'm', anchor: 'socket', all: true, params: { shape: 'cabochon', size: 2.2 }, gem: 'ruby' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+  // regular
+  { id: 'br-figaro', category: 'bracelets', name: 'Figaro bracelet', blurb: 'Classic figaro links: three short, one long.', metal: '22k-yellow', parts: [{ key: 'b', type: 'braceletChain', params: BR(17, 'figaro', 1.2) }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }] },
+  { id: 'br-rope-slim', category: 'bracelets', name: 'Slim rope bracelet', blurb: 'Fine rope twist for daily wear.', metal: '22k-yellow', parts: [{ key: 'b', type: 'braceletChain', params: BR(17, 'rope', 1.1) }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }] },
+  { id: 'br-singapore', category: 'bracelets', name: 'Singapore bracelet', blurb: 'Sparkly Singapore twist links.', metal: '22k-yellow', parts: [{ key: 'b', type: 'braceletChain', params: BR(17, 'singapore', 1.1) }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }] },
+  { id: 'br-curb-slim', category: 'bracelets', name: 'Slim curb bracelet', blurb: 'Light curb links for women.', metal: '22k-yellow', parts: [{ key: 'b', type: 'braceletChain', params: BR(17, 'curb', 1.1) }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }] },
+];
+
+export const MEN_BRACELET_TEMPLATES: Template[] = [
+  { id: 'mb-figaro-heavy', category: 'bracelets', name: 'Heavy Figaro bracelet', blurb: 'Bold figaro links for men.', metal: '22k-yellow', parts: [{ key: 'b', type: 'braceletChain', params: BR(20, 'figaro', 2) }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }] },
+  {
+    id: 'mb-om-curb', category: 'bracelets', name: 'Om curb bracelet', blurb: 'Curb bracelet with an Om at the front.', metal: '22k-yellow',
+    parts: [{ key: 'b', type: 'braceletChain', params: BR(20, 'curb', 1.8, 1) }, { key: 'o', type: 'pendantArt', parent: 'b', anchor: 'station', all: true, params: { design: 'om', height: 14, thickness: 1.3 } }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }],
+  },
+  {
+    id: 'mb-id-plate', category: 'bracelets', name: 'ID plate bracelet', blurb: 'Curb bracelet with a gold plate for a name.', metal: '22k-yellow',
+    parts: [{ key: 'b', type: 'braceletChain', params: BR(20, 'curb', 1.8, 1) }, { key: 'p', type: 'motif-tablet', parent: 'b', anchor: 'station', all: true, params: { size: 22, thickness: 1.6 } }, { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' }],
+  },
+  {
+    id: 'mb-onyx-beads', category: 'bracelets', name: 'Onyx bead bracelet', blurb: 'Polished black onyx beads on a gold chain.', metal: '22k-yellow',
+    parts: [
+      { key: 'b', type: 'braceletChain', params: BR(20, 'cable', 1, 18) },
+      { key: 'bd', type: 'motif-bead', parent: 'b', anchor: 'station', all: true, params: { size: 7, beadMat: 'stone' }, gem: 'onyx' },
+      { key: 'cl', type: 'clasp', parent: 'b', anchor: 'clasp' },
+    ],
+  },
+];

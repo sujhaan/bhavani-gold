@@ -172,7 +172,7 @@ describe('day 3 styles', () => {
 
 describe('18 Dec design drop', () => {
   // [section, id prefix, min g, max g] — weights at the section's default size
-  const SECTIONS: [string, string, number, number][] = [['haram', 'hm-', 12, 130], ['necklace', 'nk-', 2, 70]];
+  const SECTIONS: [string, string, number, number][] = [['haram', 'hm-', 12, 130], ['necklace', 'nk-', 2, 70], ['bangle', 'bg-', 4, 60], ['bracelet', 'br-', 2, 35]];
   for (const [piece, prefix, lo, hi] of SECTIONS) {
     it(`${piece}: 15 new designs (6 popular, 5 rare, 4 regular) first in the list, all build with sensible weight`, async () => {
       const { PIECES: P, buildDesign: bd, defaultCfg: dc, styleStone: ss, styleSize: sz, STYLE_NAMES: SN } = await import('./designer');
@@ -199,4 +199,22 @@ describe('styles open at their own length', () => {
     expect(sizeOptions('necklace', 'women').values[styleSize('necklace', 'women', 'nk-temple-kemp-choker')]).toBe(16);
     expect(sizeOptions('haram', 'women').values[styleSize('haram', 'women', 'hm-chandra-haar')]).toBe(26);
   });
+});
+
+describe('18 Dec design drop — men', () => {
+  it('men get 4 new kadas and 4 new bracelets first in their lists', async () => {
+    const { PIECES: P, buildDesign: bd, defaultCfg: dc, styleStone: ss } = await import('./designer');
+    const { estimateWeight: ew } = await import('../engine/assembly');
+    for (const [piece, prefix, lo, hi] of [['bangle', 'mk-', 15, 110], ['bracelet', 'mb-', 6, 70]] as const) {
+      const styles = P.men.find((p) => p.id === piece)!.styles;
+      const fresh = styles.filter((s) => s.startsWith(prefix));
+      expect(fresh.length).toBe(4);
+      expect(styles.slice(0, 4)).toEqual(fresh);
+      for (const style of fresh) {
+        const w = ew(bd({ ...dc('men', piece), style, stone: ss(style) }));
+        console.log('men', piece, style.padEnd(20), w.theoreticalG.toFixed(1), 'g', w.stoneCount);
+        expect(w.theoreticalG, style).toBeGreaterThan(lo); expect(w.theoreticalG, style).toBeLessThan(hi);
+      }
+    }
+  }, 60000);
 });
