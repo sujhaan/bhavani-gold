@@ -15,11 +15,12 @@ import { placements } from '../engine/assembly';
 import {
   overrideSummary, partLabel, type Overrides, type PartOverride,
   buildDesign, cfgSummary, ADDONS, CHAIN_PENDANTS, defaultCfg, hasThickness, METAL_CHOICES, PIECES, sizeOptions, STONE_CHOICES, STYLE_NAMES, styleMetal, styleStone, THICKNESS,
-  type Audience, type Cfg, type Piece,
+  isNeck, styleSize, type Audience, type Cfg, type Piece,
 } from './designer';
 
 const PIECE_ICON: Record<Piece, string> = {
   necklace: 'M4 4c0 7 3.5 11 8 11s8-4 8-11M12 15v2.5M10 19.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0',
+  haram: 'M5 2c0 9 3 15 7 15s7-6 7-15M8 2c0 7 2 11 4 11s4-4 4-11M12 17v1.5M10.5 20a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0',
   earrings: 'M8 3v4M16 3v4M5 12a3 3 0 0 1 6 0v2H5zM13 12a3 3 0 0 1 6 0v2h-6zM6 16l.5 2M8 16v2.5M10 16l-.5 2M14 16l.5 2M16 16v2.5M18 16l-.5 2',
   bangle: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
   ring: 'M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9 3h6l1.5 3L12 9 7.5 6z',
@@ -100,7 +101,7 @@ export default function Designer() {
   const fresh = () => { setOv({}); setSel(null); };
   const pickPiece = (p: Piece) => { fresh(); setRef(null); setCfg((c) => ({ ...defaultCfg(c.audience, p) })); };
   const pickAudience = (a: Audience) => { if (a === cfg.audience) return; fresh(); setRef(null); setCfg((c) => defaultCfg(a, PIECES[a].some((p) => p.id === c.piece) ? c.piece : undefined)); };
-  const pickStyle = (style: string) => { fresh(); setCfg((c) => ({ ...c, style, stone: styleStone(style), metal: styleMetal(style) })); };
+  const pickStyle = (style: string) => { fresh(); setCfg((c) => ({ ...c, style, stone: styleStone(style), metal: styleMetal(style), size: styleSize(c.piece, c.audience, style) })); };
   // a global stone choice clears per-part stone overrides so it visibly applies everywhere
   const pickStone = (stone: Cfg['stone']) => { setOv((o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { ...v, gem: undefined }]))); set({ stone }); };
 
@@ -323,7 +324,7 @@ export default function Designer() {
           )}
         </div>
 
-        {(cfg.piece === 'chain' || cfg.piece === 'necklace') && (
+        {(cfg.piece === 'chain' || isNeck(cfg.piece)) && (
           <div className="dz-step dz-addon">
             <p className="dz-label"><span>+</span> {cfg.piece === 'chain' ? 'Add a pendant' : 'Add or change the centre pendant'} <em>it hangs at the centre</em></p>
             <div className="dz-sizes">
@@ -406,7 +407,7 @@ function StyleCard({ cfg, style, on, onClick }: { cfg: Cfg; style: string; on: b
     let alive = true;
     const h = window.setTimeout(() => {
       if (!alive) return;
-      const c = { ...defaultCfg(cfg.audience, cfg.piece), style, stone: styleStone(style), metal: styleMetal(style) };
+      const c = { ...defaultCfg(cfg.audience, cfg.piece), style, stone: styleStone(style), metal: styleMetal(style), size: styleSize(cfg.piece, cfg.audience, style) };
       setSrc(designThumb(buildDesign(c), 220, 'dz:' + cfg.audience + style));
     }, 40);
     return () => { alive = false; window.clearTimeout(h); };

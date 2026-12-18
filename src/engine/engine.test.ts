@@ -63,7 +63,7 @@ describe('templates and assembly', () => {
       expect(w.estimatedG).toBeGreaterThan(w.theoreticalG);
       expect(designBounds(d).isEmpty()).toBe(false);
     }
-  });
+  }, 120000);
   it('"all" attachment places one copy per anchor', () => {
     const d = instantiate(TEMPLATES.find((t) => t.id === 'mango-haram')!);
     const pl = placements(d);

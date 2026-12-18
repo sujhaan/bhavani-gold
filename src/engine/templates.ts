@@ -2,6 +2,7 @@
 import { COMPONENT_MAP, defaultParams } from './components';
 import type { GemId, MetalId } from './materials';
 import { DAILY_TEMPLATES, FUSION_TEMPLATES, PENDANT_TEMPLATES } from './fusion';
+import { HARAM_TEMPLATES, NECKLACE_TEMPLATES } from './drop1218';
 import { designId, uid, ZERO_OFFSET, type Category, type Design, type DesignNode, type ParamValue } from './schema';
 
 type Spec = { key: string; type: string; params?: Record<string, ParamValue>; parent?: string; anchor?: string; all?: boolean; gem?: GemId; altGem?: GemId; metal?: MetalId; finish?: 'polished' | 'matte' | 'antique'; name?: string; pos?: [number, number, number]; rot?: [number, number, number]; index?: number };
@@ -581,6 +582,8 @@ export const TEMPLATES: Template[] = [
   ...FUSION_TEMPLATES,
   ...DAILY_TEMPLATES,
   ...PENDANT_TEMPLATES,
+  ...HARAM_TEMPLATES,
+  ...NECKLACE_TEMPLATES,
 ];
 
 /** stable = node ids are `<template>.<part key>`, so per-part customisations survive rebuilds. */

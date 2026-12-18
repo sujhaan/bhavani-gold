@@ -77,3 +77,11 @@ If Sujan answers differently, follow his answer.
   bangles 8–30 g each, rings 2–8 g, pendants 1.5–10 g, studs 1–4 g, chains 5–30 g).
 - Check every new design's thumbnail and 3D view; redo any that look broken, flat or messy.
 - Tests pass, build passes, commit + push, publish to the claude.ai link, then post a short update with a picture.
+
+## Batch 1 done (18 Dec, ~3:30 PM) — Harams + Necklaces
+- New "Haram" tab (women). Moved there: mango haram, kasu mala, gundla mala, pearl mala, pearl haram, peacock kasu haram, mango diamond haram, pearl + gold bead mala.
+- Harams added (15): Nemali (peacock) haram, Guttapusalu, Nakshi temple, Lakshmi pendant with kemp leaves, Diamond (CZ) haram, Long polki | rare: Chandra haar, Kasulaperu with bells (2 lines), Broad mesh, Navratna, Polki rani haar (3 lines) | regular: Two-line gold bead mala, Rope haram with gold balls, Kemp temple long mala, Light daily leaf haram.
+- Swaps (already in studio): Lakshmi kasu haram → Nemali (peacock) haram; Mamidi pinde haram → Diamond (CZ) haram; Muthyala haram → Long polki haram; Black bead + coin haram → Rope haram with gold balls.
+- Necklaces added (15): Temple kemp choker, Diamond tennis choker, Daily leaf vine, Diamond flower cluster, Hyderabadi pearl, Light Lakshmi coin | rare: Gold bib, Quatrefoil collar, Emerald drop choker, Mango choker with pearl drops, Kasu addigai | regular: Heart station, Bar, Y (lariat), Butterfly charm.
+- Swaps: Polki choker → Diamond tennis choker; 2-line layered → Hyderabadi pearl; Short nallapusalu → Light Lakshmi coin; Filigree collar → Quatrefoil collar; Station necklace → Heart station; Evil-eye charm → Butterfly charm.
+- Fix found while checking: necklaces/harams now open at the length they were designed for (chokers were opening at 24").

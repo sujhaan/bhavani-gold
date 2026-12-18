@@ -6,7 +6,7 @@ import type { Design, DesignNode, ParamValue } from '../engine/schema';
 import type { GemId, MetalId } from '../engine/materials';
 
 export type Audience = 'women' | 'men';
-export type Piece = 'necklace' | 'earrings' | 'bangle' | 'ring' | 'pendant' | 'chain' | 'bracelet';
+export type Piece = 'necklace' | 'haram' | 'earrings' | 'bangle' | 'ring' | 'pendant' | 'chain' | 'bracelet';
 export type StoneChoice = GemId | 'kemp' | 'mix' | 'none';
 export type MetalChoice = '22k-yellow' | '18k-yellow' | '18k-rose' | '18k-white';
 
@@ -23,7 +23,8 @@ export const CHAIN_PENDANTS: { id: string; label: string }[] = [
 type PieceDef = { id: Piece; label: string; styles: string[] };
 export const PIECES: Record<Audience, PieceDef[]> = {
   women: [
-    { id: 'necklace', label: 'Necklace', styles: ['mango-haram', 'kasu-mala', 'gundla-mala', 'pearl-mala', 'nallapusalu', 'dubai-lira-necklace', 'dubai-filigree-collar', 'station-necklace', 'pearl-haram', 'polki-choker', 'floral-choker', 'layered-set', 'mangalsutra', 'fx-peacock-kasu-haram', 'fx-polki-coin-choker', 'fx-mango-diamond-haram', 'fx-leaf-chandbali-necklace', 'bd-gold-bead-chain', 'bd-nallapusalu-gold-beads', 'bd-pearl-gold-mala', 'fx-blackbead-kasu-mango'] },
+    { id: 'necklace', label: 'Necklace', styles: ['nk-temple-kemp-choker', 'nk-cz-tennis-choker', 'nk-daily-leaf-vine', 'nk-cz-flower-cluster', 'nk-hyderabadi-pearl', 'nk-light-lakshmi-coin', 'nk-gold-bib', 'nk-quatrefoil-collar', 'nk-emerald-drop-choker', 'nk-mango-pearl-choker', 'nk-kasu-addigai', 'nk-heart-station', 'nk-bar-necklace', 'nk-lariat-y', 'nk-butterfly-charm', 'nallapusalu', 'dubai-lira-necklace', 'dubai-filigree-collar', 'station-necklace', 'polki-choker', 'floral-choker', 'layered-set', 'mangalsutra', 'fx-polki-coin-choker', 'fx-leaf-chandbali-necklace', 'bd-gold-bead-chain', 'bd-nallapusalu-gold-beads', 'fx-blackbead-kasu-mango'] },
+    { id: 'haram', label: 'Haram', styles: ['hm-nemali-haram', 'hm-guttapusalu', 'hm-nakshi-temple', 'hm-lakshmi-leaf', 'hm-cz-diamond-haram', 'hm-polki-long', 'hm-chandra-haar', 'hm-kasulaperu-bells', 'hm-mesh-broad', 'hm-navratna-haram', 'hm-rani-haar-3', 'hm-gundla-2line', 'hm-rope-medallion', 'hm-kemp-temple-mala', 'hm-daily-leaf', 'mango-haram', 'kasu-mala', 'gundla-mala', 'pearl-mala', 'pearl-haram', 'fx-peacock-kasu-haram', 'fx-mango-diamond-haram', 'bd-pearl-gold-mala'] },
     { id: 'earrings', label: 'Earrings', styles: ['temple-jhumka', 'chandbali', 'bead-hoops', 'pearl-drop-studs', 'dubai-chandelier', 'lira-earrings', 'evil-eye-earrings', 'polki-studs', 'solitaire-stud', 'huggies', 'drop-earring', 'floral-stud', 'hoop-bali', 'fx-peacock-jhumka-chandbali', 'fx-polki-jhumka-emerald', 'fx-coin-halo-bell-drop', 'fx-diamond-chandbali-pearl', 'rg-flower-stud', 'dl-tiny-studs', 'dl-nose-pin'] },
     { id: 'bangle', label: 'Bangle', styles: ['peacock-kada', 'polki-kada', 'bead-bangle', 'dubai-coin-bangle', 'dubai-broad-kada', 'stone-bangle', 'open-cuff', 'twisted-bangle', 'plain-kada', 'fx-peacock-polki-kada', 'fx-kasu-twist-kada', 'fx-mango-diamond-bangle', 'fx-navratna-flower-kada', 'rg-stone-bangle', 'fx-rose-heart-bangle', 'dl-baby-bangle'] },
     { id: 'ring', label: 'Ring', styles: ['solitaire', 'halo-ring', 'navratna-ring', 'bead-ring', 'peacock-ring', 'half-eternity', 'stack-rings', 'plain-band', 'fx-peacock-diamond-ring', 'fx-navratna-polki-ring', 'fx-lotus-solitaire-ring', 'fx-halo-beaded-ring', 'rg-stacking-ring', 'dl-toe-ring'] },
@@ -42,6 +43,7 @@ export const PIECES: Record<Audience, PieceDef[]> = {
 };
 
 export const STYLE_NAMES: Record<string, string> = {
+  'hm-nemali-haram': 'Nemali (peacock) haram', 'hm-guttapusalu': 'Guttapusalu haram', 'hm-nakshi-temple': 'Nakshi temple haram', 'hm-lakshmi-leaf': 'Lakshmi pendant haram with kemp leaves', 'hm-cz-diamond-haram': 'Diamond (CZ) haram', 'hm-polki-long': 'Long polki haram', 'hm-chandra-haar': 'Chandra haar (crescent haram)', 'hm-kasulaperu-bells': 'Kasulaperu with bells (2 lines)', 'hm-mesh-broad': 'Broad mesh haram', 'hm-navratna-haram': 'Navratna haram', 'hm-rani-haar-3': 'Polki rani haar (3 lines)', 'hm-gundla-2line': 'Two-line gold bead mala', 'hm-rope-medallion': 'Rope haram with gold balls and medallion', 'hm-kemp-temple-mala': 'Kemp temple long mala', 'hm-daily-leaf': 'Light daily leaf haram', 'nk-temple-kemp-choker': 'Temple kemp choker', 'nk-cz-tennis-choker': 'Diamond tennis choker', 'nk-daily-leaf-vine': 'Daily leaf vine necklace', 'nk-cz-flower-cluster': 'Diamond flower cluster necklace', 'nk-hyderabadi-pearl': 'Hyderabadi pearl necklace', 'nk-light-lakshmi-coin': 'Light Lakshmi coin necklace', 'nk-gold-bib': 'Gold bib necklace', 'nk-quatrefoil-collar': 'Quatrefoil collar', 'nk-emerald-drop-choker': 'Emerald drop choker', 'nk-mango-pearl-choker': 'Mango choker with pearl drops', 'nk-kasu-addigai': 'Kasu addigai choker', 'nk-heart-station': 'Heart station necklace', 'nk-bar-necklace': 'Bar necklace', 'nk-lariat-y': 'Y (lariat) necklace', 'nk-butterfly-charm': 'Butterfly charm necklace',
   'pd-ruby-halo-drop': 'Ruby halo teardrop', 'pd-polki-lotus': 'Polki lotus', 'pd-lakshmi-kemp-coin': 'Lakshmi kemp coin', 'pd-emerald-lozenge': 'Emerald lozenge', 'pd-navratna-medallion': 'Navratna medallion', 'pd-sapphire-oval-halo': 'Sapphire oval halo', 'pd-polki-chandbali': 'Polki chandbali', 'pd-peacock-emerald': 'Peacock emerald', 'pd-heart-ruby-halo': 'Ruby heart halo', 'pd-leaf-marquise': 'Marquise leaf', 'pd-mango-ruby': 'Mango ruby', 'pd-tablet-baguette': 'Modern tablet',
   'mango-haram': 'Mango haram', 'kasu-mala': 'Kasu mala', 'floral-choker': 'Flower choker', 'pearl-haram': 'Pearl haram', 'polki-choker': 'Polki choker', 'layered-set': 'Layered', mangalsutra: 'Mangalsutra',
   'temple-jhumka': 'Jhumka', chandbali: 'Chandbali', 'polki-studs': 'Polki studs', 'solitaire-stud': 'Solitaire studs', huggies: 'Huggies', 'floral-stud': 'Flower stud', 'drop-earring': 'Peacock drop', 'hoop-bali': 'Hoop bali',
@@ -112,6 +114,7 @@ export function sizeOptions(piece: Piece, audience: Audience, style = ''): { lab
     case 'ring': return men ? { label: 'Ring size', values: [16, 18, 20, 22, 24, 26], display: (v) => `Size ${v}`, def: 2 } : { label: 'Ring size', values: [8, 10, 12, 14, 16, 18, 20, 22], display: (v) => `Size ${v}`, def: 3 };
     case 'bangle': return men ? { label: 'Kada size', values: ['2-8', '2-10', '2-12'], display: (v) => String(v), def: 1 } : { label: 'Bangle size', values: ['2-2', '2-4', '2-6', '2-8', '2-10'], display: (v) => String(v), def: 2 };
     case 'necklace': return { label: 'Length', values: [16, 18, 20, 24, 28], display: (v) => `${v}"`, def: 3 };
+    case 'haram': return { label: 'Length', values: [22, 24, 26, 28, 30], display: (v) => `${v}"`, def: 2 };
     case 'chain': return men ? { label: 'Length', values: [20, 22, 24, 26], display: (v) => `${v}"`, def: 1 } : { label: 'Length', values: [16, 18, 20, 22, 24], display: (v) => `${v}"`, def: 1 };
     case 'bracelet': return men ? { label: 'Wrist', values: [18, 19, 20, 21, 22], display: (v) => `${v} cm`, def: 2 } : { label: 'Wrist', values: [15, 16, 17, 18, 19], display: (v) => `${v} cm`, def: 2 };
     default: return { label: 'Size', values: [0.85, 1, 1.2], display: (v) => ({ 0.85: 'Small', 1: 'Medium', 1.2: 'Large' } as Record<string, string>)[String(v)], def: 1 };
@@ -119,6 +122,8 @@ export function sizeOptions(piece: Piece, audience: Audience, style = ''): { lab
 }
 
 export const THICKNESS = [{ label: 'Thin', k: 0.75 }, { label: 'Medium', k: 1 }, { label: 'Heavy', k: 1.35 }];
+/** necklace-like pieces (short necklaces and long harams) */
+export const isNeck = (p: Piece) => p === 'necklace' || p === 'haram';
 export const hasThickness = (p: Piece) => p === 'chain' || p === 'bracelet';
 
 /** The stone a style is designed around (used when the customer picks that style). */
@@ -139,11 +144,23 @@ export function styleMetal(style: string): MetalChoice {
   const t = TEMPLATES.find((x) => x.id === style);
   return (!t || t.metal === '24k-yellow' || t.metal === 'silver-925' ? '22k-yellow' : t.metal) as MetalChoice;
 }
+/** Necklaces and harams open at the length the design was made for (a choker stays a choker). */
+export function styleSize(piece: Piece, audience: Audience, style: string): number {
+  const sz = sizeOptions(piece, audience, style);
+  if (!isNeck(piece)) return sz.def;
+  const t = TEMPLATES.find((x) => x.id === style);
+  const bases = t?.parts.filter((q) => q.type === 'necklaceBase') ?? [];
+  const len = Number(bases[bases.length - 1]?.params?.length ?? 0);
+  if (!len) return sz.def;
+  let best = 0;
+  sz.values.forEach((v, i) => { if (Math.abs(Number(v) - len) < Math.abs(Number(sz.values[best]) - len)) best = i; });
+  return best;
+}
 export function defaultCfg(audience: Audience = 'women', piece?: Piece): Cfg {
   const p = PIECES[audience].find((x) => x.id === piece) ?? PIECES[audience][0];
   const style = p.styles[0];
   const t = TEMPLATES.find((x) => x.id === style)!;
-  return { audience, piece: p.id, style, metal: (t.metal === '24k-yellow' || t.metal === 'silver-925' ? '22k-yellow' : t.metal) as MetalChoice, finish: t.finish === 'antique' ? 'antique' : 'polished', stone: styleStone(style), size: sizeOptions(p.id, audience, style).def, thick: 1 };
+  return { audience, piece: p.id, style, metal: (t.metal === '24k-yellow' || t.metal === 'silver-925' ? '22k-yellow' : t.metal) as MetalChoice, finish: t.finish === 'antique' ? 'antique' : 'polished', stone: styleStone(style), size: styleSize(p.id, audience, style), thick: 1 };
 }
 
 /** A customer's change to one part (keyed by stable node id). */
@@ -277,7 +294,7 @@ export function withAddons(cfg: Cfg, t0: (typeof TEMPLATES)[number]): { t: (type
   const root = parts[0], men = cfg.audience === 'men';
   const pend = cfg.pendant && cfg.pendant !== 'none' ? cfg.pendant : '';
   const add = cfg.addon && cfg.addon !== 'none' ? cfg.addon : '';
-  if ((cfg.piece === 'chain' || cfg.piece === 'necklace') && pend && (root.type === 'chainBase' || root.type === 'necklaceBase')) {
+  if ((cfg.piece === 'chain' || isNeck(cfg.piece)) && pend && (root.type === 'chainBase' || root.type === 'necklaceBase')) {
     parts = dropAt(parts, root.key, 'center');
     parts.push(pendantPart(pend, root.key, men));
   }
@@ -345,11 +362,19 @@ function baseDesign(cfg: Cfg): Design {
     if (root.type === 'ringBand') root.params.size = Number(sizeVal);
     else if (root.type === 'bangle') root.params.size = String(sizeVal);
     else if (root.type === 'necklaceBase' || root.type === 'chainBase') {
-      if (cfg.piece === 'necklace' && root.type === 'necklaceBase') {
+      if (isNeck(cfg.piece) && root.type === 'necklaceBase' && root === roots.filter((r) => r.type === 'necklaceBase').pop()) {
         const base = Number(t.parts.find((q) => q.type === 'necklaceBase')?.params?.length ?? 22);
         root.params.stations = Math.max(0, Math.round(Number(root.params.stations) * Number(sizeVal) / base));
         root.params.length = Number(sizeVal);
-      } else if (cfg.piece === 'necklace') {
+      } else if (isNeck(cfg.piece) && root.type === 'necklaceBase') {
+        // inner lines of a multi-line haram keep their spacing from the outer line
+        const outer = roots.filter((r) => r.type === 'necklaceBase').pop()!;
+        const tOuter = Number(t.parts.find((q) => q.type === 'necklaceBase' && `${t.id}.${q.key}` === outer.id)?.params?.length ?? 22);
+        const tThis = Number(t.parts.find((q) => `${t.id}.${q.key}` === root.id)?.params?.length ?? tOuter);
+        const len = Math.max(13, Number(sizeVal) - (tOuter - tThis));
+        root.params.stations = Math.max(0, Math.round(Number(root.params.stations) * len / tThis));
+        root.params.length = len;
+      } else if (isNeck(cfg.piece)) {
         // layered sets: keep the inner chain shorter than the outer necklace
         root.params.length = Math.max(14, Number(sizeVal) - 4);
       } else root.params.length = Number(sizeVal);
@@ -374,7 +399,7 @@ export function cfgSummary(cfg: Cfg): string[] {
     `${sz.label}: ${sz.display(sz.values[cfg.size])}${hasThickness(cfg.piece) ? `, ${THICKNESS[cfg.thick].label.toLowerCase()} thickness` : ''}`,
     `Metal: ${metal.label} (${metal.sub}), ${cfg.finish === 'antique' ? 'temple antique finish' : 'shiny finish'}`,
     `Stones: ${STONE_CHOICES.find((s) => s.id === cfg.stone)?.label ?? cfg.stone}`,
-    ...((cfg.piece === 'chain' || cfg.piece === 'necklace') && cfg.pendant && cfg.pendant !== 'none' ? [`Pendant: ${CHAIN_PENDANTS.find((x) => x.id === cfg.pendant)?.label ?? cfg.pendant}`] : []),
+    ...((cfg.piece === 'chain' || isNeck(cfg.piece)) && cfg.pendant && cfg.pendant !== 'none' ? [`Pendant: ${CHAIN_PENDANTS.find((x) => x.id === cfg.pendant)?.label ?? cfg.pendant}`] : []),
     ...(cfg.addon && cfg.addon !== 'none' && ADDONS[cfg.piece] ? [`Add-on: ${ADDONS[cfg.piece]!.options.find((x) => x.id === cfg.addon)?.label ?? cfg.addon}`] : []),
   ];
 }

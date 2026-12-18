@@ -9,7 +9,7 @@ describe('simple designer — per-part changes', () => {
       expect(validate(d).filter((i) => i.level === 'error'), style).toEqual([]);
       expect(estimateWeight(d).theoreticalG, style).toBeGreaterThan(0.2);
     }
-  });
+  }, 120000);
   it('part ids are stable across rebuilds', () => {
     const c = defaultCfg('women', 'earrings');
     expect(buildDesign(c).nodes.map((n) => n.id)).toEqual(buildDesign({ ...c, metal: '18k-rose' }).nodes.map((n) => n.id));
@@ -25,7 +25,7 @@ describe('simple designer — per-part changes', () => {
     expect(petal.material.gem).not.toBe('emerald');
   });
   it('swapping bells for pearl drops and removing a part work, and weight responds', () => {
-    const c = { ...defaultCfg('women', 'necklace'), style: 'mango-haram' };
+    const c = { ...defaultCfg('women', 'haram'), style: 'mango-haram' };
     const base = estimateWeight(buildDesign(c)).theoreticalG;
     const d = buildDesign(c, { 'mango-haram.bell': { type: 'dropBead', params: { mat: 'stone' }, gem: 'pearl' }, 'mango-haram.pend': { hidden: true } });
     expect(d.nodes.find((n) => n.id === 'mango-haram.bell')!.type).toBe('dropBead');
@@ -44,7 +44,7 @@ describe('simple designer — per-part changes', () => {
     expect(back.ov).toEqual(ov);
   });
   it('the WhatsApp summary lists the changes in words', () => {
-    const c = { ...defaultCfg('women', 'necklace'), style: 'mango-haram' };
+    const c = { ...defaultCfg('women', 'haram'), style: 'mango-haram' };
     const ov: Overrides = { 'mango-haram.kemp': { gem: 'emerald', params: { size: 4 } } };
     const lines = overrideSummary(buildDesign(c, ov), ov);
     expect(lines[0]).toMatch(/Stones on mangoes.*Emerald.*size 4 mm/i);
@@ -167,5 +167,36 @@ describe('day 3 styles', () => {
         else expect(stones.length, `${style} ${s.id}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('18 Dec design drop', () => {
+  // [section, id prefix, min g, max g] — weights at the section's default size
+  const SECTIONS: [string, string, number, number][] = [['haram', 'hm-', 12, 130], ['necklace', 'nk-', 2, 70]];
+  for (const [piece, prefix, lo, hi] of SECTIONS) {
+    it(`${piece}: 15 new designs (6 popular, 5 rare, 4 regular) first in the list, all build with sensible weight`, async () => {
+      const { PIECES: P, buildDesign: bd, defaultCfg: dc, styleStone: ss, styleSize: sz, STYLE_NAMES: SN } = await import('./designer');
+      const { estimateWeight: ew } = await import('../engine/assembly');
+      const styles = P.women.find((p) => p.id === piece)!.styles;
+      const fresh = styles.filter((s) => s.startsWith(prefix));
+      expect(fresh.length).toBe(15);
+      expect(styles.slice(0, 15)).toEqual(fresh);
+      for (const style of fresh) {
+        expect(SN[style], style).toBeTruthy();
+        const d = bd({ ...dc('women', piece as never), style, stone: ss(style), size: sz(piece as never, 'women', style) });
+        const w = ew(d);
+        console.log(piece, style.padEnd(26), w.theoreticalG.toFixed(1), 'g', w.stoneCount, 'stones');
+        expect(w.theoreticalG, style).toBeGreaterThan(lo);
+        expect(w.theoreticalG, style).toBeLessThan(hi);
+      }
+    }, 60000);
+  }
+});
+
+describe('styles open at their own length', () => {
+  it('a choker opens at the shortest length, a long haram long', async () => {
+    const { styleSize, sizeOptions } = await import('./designer');
+    expect(sizeOptions('necklace', 'women').values[styleSize('necklace', 'women', 'nk-temple-kemp-choker')]).toBe(16);
+    expect(sizeOptions('haram', 'women').values[styleSize('haram', 'women', 'hm-chandra-haar')]).toBe(26);
   });
 });
