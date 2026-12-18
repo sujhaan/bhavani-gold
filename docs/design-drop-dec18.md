@@ -68,6 +68,10 @@ Regular: White sapphire · Rose quartz · Smoky quartz · Green onyx.
 If Sujan answers differently, follow his answer.
 
 ## Rules for every batch
+- **No duplicates (Sujan, 18 Dec 12:19):** before adding a design, compare it with every style already in that
+  section of the studio (by name AND by look: same shape, motif, stones and layout). If it's the same or nearly the
+  same, don't add it; search the market for a different popular/rare/regular design and add that instead, keeping
+  the 6/5/4 counts. Note each swap in the batch update (e.g. "Station necklace already there → added Satellite chain necklace").
 - Original geometry only; no brand names on pieces; no Chitti Gold; don't touch the gallery photos.
 - 22K yellow default unless the design is naturally rose/white. Sensible weights (necklaces 15–60 g, harams 40–120 g,
   bangles 8–30 g each, rings 2–8 g, pendants 1.5–10 g, studs 1–4 g, chains 5–30 g).
