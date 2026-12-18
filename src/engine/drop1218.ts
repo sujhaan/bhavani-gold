@@ -612,3 +612,185 @@ export const MEN_BRACELET_TEMPLATES: Template[] = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------- batch 3: chains, rings
+const CH = (id: string, name: string, blurb: string, style: string, wire: number, length = 20, metal: Template['metal'] = '22k-yellow', clasp = 'lobster'): Template =>
+  ({ id, category: 'chains', name, blurb, metal, parts: [{ key: 'c', type: 'chainBase', params: { length, style, wire } }, { key: 'cl', type: 'clasp', parent: 'c', anchor: 'clasp', params: { style: clasp } }] });
+export const CHAIN_TEMPLATES: Template[] = [
+  // popular
+  CH('ch-herringbone', 'Herringbone chain', 'Flat, liquid-gold herringbone that lies smooth on the neck.', 'herringbone', 1, 18),
+  CH('ch-flat-curb', 'Flat curb chain', 'Diamond-cut curb links pressed flat — shines from every side.', 'flatcurb', 1.2, 20),
+  CH('ch-franco', 'Franco chain', 'Tight four-sided V links: strong, heavy feel, very popular.', 'franco', 1.3, 22),
+  CH('ch-wheat', 'Wheat (koyal) chain', 'Braided foxtail links that look like an ear of wheat.', 'wheat', 1.1, 20),
+  CH('ch-mariner', 'Mariner (anchor) chain', 'Oval links with a bar across each one.', 'mariner', 1.1, 20),
+  CH('ch-dokiya', 'Machine-cut dokiya chain', 'South Indian machine-cut chain of faceted gold beads.', 'dokiya', 1, 20),
+  // rare
+  CH('ch-byzantine', 'Byzantine chain', 'Rare: woven pairs of links in a rich, textured rope.', 'byzantine', 1.1, 20),
+  CH('ch-popcorn', 'Popcorn chain', 'Rare: bubbly round links like popped corn.', 'popcorn', 1.2, 18),
+  CH('ch-rolo', 'Rolo chain', 'Rare: round, even belcher links.', 'rolo', 0.8, 20),
+  CH('ch-heart-link', 'Heart-link chain', 'Rare: little open hearts joined by small rings.', 'heart', 1.1, 18, '18k-rose'),
+  CH('ch-mesh', 'Mesh chain', 'Rare: wide woven mesh band.', 'mesh', 1, 18),
+  // regular
+  CH('ch-twist-cable', 'Twisted cable chain', 'Cable links twisted so they catch light.', 'twistcable', 1, 20),
+  CH('ch-double-line', 'Double-line chain', 'Two fine cable chains joined into one.', 'double', 0.8, 20),
+  CH('ch-ball-station', 'Ball station chain', 'Fine cable with a gold ball every few links.', 'ballstation', 0.8, 18),
+  CH('ch-kodi', 'Sutralu (kodi) chain', 'Two gold wires twisted together — the thali-chain style.', 'kodi', 1.2, 24, '22k-yellow', 'screw'),
+];
+export const MEN_CHAIN_TEMPLATES: Template[] = [
+  CH('mc-franco-heavy', 'Heavy Franco chain', 'Bold Franco links for men.', 'franco', 2, 22),
+  CH('mc-flat-curb', 'Heavy flat curb chain', 'Wide flat curb, a strong men’s look.', 'flatcurb', 2, 22),
+  CH('mc-mariner', 'Men’s mariner chain', 'Anchor links with bars.', 'mariner', 1.8, 22),
+  CH('mc-byzantine', 'Men’s Byzantine chain', 'Thick woven Byzantine rope.', 'byzantine', 1.8, 22),
+  CH('mc-wheat', 'Men’s wheat chain', 'Heavy braided wheat links.', 'wheat', 1.8, 22),
+];
+
+const RB = (extra: Record<string, string | number> = {}) => ({ size: 14, width: 2.2, thickness: 1.6, profile: 'court', ...extra });
+export const RING_TEMPLATES: Template[] = [
+  // popular
+  {
+    id: 'rg-three-stone', category: 'rings', name: 'Three-stone ring', blurb: 'Three claw-set diamonds side by side — past, present and future.', metal: '18k-white',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ stations: 3, arc: 34 }) },
+      { key: 'p', type: 'setting-prong', parent: 'band', anchor: 'station', all: true, params: { shape: 'round', size: 4.4, height: 2.2, prongs: 4 } },
+      { key: 's', type: 'stone', parent: 'p', anchor: 'stone', all: true, params: { shape: 'round', size: 4.4 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'rg-cocktail-ruby', category: 'rings', name: 'Ruby cocktail ring', blurb: 'Big oval ruby on a gold flower, ringed with diamonds.', metal: '22k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 2.6, thickness: 1.8 }) },
+      { key: 'f', type: 'motif-floral', parent: 'band', anchor: 'top', params: { size: 17, petals: 10, thickness: 1.6 } },
+      { key: 'b', type: 'setting-bezel', parent: 'f', anchor: 'socket', params: { shape: 'oval', size: 8, ratio: 1.3, height: 1.8 } },
+      { key: 'bs', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'oval', size: 8, ratio: 1.3 }, gem: 'ruby' },
+      { key: 'fr', type: 'stone', parent: 'f', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.6 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'rg-oval-twist', category: 'rings', name: 'Oval solitaire on twisted band', blurb: 'An oval diamond in claws on a twisted band — the trend of the year.', metal: '18k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 2, thickness: 1.6, profile: 'flat', pattern: 'twist' }) },
+      { key: 'p', type: 'setting-prong', parent: 'band', anchor: 'top', params: { shape: 'oval', size: 7, ratio: 1.35, height: 3, prongs: 4 } },
+      { key: 's', type: 'stone', parent: 'p', anchor: 'stone', params: { shape: 'oval', size: 7, ratio: 1.35 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'rg-couple-band', category: 'rings', name: 'Couple band with diamond line', blurb: 'Flat band with a line of five small diamonds — pairs with the men’s plain band.', metal: '18k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 3.6, thickness: 1.7, profile: 'flat', stations: 5, arc: 30 }) },
+      { key: 'bz', type: 'setting-bezel', parent: 'band', anchor: 'station', all: true, params: { shape: 'round', size: 1.8, height: 0.8 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 1.8 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'rg-vanki-kemp', category: 'rings', name: 'Vanki-style kemp ring', blurb: 'Andhra vanki style: pointed open plate with kemp stones and gold beads.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 2.6, thickness: 1.8, stations: 4, arc: 70 }) },
+      { key: 'l', type: 'motif-lozenge', parent: 'band', anchor: 'top', params: { size: 14, thickness: 1.5 } },
+      { key: 'ls', type: 'stone', parent: 'l', anchor: 'socket', params: { shape: 'cabochon', size: 4 }, gem: 'kemp-red' },
+      { key: 'bd', type: 'motif-bead', parent: 'band', anchor: 'station', all: true, params: { size: 2.2, beadMat: 'metal' } },
+    ],
+  },
+  {
+    id: 'rg-pearl-flower', category: 'rings', name: 'Pearl flower ring', blurb: 'A round pearl at the heart of a small diamond flower.', metal: '22k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB() },
+      { key: 'f', type: 'motif-floral', parent: 'band', anchor: 'top', params: { size: 13, petals: 8, thickness: 1.4 } },
+      { key: 'p', type: 'motif-bead', parent: 'f', anchor: 'socket', params: { size: 6, beadMat: 'pearl' }, gem: 'pearl' },
+      { key: 'fr', type: 'stone', parent: 'f', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.5 }, gem: 'diamond' },
+    ],
+  },
+  // rare
+  {
+    id: 'rg-bypass', category: 'rings', name: 'Bypass (crossover) ring', blurb: 'Rare: two slim bands that cross at the front, each with a stone.', metal: '18k-rose',
+    parts: [
+      { key: 'a', type: 'ringBand', params: RB({ width: 1.8, thickness: 1.5, stations: 1, arc: 30 }), pos: [0, 0, -1.4], rot: [0, 12, 0] },
+      { key: 'ab', type: 'setting-bezel', parent: 'a', anchor: 'station', all: true, params: { shape: 'round', size: 3.6, height: 1.2 } },
+      { key: 'as', type: 'stone', parent: 'ab', anchor: 'stone', all: true, params: { shape: 'round', size: 3.6 }, gem: 'diamond' },
+      { key: 'b', type: 'ringBand', params: RB({ width: 1.8, thickness: 1.5, stations: 1, arc: 30 }), pos: [0, 0, 1.4], rot: [0, -12, 0] },
+      { key: 'bb', type: 'setting-bezel', parent: 'b', anchor: 'station', all: true, params: { shape: 'round', size: 3.6, height: 1.2 } },
+      { key: 'bs', type: 'stone', parent: 'bb', anchor: 'stone', all: true, params: { shape: 'round', size: 3.6 }, gem: 'morganite' },
+    ],
+  },
+  {
+    id: 'rg-sapphire-shoulders', category: 'rings', name: 'Sapphire with diamond shoulders', blurb: 'Rare: oval blue sapphire with diamonds down both shoulders.', metal: '18k-white',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 2.4, stations: 8, arc: 110 }) },
+      { key: 'bz', type: 'setting-bezel', parent: 'band', anchor: 'station', all: true, params: { shape: 'round', size: 1.6, height: 0.8 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 1.6 }, gem: 'diamond' },
+      { key: 'p', type: 'setting-prong', parent: 'band', anchor: 'top', params: { shape: 'oval', size: 7, ratio: 1.2, height: 2.8, prongs: 4 } },
+      { key: 's', type: 'stone', parent: 'p', anchor: 'stone', params: { shape: 'oval', size: 7, ratio: 1.2 }, gem: 'sapphire' },
+    ],
+  },
+  {
+    id: 'rg-kemp-temple', category: 'rings', name: 'Kemp temple ring', blurb: 'Rare antique flower ring with a kemp centre and green kemp petals.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 2.6, thickness: 1.8 }) },
+      { key: 'f', type: 'motif-floral', parent: 'band', anchor: 'top', params: { size: 15, petals: 8, thickness: 1.6 } },
+      { key: 'k', type: 'setting-kundan', parent: 'f', anchor: 'socket', params: { shape: 'cabochon', size: 5, height: 1.3 } },
+      { key: 'ks', type: 'stone', parent: 'k', anchor: 'stone', params: { shape: 'cabochon', size: 5 }, gem: 'kemp-red' },
+      { key: 'fr', type: 'stone', parent: 'f', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 2 }, gem: 'kemp-green' },
+    ],
+  },
+  {
+    id: 'rg-mango', category: 'rings', name: 'Mango (paisley) ring', blurb: 'Rare: a gold mango with a ruby head and small emeralds.', metal: '22k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 2.4 }) },
+      { key: 'm', type: 'motif-mango', parent: 'band', anchor: 'top', params: { size: 13, thickness: 1.6 } },
+      { key: 'ms', type: 'stone', parent: 'm', anchor: 'socket', params: { shape: 'cabochon', size: 4, ratio: 1.2 }, gem: 'ruby' },
+      { key: 'mr', type: 'stone', parent: 'm', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.8 }, gem: 'emerald' },
+    ],
+  },
+  {
+    id: 'rg-two-finger', category: 'rings', name: 'Two-finger ring', blurb: 'Rare statement ring worn across two fingers, a diamond flower on each band.', metal: '18k-yellow',
+    parts: [
+      { key: 'a', type: 'ringBand', params: RB({ width: 2.2 }), pos: [-9.5, 0, 0] },
+      { key: 'af', type: 'motif-floral', parent: 'a', anchor: 'top', params: { size: 11, petals: 6, thickness: 1.3 } },
+      { key: 'afs', type: 'stone', parent: 'af', anchor: 'socket', params: { shape: 'round', size: 3 }, gem: 'diamond' },
+      { key: 'b', type: 'ringBand', params: RB({ size: 15, width: 2.2 }), pos: [9.5, 0, 0] },
+      { key: 'bf', type: 'motif-floral', parent: 'b', anchor: 'top', params: { size: 11, petals: 6, thickness: 1.3 } },
+      { key: 'bfs', type: 'stone', parent: 'bf', anchor: 'socket', params: { shape: 'round', size: 3 }, gem: 'diamond' },
+    ],
+  },
+  // regular
+  { id: 'rg-dome', category: 'rings', name: 'Dome ring', blurb: 'Wide, rounded dome band in polished gold.', metal: '22k-yellow', parts: [{ key: 'band', type: 'ringBand', params: RB({ width: 6, thickness: 1.8, profile: 'half-round' }) }] },
+  { id: 'rg-wave-band', category: 'rings', name: 'Wave band', blurb: 'Everyday band with a soft wave.', metal: '22k-yellow', parts: [{ key: 'band', type: 'ringBand', params: RB({ width: 3, thickness: 1.7, profile: 'half-round', pattern: 'wave' }) }] },
+  { id: 'rg-ribbed-band', category: 'rings', name: 'Ribbed band', blurb: 'Band with fine ribs all round.', metal: '22k-yellow', parts: [{ key: 'band', type: 'ringBand', params: RB({ width: 3.4, thickness: 1.8, profile: 'flat', pattern: 'ribbed' }) }] },
+  {
+    id: 'rg-knife-solitaire', category: 'rings', name: 'Knife-edge band with one diamond', blurb: 'Sharp knife-edge band with one small bezel diamond.', metal: '18k-white',
+    parts: [
+      { key: 'band', type: 'ringBand', params: RB({ width: 2.2, thickness: 1.8, profile: 'knife' }) },
+      { key: 'b', type: 'setting-bezel', parent: 'band', anchor: 'top', params: { shape: 'round', size: 3.2, height: 1.2 } },
+      { key: 'bs', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'round', size: 3.2 }, gem: 'diamond' },
+    ],
+  },
+];
+
+export const MEN_RING_TEMPLATES: Template[] = [
+  {
+    id: 'mr-navratna', category: 'rings', name: 'Men’s navratna ring', blurb: 'Square gold face with a ruby centre and eight planet stones.', metal: '22k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: { size: 20, width: 4, thickness: 1.9, profile: 'flat' } },
+      { key: 'f', type: 'motif-floral', parent: 'band', anchor: 'top', params: { size: 17, petals: 8, thickness: 2 } },
+      { key: 'c', type: 'stone', parent: 'f', anchor: 'socket', params: { shape: 'cabochon', size: 4.6 }, gem: 'ruby' },
+      { key: 'p', type: 'stone', parent: 'f', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 2.8 }, gem: 'navratna' },
+    ],
+  },
+  {
+    id: 'mr-onyx-signet', category: 'rings', name: 'Onyx signet', blurb: 'Square signet with a flat black onyx.', metal: '22k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: { size: 20, width: 4, thickness: 1.9, profile: 'flat' } },
+      { key: 't', type: 'motif-tablet', parent: 'band', anchor: 'top', params: { size: 14, thickness: 2.2 } },
+      { key: 'b', type: 'setting-bezel', parent: 't', anchor: 'socket', params: { shape: 'emerald', size: 8.5, ratio: 1.15, height: 1 } },
+      { key: 'bs', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'emerald', size: 8.5, ratio: 1.15 }, gem: 'onyx' },
+    ],
+  },
+  { id: 'mr-ribbed-band', category: 'rings', name: 'Men’s ribbed band', blurb: 'Wide band with deep ribs.', metal: '22k-yellow', parts: [{ key: 'band', type: 'ringBand', params: { size: 20, width: 5, thickness: 1.9, profile: 'flat', pattern: 'ribbed' } }] },
+  {
+    id: 'mr-diamond-row', category: 'rings', name: 'Men’s three-diamond band', blurb: 'Heavy court band with three flush-set diamonds.', metal: '22k-yellow',
+    parts: [
+      { key: 'band', type: 'ringBand', params: { size: 20, width: 6, thickness: 2.4, profile: 'court', stations: 3, arc: 26 } },
+      { key: 'bz', type: 'setting-bezel', parent: 'band', anchor: 'station', all: true, params: { shape: 'round', size: 2.6, height: 0.8 } },
+      { key: 'bs', type: 'stone', parent: 'bz', anchor: 'stone', all: true, params: { shape: 'round', size: 2.6 }, gem: 'diamond' },
+    ],
+  },
+];

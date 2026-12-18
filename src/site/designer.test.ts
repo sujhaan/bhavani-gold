@@ -172,15 +172,15 @@ describe('day 3 styles', () => {
 
 describe('18 Dec design drop', () => {
   // [section, id prefix, min g, max g] — weights at the section's default size
-  const SECTIONS: [string, string, number, number][] = [['haram', 'hm-', 12, 130], ['necklace', 'nk-', 2, 70], ['bangle', 'bg-', 4, 60], ['bracelet', 'br-', 2, 35]];
+  const SECTIONS: [string, string, number, number][] = [['haram', 'hm-', 12, 130], ['necklace', 'nk-', 2, 70], ['bangle', 'bg-', 4, 60], ['bracelet', 'br-', 2, 35], ['chain', 'ch-', 3, 45], ['ring', 'rg-', 1.5, 16]];
   for (const [piece, prefix, lo, hi] of SECTIONS) {
     it(`${piece}: 15 new designs (6 popular, 5 rare, 4 regular) first in the list, all build with sensible weight`, async () => {
       const { PIECES: P, buildDesign: bd, defaultCfg: dc, styleStone: ss, styleSize: sz, STYLE_NAMES: SN } = await import('./designer');
       const { estimateWeight: ew } = await import('../engine/assembly');
       const styles = P.women.find((p) => p.id === piece)!.styles;
-      const fresh = styles.filter((s) => s.startsWith(prefix));
-      expect(fresh.length).toBe(15);
-      expect(styles.slice(0, 15)).toEqual(fresh);
+      const fresh = styles.slice(0, 15);
+      expect(fresh.every((s) => s.startsWith(prefix) && s !== 'rg-stacking-ring')).toBe(true);
+      expect(new Set(fresh).size).toBe(15);
       for (const style of fresh) {
         expect(SN[style], style).toBeTruthy();
         const d = bd({ ...dc('women', piece as never), style, stone: ss(style), size: sz(piece as never, 'women', style) });
@@ -202,14 +202,14 @@ describe('styles open at their own length', () => {
 });
 
 describe('18 Dec design drop — men', () => {
-  it('men get 4 new kadas and 4 new bracelets first in their lists', async () => {
+  it('men get new kadas, bracelets, chains and rings first in their lists', async () => {
     const { PIECES: P, buildDesign: bd, defaultCfg: dc, styleStone: ss } = await import('./designer');
     const { estimateWeight: ew } = await import('../engine/assembly');
-    for (const [piece, prefix, lo, hi] of [['bangle', 'mk-', 15, 110], ['bracelet', 'mb-', 6, 70]] as const) {
+    for (const [piece, prefix, lo, hi, n] of [['bangle', 'mk-', 15, 110, 4], ['bracelet', 'mb-', 6, 70, 4], ['chain', 'mc-', 10, 120, 5], ['ring', 'mr-', 4, 30, 4]] as const) {
       const styles = P.men.find((p) => p.id === piece)!.styles;
       const fresh = styles.filter((s) => s.startsWith(prefix));
-      expect(fresh.length).toBe(4);
-      expect(styles.slice(0, 4)).toEqual(fresh);
+      expect(fresh.length).toBe(n);
+      expect(styles.slice(0, n)).toEqual(fresh);
       for (const style of fresh) {
         const w = ew(bd({ ...dc('men', piece), style, stone: ss(style) }));
         console.log('men', piece, style.padEnd(20), w.theoreticalG.toFixed(1), 'g', w.stoneCount);

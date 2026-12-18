@@ -93,3 +93,11 @@ If Sujan answers differently, follow his answer.
 - Bracelets added (15): Mangalsutra bracelet, Diamond flower link, Paperclip, Heart charm, Ruby station, Leaf link | rare: Three-line pearl, ID bar, Lotus bracelet, Kemp temple, Mango | regular: Figaro, Slim rope, Singapore, Slim curb.
 - Swaps: Heart charm (flower charm exists) kept as hearts only; CZ tennis → Diamond flower link; Evil-eye → Ruby station; Haath phool (needs a ring link the studio can't build) → Leaf link; Lion cuff → Lotus bracelet; Cable / ball bead → Figaro / Singapore.
 - Men's bracelets (+4): Heavy Figaro, Om curb, ID plate, Onyx bead. (Rudraksha skipped: no rudraksha bead in the studio yet.)
+
+## Batch 3 done (18 Dec, ~18:20 IST) — Chains + Rings
+- Chains (women, 15 new weaves): herringbone, flat curb, Franco, wheat (koyal), mariner, machine-cut dokiya | rare: Byzantine, popcorn, rolo, heart-link (rose), mesh | regular: twisted cable, double-line, ball station, sutralu (kodi).
+- Men's chains (5): heavy Franco, heavy flat curb, mariner, Byzantine, wheat.
+- Rings (women, 15): three-stone, ruby cocktail, oval solitaire on twist band, couple band with diamond line, vanki-style kemp, pearl flower | rare: bypass, sapphire with diamond shoulders, kemp temple, mango, two-finger | regular: dome, wave, ribbed, knife-edge single diamond.
+- Men's rings (4): navratna, onyx signet, ribbed band, three-diamond band.
+- Fixes after render: herringbone/mesh ribbon turned to lie flat; heart-link spacing tightened; rolo 42 g → 23 g; vanki plate made solid; mango and dome rings slimmed; men's rings lightened.
+- No duplicates: none of the weaves existed before (old: singapore, rope, box, paperclip, snake, cable, ball, figaro).

@@ -99,7 +99,9 @@ export class EllipseCurve3 extends THREE.Curve<THREE.Vector3> {
   }
 }
 
-export type ChainStyle = 'wire' | 'cable' | 'rope' | 'box' | 'ball' | 'figaro' | 'curb' | 'singapore' | 'paperclip' | 'snake' | 'blackbeads';
+export type ChainStyle = 'wire' | 'cable' | 'rope' | 'box' | 'ball' | 'figaro' | 'curb' | 'singapore' | 'paperclip' | 'snake' | 'blackbeads'
+  // 18 Dec weaves
+  | 'herringbone' | 'flatcurb' | 'franco' | 'wheat' | 'mariner' | 'dokiya' | 'byzantine' | 'popcorn' | 'rolo' | 'heart' | 'mesh' | 'twistcable' | 'double' | 'ballstation' | 'kodi';
 
 export function chainAlong(curve: THREE.Curve<THREE.Vector3>, style: ChainStyle, wire: number): { metal?: THREE.BufferGeometry; stone?: THREE.BufferGeometry } {
   const len = curve.getLength();
@@ -108,11 +110,34 @@ export function chainAlong(curve: THREE.Curve<THREE.Vector3>, style: ChainStyle,
     const n = Math.round(len / (wire * 0.9));
     return { metal: sweep(curve, Math.min(4000, Math.max(200, Math.round(len / (wire * 0.3)))), true, ellipseSection(wire * 1.5, wire * 1.5, 12), (t) => ({ sx: 1 + 0.06 * Math.sin(t * n * Math.PI * 2), sy: 1 + 0.06 * Math.sin(t * n * Math.PI * 2) })) };
   }
+  if (style === 'herringbone' || style === 'mesh') {
+    // flat liquid-gold ribbons: herringbone has fine chevron ripples, mesh is wider with a woven rib
+    const n = Math.round(len / (wire * (style === 'mesh' ? 1.1 : 0.7)));
+    const w = style === 'mesh' ? wire * 3.4 : wire * 2.6, h = style === 'mesh' ? wire * 0.75 : wire * 0.5;
+    return { metal: sweep(curve, Math.min(5000, Math.max(300, n * 3)), true, ellipseSection(h, w, 14), (t) => ({ sx: 1 + (style === 'mesh' ? 0.12 : 0.07) * Math.abs(Math.sin(t * n * Math.PI)) })) };
+  }
+  if (style === 'kodi') {
+    // two round wires twisted round each other (South Indian kodi / thali chain)
+    const turns = len / (wire * 3.2), M = Math.min(3000, Math.round(len / (wire * 0.45)));
+    const fr = curve.computeFrenetFrames(M, true);
+    const strands: THREE.BufferGeometry[] = [];
+    for (let k = 0; k < 2; k++) {
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i < M; i++) {
+        const u = i / M, th = u * turns * Math.PI * 2 + k * Math.PI;
+        pts.push(curve.getPointAt(u).add(fr.normals[i].clone().multiplyScalar(Math.cos(th) * wire * 0.62)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(th) * wire * 0.62)));
+      }
+      strands.push(sweep(new THREE.CatmullRomCurve3(pts, true), M, true, ellipseSection(wire * 0.95, wire * 0.95, 10)));
+    }
+    return { metal: merge(strands) };
+  }
   const metal: THREE.BufferGeometry[] = [], stoneParts: THREE.BufferGeometry[] = [];
   const linkLen = wire * 4.2;
   const pitch = {
     rope: wire * 1.25, singapore: wire * 0.95, ball: wire * 2.9, blackbeads: wire * 2.3, curb: linkLen * 0.52,
     paperclip: linkLen * 2.6 - 2.1 * wire, cable: linkLen - 2.05 * wire, box: linkLen - 2.05 * wire, figaro: linkLen - 2.05 * wire,
+    flatcurb: linkLen * 0.55, franco: wire * 1.5, wheat: wire * 1.25, mariner: linkLen * 1.35 - 2.05 * wire, dokiya: wire * 2.3,
+    byzantine: wire * 2.1, popcorn: wire * 1.6, rolo: linkLen * 0.9 - 2.05 * wire, heart: wire * 3.1,
   }[style as 'rope'] ?? linkLen - 2.05 * wire;
   const N = Math.max(8, Math.floor(len / pitch));
   const frames = curve.computeFrenetFrames(N, true);
@@ -127,6 +152,21 @@ export function chainAlong(curve: THREE.Curve<THREE.Vector3>, style: ChainStyle,
   const bead = sphere(wire * 0.95, 10, 8);
   const goldBead = sphere(wire * 1.15, 12, 9);
   const bar = cylinderZ(wire * 0.28, pitch); bar.rotateY(Math.PI / 2); bar.translate(-pitch / 2, 0, 0);
+  // 18 Dec weaves
+  const flatCurb = torus(R, wire * 0.62, 8, 20); flatCurb.scale(1.25, 0.8, 0.42);
+  const franco = torus(R * 0.62, wire * 0.5, 6, 16); franco.scale(1.1, 0.75, 0.75);
+  const wheat = torus(R * 0.55, wire * 0.42, 6, 16); wheat.scale(1.35, 0.6, 1);
+  const marLink = torus(R, wire / 2, 8, 22); marLink.scale(1.45, 0.72, 1);
+  const marBar = cylinderZ(wire * 0.38, R * 1.3); marBar.rotateX(Math.PI / 2); marBar.translate(0, R * 0.65, 0);
+  const dokiya = sphere(wire * 1.2, 6, 4); dokiya.scale(1.15, 1, 1);
+  const smallRing = torus(R * 0.55, wire * 0.32, 6, 14);
+  const byzLink = torus(R * 0.62, wire * 0.42, 6, 16); byzLink.scale(1, 0.65, 1);
+  const popcorn = sphere(wire * 1.0, 10, 8); popcorn.scale(1.15, 0.95, 0.95);
+  const rolo = torus(R * 0.85, wire * 0.55, 8, 18);
+  const station = sphere(wire * 1.9, 14, 10);
+  const heartOuter = shapeFrom(heartOutline(wire * 4.6));
+  heartOuter.holes.push(new THREE.Path(heartOutline(wire * 2.6).map((q) => new THREE.Vector2(q.x, q.y - wire * 0.35)).reverse()));
+  const heartLink = extrude(heartOuter, wire * 0.75, wire * 0.2); heartLink.rotateZ(Math.PI / 2); heartLink.translate(0, wire * 0.6, 0);
   const P = new THREE.Vector3();
   for (let i = 0; i < N; i++) {
     const u = i / N;
@@ -137,6 +177,12 @@ export function chainAlong(curve: THREE.Curve<THREE.Vector3>, style: ChainStyle,
     else if (style === 'rope') r.makeRotationX((i * Math.PI) / 3).multiply(new THREE.Matrix4().makeRotationZ(0.55));
     else if (style === 'singapore') r.makeRotationX((i * Math.PI) / 4).multiply(new THREE.Matrix4().makeRotationZ(0.4));
     else if (style === 'curb') r.makeRotationX(Math.PI / 2 + (i % 2 ? 0.42 : -0.42));
+    else if (style === 'flatcurb') r.makeRotationX(Math.PI / 2 + (i % 2 ? 0.22 : -0.22));
+    else if (style === 'franco') r.makeRotationX((i * Math.PI) / 2).multiply(new THREE.Matrix4().makeRotationZ(0.55));
+    else if (style === 'wheat') r.makeRotationX((i * Math.PI) / 2).multiply(new THREE.Matrix4().makeRotationZ(0.75));
+    else if (style === 'mariner' || style === 'rolo' || style === 'double' || style === 'ballstation' || style === 'heart' || style === 'dokiya') r.makeRotationX(i % 2 ? Math.PI / 2 : 0);
+    else if (style === 'byzantine') r.makeRotationX((i % 4 < 2 ? 0 : Math.PI / 2));
+    else if (style === 'twistcable') r.makeRotationX((i * Math.PI) / 3);
     const mm = m.clone().multiply(r);
     if (style === 'ball') { metal.push(applyM(ball, m), applyM(bar, m)); }
     else if (style === 'blackbeads') { if (i % 9 === 0) metal.push(applyM(goldBead, m)); else stoneParts.push(applyM(bead, m)); }
@@ -145,6 +191,23 @@ export function chainAlong(curve: THREE.Curve<THREE.Vector3>, style: ChainStyle,
     else if (style === 'paperclip') metal.push(applyM(clip, mm));
     else if (style === 'curb') metal.push(applyM(curb, mm));
     else if (style === 'singapore') metal.push(applyM(sing, mm));
+    else if (style === 'flatcurb') metal.push(applyM(flatCurb, mm));
+    else if (style === 'franco') metal.push(applyM(franco, mm));
+    else if (style === 'wheat') metal.push(applyM(wheat, mm));
+    else if (style === 'mariner') metal.push(applyM(marLink, mm), applyM(marBar, mm));
+    else if (style === 'dokiya') metal.push(applyM(i % 2 ? smallRing : dokiya, i % 2 ? mm : m));
+    else if (style === 'byzantine') {
+      const off = frames.normals[i].clone().multiplyScalar(wire * 0.5);
+      metal.push(applyM(byzLink, mm.clone().premultiply(new THREE.Matrix4().makeTranslation(off.x, off.y, off.z))), applyM(byzLink, mm.clone().premultiply(new THREE.Matrix4().makeTranslation(-off.x, -off.y, -off.z))));
+    }
+    else if (style === 'popcorn') { const k = 0.9 + 0.12 * Math.sin(i * 2.3); metal.push(applyM(popcorn, m.clone().multiply(new THREE.Matrix4().makeScale(k, k, k)))); }
+    else if (style === 'rolo') metal.push(applyM(rolo, mm));
+    else if (style === 'heart') metal.push(applyM(i % 2 ? smallRing : heartLink, i % 2 ? mm : m));
+    else if (style === 'double') {
+      const off = frames.binormals[i].clone().multiplyScalar(wire * 1.35);
+      for (const sgn of [1, -1]) metal.push(applyM(cable, mm.clone().premultiply(new THREE.Matrix4().makeTranslation(off.x * sgn, off.y * sgn, off.z * sgn))));
+    }
+    else if (style === 'ballstation') metal.push(applyM(i % 9 === 0 ? station : cable, i % 9 === 0 ? m : mm));
     else metal.push(applyM(cable, mm));
   }
   return { metal: merge(metal), stone: merge(stoneParts) };
