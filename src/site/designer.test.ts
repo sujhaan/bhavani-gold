@@ -89,7 +89,7 @@ describe('new pendant variants (Dec 7)', () => {
     const styles = PIECES.women.find((p) => p.id === 'pendant')!.styles;
     const pd = styles.filter((s) => s.startsWith('pd-'));
     expect(pd.length).toBe(12);
-    expect(styles[0].startsWith('pd-')).toBe(true);
+    expect(styles.slice(15, 27).every((s) => s.startsWith('pd-'))).toBe(true);
     for (const style of pd) {
       const d = bd({ ...dc('women', 'pendant'), style }, {});
       const w = ew(d);
@@ -172,7 +172,7 @@ describe('day 3 styles', () => {
 
 describe('18 Dec design drop', () => {
   // [section, id prefix, min g, max g] — weights at the section's default size
-  const SECTIONS: [string, string, number, number][] = [['haram', 'hm-', 12, 130], ['necklace', 'nk-', 2, 70], ['bangle', 'bg-', 4, 60], ['bracelet', 'br-', 2, 35], ['chain', 'ch-', 3, 45], ['ring', 'rg-', 1.5, 16]];
+  const SECTIONS: [string, string, number, number][] = [['haram', 'hm-', 12, 130], ['necklace', 'nk-', 2, 70], ['bangle', 'bg-', 4, 60], ['bracelet', 'br-', 2, 35], ['chain', 'ch-', 3, 45], ['ring', 'rg-', 1.5, 16], ['pendant', 'pn-', 0.5, 14], ['earrings', 'er-', 0.3, 20]];
   for (const [piece, prefix, lo, hi] of SECTIONS) {
     it(`${piece}: 15 new designs (6 popular, 5 rare, 4 regular) first in the list, all build with sensible weight`, async () => {
       const { PIECES: P, buildDesign: bd, defaultCfg: dc, styleStone: ss, styleSize: sz, STYLE_NAMES: SN } = await import('./designer');
@@ -205,7 +205,7 @@ describe('18 Dec design drop — men', () => {
   it('men get new kadas, bracelets, chains and rings first in their lists', async () => {
     const { PIECES: P, buildDesign: bd, defaultCfg: dc, styleStone: ss } = await import('./designer');
     const { estimateWeight: ew } = await import('../engine/assembly');
-    for (const [piece, prefix, lo, hi, n] of [['bangle', 'mk-', 15, 110, 4], ['bracelet', 'mb-', 6, 70, 4], ['chain', 'mc-', 10, 120, 5], ['ring', 'mr-', 4, 30, 4]] as const) {
+    for (const [piece, prefix, lo, hi, n] of [['bangle', 'mk-', 15, 110, 4], ['bracelet', 'mb-', 6, 70, 4], ['chain', 'mc-', 10, 120, 5], ['ring', 'mr-', 4, 30, 4], ['pendant', 'mp-', 2, 30, 4], ['earrings', 'ms-', 0.3, 8, 4]] as const) {
       const styles = P.men.find((p) => p.id === piece)!.styles;
       const fresh = styles.filter((s) => s.startsWith(prefix));
       expect(fresh.length).toBe(n);

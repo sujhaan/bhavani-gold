@@ -101,3 +101,10 @@ If Sujan answers differently, follow his answer.
 - Men's rings (4): navratna, onyx signet, ribbed band, three-diamond band.
 - Fixes after render: herringbone/mesh ribbon turned to lie flat; heart-link spacing tightened; rolo 42 g → 23 g; vanki plate made solid; mango and dome rings slimmed; men's rings lightened.
 - No duplicates: none of the weaves existed before (old: singapore, rope, box, paperclip, snake, cable, ball, figaro).
+
+## Batch 4 done (18 Dec, ~20:20 IST) — Pendants + Earrings
+- Pendants (15): diamond flower cluster, solitaire diamond drop, emerald drop with diamond top, four-leaf clover (rose), guttapusalu pearl, nakshi flower with gold drops | rare: oval locket, temple flower with bells, open kite with emerald drop, openwork flower with sapphire, two-tier ruby drop | regular: bar, small square tag, gold pear drop, gold flower.
+- Men's pendants (4): gold bar tag, onyx lozenge, ruby medallion, two-tier coin.
+- Earrings (15): leaf-top jhumka, diamond-top jhumka, ruby heart studs, hoop with emerald drop, diamond cluster studs, huggie with heart charm | rare: two-tier jhumka, long three-tier duster, big peacock studs, sapphire teardrop hooks, kite drop earrings | regular: plain gold bali, gold ball studs, square emerald studs, bar drop earrings.
+- Men's studs (4): onyx stud, plain gold huggie, diamond huggie, ruby stud.
+- Swaps (already in studio or not buildable): pusthelu/thali (needs two discs side by side — not buildable as one pendant) → guttapusalu pearl; initial letter (no letters) → nakshi flower; evil-eye halo (exists) → clover; Lakshmi kemp locket (≈ Lakshmi kemp coin) → emerald drop with diamond top; tiger claw / rudraksha (no shapes) → men's bar tag / two-tier coin; peacock feather (looked like the leaf pendant) → open kite; disc (too like the locket) → square tag; star (exists for men) → gold flower. Earrings: kemp chandbali, daily flower studs, bali with drops (exist) → diamond-top jhumka, heart studs, emerald-drop hoop; jhumka with ear chain, bugadi, ear cuff, threader (not buildable) → huggie charm, sapphire hooks, kite drops, bar drops; kemp jhumka with pearl chain → two-tier jhumka.

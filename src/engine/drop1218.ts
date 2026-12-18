@@ -794,3 +794,314 @@ export const MEN_RING_TEMPLATES: Template[] = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------- batch 4: pendants, earrings
+const PB = (shape: string, height: number, extra: Record<string, unknown> = {}) => ({ shape, height, thickness: 1.5, ...extra });
+export const PENDANT_TEMPLATES: Template[] = [
+  // popular
+  {
+    id: 'pn-cz-flower-cluster', category: 'pendants', name: 'Diamond flower cluster pendant', blurb: 'A claw-set centre diamond ringed by eight small diamonds on a gold flower.', metal: '18k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('floral', 15, { ring: 8 }) },
+      { key: 'pr', type: 'setting-prong', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 4, height: 2, prongs: 6 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 4 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.8 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'pn-solitaire-drop', category: 'pendants', name: 'Solitaire diamond drop', blurb: 'One round diamond in claws on a small, clean gold drop — the everyday favourite.', metal: '18k-white',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('teardrop', 11, { thickness: 1.2 }) },
+      { key: 'pr', type: 'setting-prong', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 4.6, height: 2.4, prongs: 4 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 4.6 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'pn-emerald-drop-top', category: 'pendants', name: 'Emerald drop with diamond top', blurb: 'A pear emerald drop hanging from a small diamond flower.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('floral', 10, { ring: 6, drops: 1 }) },
+      { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 2.6 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.4 }, gem: 'diamond' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 8, mat: 'stone' }, gem: 'emerald' },
+    ],
+  },
+  {
+    id: 'pn-clover-rose', category: 'pendants', name: 'Four-leaf clover pendant', blurb: 'Rose-gold clover with a diamond centre — a modern gifting favourite.', metal: '18k-rose',
+    parts: [
+      { key: 'p', type: 'pendantArt', params: { design: 'clover', height: 15, thickness: 1.2 } },
+      { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 2.4 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'pn-gutta-pearl', category: 'pendants', name: 'Guttapusalu pearl pendant', blurb: 'Andhra pearl-cluster pendant: ruby centre, pearl ring and a fringe of pearl drops.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('floral', 22, { ring: 8, drops: 7 }) },
+      { key: 'k', type: 'setting-kundan', parent: 'p', anchor: 'socket', params: { shape: 'cabochon', size: 4.6, height: 1.3 } },
+      { key: 'c', type: 'stone', parent: 'k', anchor: 'stone', params: { shape: 'cabochon', size: 4.6 }, gem: 'ruby' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'bead', size: 2.4 }, gem: 'pearl' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'pn-nakshi-flower', category: 'pendants', name: 'Nakshi flower with gold drops', blurb: 'All-gold antique flower with little gold drops — no stones.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('floral', 18, { thickness: 1.6, drops: 5 }) },
+      { key: 'b', type: 'motif-bead', parent: 'p', anchor: 'socket', params: { size: 4, beadMat: 'metal' } },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 2.6, mat: 'metal' } },
+    ],
+  },
+  // rare
+  {
+    id: 'pn-oval-locket', category: 'pendants', name: 'Oval locket', blurb: 'Rare: a domed gold locket with one small diamond, the look of an openable keepsake.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('medallion', 18, { thickness: 2.2 }) },
+      { key: 'b', type: 'setting-bezel', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 2.4, height: 0.8 } },
+      { key: 'c', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'round', size: 2.4 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'pn-temple-flower-bells', category: 'pendants', name: 'Temple flower with bells', blurb: 'Rare big antique flower with a kemp centre, kemp petals and gold bells.', metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('floral', 26, { thickness: 1.1, ring: 8, drops: 7 }) },
+      { key: 'k', type: 'setting-kundan', parent: 'p', anchor: 'socket', params: { shape: 'cabochon', size: 6, height: 1.4 } },
+      { key: 'c', type: 'stone', parent: 'k', anchor: 'stone', params: { shape: 'cabochon', size: 6 }, gem: 'kemp-red' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 2.4 }, gem: 'kemp-green' },
+      { key: 'b', type: 'ghungroo', parent: 'p', anchor: 'drop', all: true, params: { size: 2.6 } },
+    ],
+  },
+  {
+    id: 'pn-open-kite', category: 'pendants', name: 'Open kite with emerald drop', blurb: 'Rare: cut-out lozenge (kite) frame with a pear emerald swinging inside the outline.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('lozenge', 24, { thickness: 1.3, openwork: true, drops: 1 }) },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 6, mat: 'stone' }, gem: 'emerald' },
+    ],
+  },
+  {
+    id: 'pn-openwork-sapphire', category: 'pendants', name: 'Openwork flower with sapphire', blurb: 'Rare: cut-out (jaali) flower in white gold with a blue sapphire.', metal: '18k-white',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('floral', 20, { openwork: true }) },
+      { key: 'pr', type: 'setting-prong', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 5, height: 2.2, prongs: 4 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 5 }, gem: 'sapphire' },
+    ],
+  },
+  {
+    id: 'pn-two-tier-drop', category: 'pendants', name: 'Two-tier ruby drop', blurb: 'Rare: a small ruby teardrop with a second, bigger teardrop hanging below.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('teardrop', 12, { drops: 1 }) },
+      { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'pear', size: 4, ratio: 1.3 }, gem: 'ruby' },
+      { key: 'q', type: 'pendantBody', parent: 'p', anchor: 'drop', params: PB('teardrop', 18, { ring: 8 }) },
+      { key: 'qc', type: 'stone', parent: 'q', anchor: 'socket', params: { shape: 'pear', size: 6, ratio: 1.35 }, gem: 'ruby' },
+      { key: 'qr', type: 'stone', parent: 'q', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.3 }, gem: 'diamond' },
+    ],
+  },
+  // regular
+  { id: 'pn-bar', category: 'pendants', name: 'Bar pendant', blurb: 'Slim vertical gold bar with a small stone.', metal: '18k-yellow', parts: [{ key: 'p', type: 'pendantArt', params: { design: 'bar', height: 20, thickness: 1 } }, { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 1.8 }, gem: 'diamond' }] },
+  {
+    id: 'pn-square-tag', category: 'pendants', name: 'Small square tag', blurb: 'Thin square gold tag with one tiny diamond.', metal: '18k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('tablet', 12, { thickness: 0.9 }) },
+      { key: 'b', type: 'setting-bezel', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 1.8, height: 0.6 } },
+      { key: 'c', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'round', size: 1.8 }, gem: 'diamond' },
+    ],
+  },
+  { id: 'pn-pear-drop', category: 'pendants', name: 'Gold pear drop', blurb: 'A simple gold pear with a stone at its heart.', metal: '22k-yellow', parts: [{ key: 'p', type: 'pendantArt', params: { design: 'drop', height: 15, thickness: 1.1 } }, { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 2.4 }, gem: 'ruby' }] },
+  { id: 'pn-gold-flower', category: 'pendants', name: 'Gold flower pendant', blurb: 'Small five-petal gold flower with a centre stone.', metal: '22k-yellow', parts: [{ key: 'p', type: 'pendantArt', params: { design: 'flower', height: 14, thickness: 1.1 } }, { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 2.6 }, gem: 'diamond' }] },
+];
+export const MEN_PENDANT_TEMPLATES: Template[] = [
+  { id: 'mp-dog-tag', category: 'pendants', name: 'Gold bar tag', blurb: 'Bold vertical bar tag for men.', metal: '22k-yellow', parts: [{ key: 'p', type: 'pendantArt', params: { design: 'bar', height: 28, thickness: 1.6 } }, { key: 'c', type: 'stone', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 2.4 }, gem: 'onyx' }] },
+  {
+    id: 'mp-onyx-lozenge', category: 'pendants', name: 'Onyx lozenge pendant', blurb: 'Diamond-shaped gold plate with a black onyx.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('lozenge', 28, { thickness: 2 }) },
+      { key: 'b', type: 'setting-bezel', parent: 'p', anchor: 'socket', params: { shape: 'emerald', size: 7, ratio: 1, height: 1.2 } },
+      { key: 'c', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'emerald', size: 7, ratio: 1 }, gem: 'onyx' },
+    ],
+  },
+  {
+    id: 'mp-ruby-medallion', category: 'pendants', name: 'Ruby medallion', blurb: 'Heavy gold coin with an oval ruby and diamond ring.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('medallion', 24, { thickness: 1.7, ring: 10 }) },
+      { key: 'b', type: 'setting-bezel', parent: 'p', anchor: 'socket', params: { shape: 'oval', size: 7, ratio: 1.25, height: 1.4 } },
+      { key: 'c', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'oval', size: 7, ratio: 1.25 }, gem: 'ruby' },
+      { key: 'r', type: 'stone', parent: 'p', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.8 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'mp-two-coin', category: 'pendants', name: 'Two-tier coin pendant', blurb: 'Small coin with a bigger coin hanging below.', metal: '22k-yellow',
+    parts: [
+      { key: 'p', type: 'pendantBody', params: PB('medallion', 13, { thickness: 1.8, drops: 1 }) },
+      { key: 'q', type: 'pendantBody', parent: 'p', anchor: 'drop', params: PB('temple-coin', 22, { thickness: 1.8 }) },
+    ],
+  },
+];
+
+export const EARRING_TEMPLATES: Template[] = [
+  // popular
+  {
+    id: 'er-leaf-jhumka', category: 'earrings', name: 'Leaf-top jhumka', blurb: 'Antique jhumka with a leaf top, ruby centre and pearl rim.', pair: true, metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'leaf', size: 13, thickness: 1.5, ring: 4 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'ts', type: 'stone', parent: 'top', anchor: 'socket', params: { shape: 'cabochon', size: 3 }, gem: 'ruby' },
+      { key: 'tr', type: 'stone', parent: 'top', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 1.6 }, gem: 'kemp-green' },
+      { key: 'bell', type: 'jhumkaBell', parent: 'top', anchor: 'drop', params: { diameter: 13, height: 10, rim: 12 } },
+      { key: 'pr', type: 'dropBead', parent: 'bell', anchor: 'rim', all: true, params: { size: 2.4, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'er-cz-jhumka', category: 'earrings', name: 'Diamond-top jhumka', blurb: 'Light jhumka under a diamond flower, gold bead rim.', pair: true, metal: '18k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'floral', size: 10, thickness: 1.3, ring: 6 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'ts', type: 'stone', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 2.8 }, gem: 'diamond' },
+      { key: 'tr', type: 'stone', parent: 'top', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.5 }, gem: 'diamond' },
+      { key: 'bell', type: 'jhumkaBell', parent: 'top', anchor: 'drop', params: { diameter: 11, height: 9, rim: 10 } },
+      { key: 'gb', type: 'dropBead', parent: 'bell', anchor: 'rim', all: true, params: { size: 1.8, mat: 'metal' } },
+    ],
+  },
+  {
+    id: 'er-heart-studs', category: 'earrings', name: 'Ruby heart studs', blurb: 'Gold heart studs with a heart-coloured ruby centre.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'heart', size: 8, thickness: 1.2 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'b', type: 'setting-bezel', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 3, height: 1 } },
+      { key: 'g', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'round', size: 3 }, gem: 'ruby' },
+    ],
+  },
+  {
+    id: 'er-emerald-drop-hoop', category: 'earrings', name: 'Hoop with emerald drop', blurb: 'Gold bali with one pear emerald hanging in the middle.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'h', type: 'earHoop', params: { diameter: 18, wire: 1.5 } },
+      { key: 'd', type: 'dropBead', parent: 'h', anchor: 'drop', params: { size: 6, mat: 'stone' }, gem: 'emerald' },
+    ],
+  },
+  {
+    id: 'er-cz-cluster-studs', category: 'earrings', name: 'Diamond cluster studs', blurb: 'Centre diamond with a ring of eight on a gold flower — looks like one big stone.', pair: true, metal: '18k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'floral', size: 9, thickness: 1.2, ring: 8 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'pr', type: 'setting-prong', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 3.2, height: 1.6, prongs: 6 } },
+      { key: 'c', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 3.2 }, gem: 'diamond' },
+      { key: 'r', type: 'stone', parent: 'top', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.5 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'er-huggie-charm', category: 'earrings', name: 'Huggie with heart charm', blurb: 'Small diamond huggie with a little gold heart hanging.', pair: true, metal: '18k-rose',
+    parts: [
+      { key: 'h', type: 'earHoop', params: { diameter: 12, wire: 1.8, stations: 5 } },
+      { key: 'b', type: 'setting-bezel', parent: 'h', anchor: 'station', all: true, params: { shape: 'round', size: 1.4, height: 0.7 } },
+      { key: 'g', type: 'stone', parent: 'b', anchor: 'stone', all: true, params: { shape: 'round', size: 1.4 }, gem: 'diamond' },
+      { key: 'c', type: 'pendantArt', parent: 'h', anchor: 'drop', params: { design: 'heart', height: 10, thickness: 0.9 } },
+    ],
+  },
+  // rare
+  {
+    id: 'er-two-tier-jhumka', category: 'earrings', name: 'Two-tier jhumka', blurb: 'Rare: a small bell hanging under a bigger bell, kemp top.', pair: true, metal: '22k-yellow', finish: 'antique',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'floral', size: 11, thickness: 1.5, ring: 6 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'ts', type: 'stone', parent: 'top', anchor: 'socket', params: { shape: 'cabochon', size: 3 }, gem: 'kemp-red' },
+      { key: 'tr', type: 'stone', parent: 'top', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 1.6 }, gem: 'kemp-green' },
+      { key: 'bell', type: 'jhumkaBell', parent: 'top', anchor: 'drop', params: { diameter: 10, height: 7.5, rim: 0 } },
+      { key: 'bell2', type: 'jhumkaBell', parent: 'bell', anchor: 'drop', params: { diameter: 13, height: 10, rim: 12 } },
+      { key: 'pr', type: 'dropBead', parent: 'bell2', anchor: 'rim', all: true, params: { size: 2.4, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'er-leaf-duster', category: 'earrings', name: 'Long three-tier duster', blurb: 'Rare: hook, diamond teardrop, long leaf and a pearl — reaches toward the shoulder.', pair: true, metal: '18k-yellow',
+    parts: [
+      { key: 'hook', type: 'fishHook', params: { height: 14 } },
+      { key: 't', type: 'pendantBody', parent: 'hook', anchor: 'drop', params: PB('teardrop', 11, { thickness: 1, drops: 1 }) },
+      { key: 'tc', type: 'stone', parent: 't', anchor: 'socket', params: { shape: 'round', size: 3 }, gem: 'diamond' },
+      { key: 'l', type: 'pendantBody', parent: 't', anchor: 'drop', params: PB('leaf', 22, { thickness: 0.9, ring: 6, drops: 1 }) },
+      { key: 'lr', type: 'stone', parent: 'l', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1.6 }, gem: 'diamond' },
+      { key: 'lc', type: 'stone', parent: 'l', anchor: 'socket', params: { shape: 'marquise', size: 3.6, ratio: 2 }, gem: 'emerald' },
+      { key: 'ld', type: 'dropBead', parent: 'l', anchor: 'drop', all: true, params: { size: 4.5, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'er-peacock-stud', category: 'earrings', name: 'Big peacock studs', blurb: 'Rare statement studs: a large peacock with emerald body and pearl drop.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'peacock', size: 20, thickness: 1.5, ring: 7 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'ts', type: 'stone', parent: 'top', anchor: 'socket', params: { shape: 'pear', size: 4, ratio: 1.4 }, gem: 'emerald' },
+      { key: 'tr', type: 'stone', parent: 'top', anchor: 'socket-ring', all: true, params: { shape: 'cabochon', size: 1.8 }, gem: 'ruby', altGem: 'emerald' },
+      { key: 'd', type: 'dropBead', parent: 'top', anchor: 'drop', params: { size: 5, mat: 'stone' }, gem: 'pearl' },
+    ],
+  },
+  {
+    id: 'er-sapphire-drop-hook', category: 'earrings', name: 'Sapphire teardrop hooks', blurb: 'Rare: blue sapphire teardrops in a diamond halo on hooks.', pair: true, metal: '18k-white',
+    parts: [
+      { key: 'hook', type: 'fishHook', params: { height: 14 } },
+      { key: 'p', type: 'pendantBody', parent: 'hook', anchor: 'drop', params: PB('teardrop', 16, { thickness: 1.2, ring: 10 }) },
+      { key: 'h', type: 'setting-halo', parent: 'p', anchor: 'socket', params: { shape: 'pear', size: 5, ratio: 1.35, height: 1.8 } },
+      { key: 'c', type: 'stone', parent: 'h', anchor: 'stone', params: { shape: 'pear', size: 5, ratio: 1.35 }, gem: 'sapphire' },
+      { key: 'hs', type: 'stone', parent: 'h', anchor: 'socket-ring', all: true, params: { shape: 'round', size: 1 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'er-lozenge-kite', category: 'earrings', name: 'Kite drop earrings', blurb: 'Rare: open lozenge (kite) on a hook with a ruby centre and gold drop.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'hook', type: 'fishHook', params: { height: 14 } },
+      { key: 'p', type: 'pendantBody', parent: 'hook', anchor: 'drop', params: PB('lozenge', 22, { thickness: 1.2, drops: 1 }) },
+      { key: 'b', type: 'setting-bezel', parent: 'p', anchor: 'socket', params: { shape: 'round', size: 3.6, height: 1 } },
+      { key: 'c', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'round', size: 3.6 }, gem: 'ruby' },
+      { key: 'd', type: 'dropBead', parent: 'p', anchor: 'drop', all: true, params: { size: 3, mat: 'metal' } },
+    ],
+  },
+  // regular
+  { id: 'er-plain-bali', category: 'earrings', name: 'Plain gold bali', blurb: 'Simple round gold hoop for every day.', pair: true, metal: '22k-yellow', parts: [{ key: 'h', type: 'earHoop', params: { diameter: 16, wire: 1.6 } }] },
+  {
+    id: 'er-gold-ball-stud', category: 'earrings', name: 'Gold ball studs', blurb: 'Round polished gold ball studs.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'medallion', size: 5, thickness: 1 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'b', type: 'motif-bead', parent: 'top', anchor: 'socket', params: { size: 5, beadMat: 'metal' } },
+    ],
+  },
+  {
+    id: 'er-tablet-stud', category: 'earrings', name: 'Square emerald studs', blurb: 'Square gold studs with an emerald-cut emerald.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'tablet', size: 7, thickness: 1.2 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'b', type: 'setting-bezel', parent: 'top', anchor: 'socket', params: { shape: 'emerald', size: 4.4, ratio: 1, height: 1 } },
+      { key: 'g', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'emerald', size: 4.4, ratio: 1 }, gem: 'emerald' },
+    ],
+  },
+  {
+    id: 'er-bar-drop', category: 'earrings', name: 'Bar drop earrings', blurb: 'Thin gold bars hanging from hooks.', pair: true, metal: '18k-yellow',
+    parts: [
+      { key: 'hook', type: 'fishHook', params: { height: 13 } },
+      { key: 'b', type: 'pendantArt', parent: 'hook', anchor: 'drop', params: { design: 'bar', height: 18, thickness: 0.9 } },
+    ],
+  },
+];
+export const MEN_EARRING_TEMPLATES: Template[] = [
+  {
+    id: 'ms-onyx-stud', category: 'earrings', name: 'Onyx stud', blurb: 'Round black onyx in a gold bezel.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'medallion', size: 6, thickness: 1.2 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'b', type: 'setting-bezel', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 5, height: 1.2 } },
+      { key: 'g', type: 'stone', parent: 'b', anchor: 'stone', params: { shape: 'round', size: 5 }, gem: 'onyx' },
+    ],
+  },
+  { id: 'ms-plain-huggie', category: 'earrings', name: 'Plain gold huggie', blurb: 'Thick small hoop for men.', pair: true, metal: '22k-yellow', parts: [{ key: 'h', type: 'earHoop', params: { diameter: 10, wire: 2.2 } }] },
+  {
+    id: 'ms-diamond-huggie', category: 'earrings', name: 'Men’s diamond huggie', blurb: 'Small thick hoop with a row of diamonds.', pair: true, metal: '18k-white',
+    parts: [
+      { key: 'h', type: 'earHoop', params: { diameter: 10, wire: 2.2, stations: 5 } },
+      { key: 'b', type: 'setting-bezel', parent: 'h', anchor: 'station', all: true, params: { shape: 'round', size: 1.5, height: 0.7 } },
+      { key: 'g', type: 'stone', parent: 'b', anchor: 'stone', all: true, params: { shape: 'round', size: 1.5 }, gem: 'diamond' },
+    ],
+  },
+  {
+    id: 'ms-ruby-stud', category: 'earrings', name: 'Ruby stud', blurb: 'Single ruby in four claws.', pair: true, metal: '22k-yellow',
+    parts: [
+      { key: 'top', type: 'earStud', params: { shape: 'medallion', size: 4, thickness: 1 } },
+      { key: 'post', type: 'earPost', parent: 'top', anchor: 'post' },
+      { key: 'pr', type: 'setting-prong', parent: 'top', anchor: 'socket', params: { shape: 'round', size: 4.4, height: 2, prongs: 4 } },
+      { key: 'g', type: 'stone', parent: 'pr', anchor: 'stone', params: { shape: 'round', size: 4.4 }, gem: 'ruby' },
+    ],
+  },
+];

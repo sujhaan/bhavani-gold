@@ -2,7 +2,7 @@
 import { COMPONENT_MAP, defaultParams } from './components';
 import type { GemId, MetalId } from './materials';
 import { DAILY_TEMPLATES, FUSION_TEMPLATES, PENDANT_TEMPLATES } from './fusion';
-import { HARAM_TEMPLATES, NECKLACE_TEMPLATES, BANGLE_TEMPLATES, MEN_BANGLE_TEMPLATES, BRACELET_TEMPLATES, MEN_BRACELET_TEMPLATES, CHAIN_TEMPLATES, MEN_CHAIN_TEMPLATES, RING_TEMPLATES, MEN_RING_TEMPLATES } from './drop1218';
+import { HARAM_TEMPLATES, NECKLACE_TEMPLATES, BANGLE_TEMPLATES, MEN_BANGLE_TEMPLATES, BRACELET_TEMPLATES, MEN_BRACELET_TEMPLATES, CHAIN_TEMPLATES, MEN_CHAIN_TEMPLATES, RING_TEMPLATES, MEN_RING_TEMPLATES, PENDANT_TEMPLATES as PENDANT_DROP_TEMPLATES, MEN_PENDANT_TEMPLATES, EARRING_TEMPLATES, MEN_EARRING_TEMPLATES } from './drop1218';
 import { designId, uid, ZERO_OFFSET, type Category, type Design, type DesignNode, type ParamValue } from './schema';
 
 type Spec = { key: string; type: string; params?: Record<string, ParamValue>; parent?: string; anchor?: string; all?: boolean; gem?: GemId; altGem?: GemId; metal?: MetalId; finish?: 'polished' | 'matte' | 'antique'; name?: string; pos?: [number, number, number]; rot?: [number, number, number]; index?: number };
@@ -592,6 +592,10 @@ export const TEMPLATES: Template[] = [
   ...MEN_CHAIN_TEMPLATES,
   ...RING_TEMPLATES,
   ...MEN_RING_TEMPLATES,
+  ...PENDANT_DROP_TEMPLATES,
+  ...MEN_PENDANT_TEMPLATES,
+  ...EARRING_TEMPLATES,
+  ...MEN_EARRING_TEMPLATES,
 ];
 
 /** stable = node ids are `<template>.<part key>`, so per-part customisations survive rebuilds. */
