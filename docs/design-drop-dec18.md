@@ -1,0 +1,75 @@
+# 3D studio design drop — 18 Dec 2026
+
+Sujan's brief: by end of day add new 3D studio designs in every section, researched from what the market uses.
+Per section: **6 most-used (popular) · 5 rare · 4 regular = 15**. Designs must look good (check thumbnails).
+New designs go first in each section's list in this order: popular, rare, regular. Keep every existing style.
+
+Sources looked at (Dec 2026): BlueStone, GIVA, Kisna, CaratLane, Tanishq blogs on 2026 trends (slim stackable
+bangles + openable kadas most popular; Cuban for men; paperclip/herringbone/box for women; lightweight temple /
+neo-heritage; solitaire, heart and nature pendants; mini jhumkas, studs, ear chains) and Andhra/Telugu bridal
+guides (kasu haram, guttapusalu, nakshi haram, Lakshmi kadiyam, vanki, chandbali, mattalu, pustelu).
+
+Each name below must be a NEW design, clearly different from what the section already has
+(e.g. existing mango-haram, kasu-mala, pearl-haram are kept; the new ones are other variants).
+
+## Schedule (IST) — one batch every ~2 hours
+| Batch | Time | Sections |
+|---|---|---|
+| 1 | 14:00 | Harams (new "Haram" tab for women) + Necklaces |
+| 2 | 16:00 | Bangles & kadas + Bracelets |
+| 3 | 18:00 | Chains + Rings |
+| 4 | 20:00 | Pendants + Earrings |
+| 5 | 22:00 | Stones + final check of everything |
+
+## Harams (long necklaces) — new women's tab "Haram"; move existing long harams here
+- Popular: Lakshmi kasu haram (overlapping coins, Lakshmi centre) · Mamidi pinde (mango) haram with kemp · Guttapusalu haram (pearl clusters) · Nakshi temple haram (carved panels) · Long kemp haram with big Lakshmi pendant · Muthyala (pearl + gold bead) haram
+- Rare: Chandra haar (crescent links) · Kasulaperu with bells (big coins + ghungroo) · Broad mesh/vaddanam-style haram · Navratna haram · Polki rani haar (3 lines)
+- Regular: Two-line gold bead mala · Black bead + coin long haram · Kemp temple long mala · Light daily leaf haram
+
+## Necklaces (short / choker / daily)
+- Popular: Temple kemp choker (Lakshmi centre) · Polki choker with drops · Daily light necklace with small pendant · CZ/diamond cluster necklace · 2-line layered necklace · Short nallapusalu with pendant
+- Rare: Gold bib necklace · Filigree collar (new pattern) · Emerald drop choker · Mango (paisley) choker with pearl drops · Kasu addigai choker
+- Regular: Station necklace (new spacing) · Bar necklace · Y / lariat necklace · Evil-eye charm necklace
+
+## Bangles & kadas
+- Popular: Slim stackable set (2–3) · Openable kada · Temple Lakshmi kada (Lakshmi kadiyam) · Kemp stone bangle · CZ half-eternity bangle · Antique nakshi bangle
+- Rare: Gaja (elephant-head) kada · Polki screw kada · Peacock kada with latkan drops · Navratna bangle · Rose-gold flower + pearl bangle
+- Regular: Machine-cut (dokiya) bangles · Twisted wire pair · Baby bangles with bells · Men's heavy plain kada (new profile)
+
+## Bracelets
+- Popular: Men's Cuban bracelet (heavy) · Charm bracelet with hearts · CZ tennis bracelet (new setting) · Nazariya evil-eye bracelet · Bangle-bracelet (kada clasp) · Men's rudraksha + gold box
+- Rare: Haath phool (hand harness) · Mangalsutra bracelet (black beads) · ID bar bracelet · 3-line pearl bracelet · Men's lion-head cuff
+- Regular: Cable link · Rope bracelet · Paperclip bracelet · Ball-bead bracelet
+
+## Chains (must be weaves the studio doesn't have yet)
+- Popular: Herringbone · Flat curb · Franco · Wheat / foxtail (koyal) · Mariner (anchor) · Machine-cut dokiya chain
+- Rare: Byzantine · Popcorn · Rolo · Heart-link · Mesh
+- Regular: Twisted cable · Double-line chain · Ball station chain · Sutralu golusu (thali chain)
+
+## Rings
+- Popular: Three-stone ring · Cocktail ring (big centre stone) · CZ flower cluster ring · Couple bands (matching pair look) · Vanki (Andhra V) ring · Men's Navratna ring
+- Rare: Kemp Lakshmi ring · Bypass / crossover ring · Two-finger ring · Polki cocktail ring · Peacock open ring
+- Regular: Eternity band · Beaded-edge band · Dome ring · Men's ID band with stone
+
+## Pendants
+- Popular: Pustelu / thali pendant (Telugu mangalsutra) · Initial-letter style pendant · CZ flower cluster · Small solitaire drop · Evil-eye with CZ halo · Kemp Lakshmi locket
+- Rare: Locket (oval openable look) · Puli goru (tiger-claw style, men) · Rudraksha pendant (men) · Big temple lotus with drops · Peacock feather pendant
+- Regular: Bar pendant · Disc pendant · Pear drop · Star pendant
+
+## Earrings
+- Popular: Antique jhumka (new bell) · Kemp chandbali · Daily flower studs · Bali hoops with drop · Jhumka with ear chain (mattalu) · CZ cluster studs
+- Rare: Bugadi (upper ear) · Long shoulder dusters · Peacock big earrings · Ear cuff · Kemp jhumka with pearl chain
+- Regular: Plain bali · Round stud · Threader · Bar earrings
+
+## Stones (stone choices in the "Stones" step) — interpretation to confirm with Sujan
+Assumed meaning: new stone options customers can pick. Popular: Gomedh (hessonite) · Cat's eye (vaidurya) · Citrine · Aquamarine · Red spinel · Black diamond.
+Rare: Alexandrite · Paraiba-blue tourmaline · Tsavorite (green garnet) · Moonstone · Lapis.
+Regular: White sapphire · Rose quartz · Smoky quartz · Green onyx.
+If Sujan answers differently, follow his answer.
+
+## Rules for every batch
+- Original geometry only; no brand names on pieces; no Chitti Gold; don't touch the gallery photos.
+- 22K yellow default unless the design is naturally rose/white. Sensible weights (necklaces 15–60 g, harams 40–120 g,
+  bangles 8–30 g each, rings 2–8 g, pendants 1.5–10 g, studs 1–4 g, chains 5–30 g).
+- Check every new design's thumbnail and 3D view; redo any that look broken, flat or messy.
+- Tests pass, build passes, commit + push, publish to the claude.ai link, then post a short update with a picture.
