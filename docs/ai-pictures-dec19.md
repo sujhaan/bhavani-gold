@@ -1,0 +1,73 @@
+# AI pictures for Collections, 19 Dec 2026 (Sujan's request, 18 Dec 23:12 IST)
+
+**Ask (from Sujan):** tomorrow, 8 AM to 11 PM, every 2 hours, add new designs the same way as the Day 1–3 work (4–7 Dec).
+- Make each picture with AI (Gemini), edit it, and put it on the page in the same photographic style: espresso velvet background with a warm spotlight, bright and colourful.
+- Use only new designs, never old ones.
+- No design may look like another, whether already on the page or added today.
+- Every picture must look good and fit the page exactly.
+
+## His answers (18 Dec)
+- **Count:** 5 new designs per section, 50 in total.
+- **Fancy jewellery:** light modern gold, meaning lightweight trendy 18K/22K pieces such as party wear, CZ, rose gold and office wear.
+- **Anklets:** both gold and silver. Add 3 to a new Gold → Anklets tab and 2 to the existing Silver → Anklets tab.
+- **Laptop:** Gemini runs in the built-in browser on his laptop. If the laptop is off or asleep, try Canva instead.
+  - The Canva fallback only works if Sujan allows `*.canva.com` (export-download.canva.com, media.canva.com) under claude.ai Settings → Capabilities. On 18 Dec these hosts were blocked (403).
+  - If Canva is still blocked and the laptop is offline, don't make anything up. Write down which sections are pending and do them in the next run.
+- A tab with 9 cards leaves 1 card alone on its last row. He accepted this.
+
+## Sections and runs (IST, 19 Dec)
+| Run | Time | Sections | Where on the page |
+|---|---|---|---|
+| 1 | 08:00 | Necklaces 5 + Earrings 5 | Gold → Necklaces, Earrings |
+| 2 | 10:00 | Bangles 5 + Bracelets 5 | Gold → Bangles, Bracelets |
+| 3 | 12:00 | Rings (women) 5 + Pendants 5 | Gold → Rings, Pendants |
+| 4 | 14:00 | Men's rings 5 + Vaddanam 5 | New Gold tabs "Men's rings" and "Vaddanam" |
+| 5 | 16:00 | Anklets 5 (3 gold, 2 silver) + Fancy 5 | New Gold tabs "Anklets" and "Light & modern", plus Silver → Anklets |
+| 6 | 18:00 | Catch-up | Redo any picture that failed or looks weak; link pictures to 3D studio styles where one truly matches |
+| 7 | 20:00 | Catch-up and polish | Masks, phone layout, viewer, Ask-price text |
+| 8 | 22:00 | Final check | Publish, then send the day summary with contact sheets and a push notification |
+
+Runs 6–8 also finish anything that an earlier run could not do, for example because the laptop was asleep.
+
+## Design ideas (research the market first; swap any idea that is already on the page)
+- **Necklaces:** Kundan-polki layered necklace, Ruby-emerald Lakshmi kasu choker, Pearl-and-gold bead guttapusalu short, Diamond (CZ) floral collar, Antique nakshi peacock necklace.
+- **Earrings:** Ear-chain jhumka (with mattalu), Polki chandbali with pearl hangings, Kemp peacock stud with drops, Diamond floral cluster drops, Nakshi bali with ghungroo.
+- **Bangles:** Kemp temple kadiyam pair, Polki-ruby broad kada, Diamond (CZ) bangle set of 4, Nakshi gajjelu bangles, Emerald-and-pearl screw kada.
+- **Bracelets:** Polki flower link bracelet, Rose-gold CZ tennis bracelet, Kada-style ladies bracelet with Lakshmi coin, Pearl-and-ruby string bracelet, Men's Nawabi rope kada.
+- **Rings (women):** Polki cocktail ring, Kemp Lakshmi ring, Ruby-emerald peacock ring, Diamond (CZ) cluster flower ring, Vanki-style adjustable ring.
+- **Pendants:** Polki Lakshmi pendant with pearl drops, Ruby-emerald mango pendant, Diamond (CZ) Om pendant, Kemp Ganesha-style temple pendant (no deity face close-up), Navratna round pendant.
+- **Men's rings:** Navratna square ring, Onyx signet with gold border, Ruby-diamond men's band, Nakshi engraved heavy ring, Sapphire (neelam) ring with diamond sides.
+- **Vaddanam (waist belts):** Lakshmi kasu vaddanam, Kemp temple vaddanam, Polki-emerald vaddanam, Light nakshi vaddanam, Peacock motif vaddanam with pearl fringe.
+- **Anklets:**
+  - Gold: Pearl-drop gold anklet, Ghungroo gold anklet, Light flower-link gold anklet.
+  - Silver: Broad nakshi pattilu (bridal), Kids' bell pattilu. Skip either one if Silver → Anklets already has it.
+- **Light & modern (fancy):** Rose-gold butterfly CZ set, 18K office-wear geometric pendant set, Evil-eye charm bracelet, Infinity CZ ring stack, Light leaf ear-cuff style earring.
+
+## How (same as Day 1–2; see docs/design-plan.md, "How images get from Gemini into the repo")
+1. Open Gemini (gemini.google.com, signed in) in the built-in browser.
+   - Send each prompt in its own call, then wait for the image.
+   - Get the image out as `canvas.toDataURL('image/jpeg',0.92)` wrapped in `BEGIN<tag>…END<tag>`, and decode it from the saved tool-result file.
+2. Prompt suffix (keep the look): "luxury product photograph, single piece of Indian 22K gold jewellery, rich espresso-brown velvet background, warm golden spotlight from above, soft shadow, sharp macro detail, bright saturated gemstones, no people, no hands, no text, no logos, landscape 3:2".
+   - Silver pictures use "bright polished sterling silver" in the suffix instead.
+3. Remove the Gemini sparkle (bottom-right) by inpainting, then crop or resize to **1050×700** and save as `public/photos/ds-<id>.jpg`. Make the `cut-ds-<id>.png` mask with an edge map plus GrabCut.
+4. Add each item to `GOLD` or `SILVER_ITEMS` in `src/site/Landing.tsx` with these fields:
+   - tab, img, name, karat, note
+   - The note is one plain sentence. No prices, no promises.
+5. New tabs go in `CATS` (gold tabs). Check that the tab row scrolls on phones.
+6. Look at every picture before using it.
+   - Regenerate if any of these show: wrong anatomy (no people anyway), melted shapes, text or brand marks, a design that duplicates another, or a dull or dark picture.
+   - Two attempts at most; after that pick another idea.
+7. Run vitest and the build. Check desktop and a 390 px phone (new tab, cards, viewer). Commit and push.
+   - Publish to artifact 1ba82a32-ff06-43bc-9c38-b60ebf672ae3: get_artifact for base_version, shared_live public, artifact_title, mode patch. Include the new photos plus the changed dist files.
+8. Send Sujan a short update with a contact sheet of the run's pictures (SendUserFile), then a push notification.
+
+## Standing rules
+- **Never:**
+  - Chitti Gold
+  - People or faces
+  - Real refiner brands
+  - Pinterest or other shops' photos
+  - Prices or investment promises
+  - Higgsfield
+- Don't change the Rose gold, Beads or Diamonds tab pictures, the Day 1–2 pictures, or the hero.
+- Release in small versions, which here means one publish per run.
