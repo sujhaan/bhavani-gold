@@ -513,6 +513,11 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Rings', img: 'ds-fx-navratna-polki-ring', name: 'Navratna ring on a twisted band', karat: '22K gold & navratna', note: 'A flower of nine stones with a ruby centre, on a rope-twist band.' },
   { tab: 'Rings', img: 'ds-fx-lotus-solitaire-ring', name: 'Kemp lotus ring in a solitaire setting', karat: '22K gold & kemp', note: 'A raised kemp stone in six prongs, inside a lotus of red and green kemp petals.' },
   { tab: 'Rings', img: 'ds-fx-halo-beaded-ring', name: 'Emerald cluster ring on gold beads', karat: '22K gold & emeralds', note: 'An oval emerald ringed by small emeralds, on a band of temple gold beads.' },
+  { tab: 'Rings', img: 'ds-rg19-polki-cocktail', name: 'Polki cocktail ring', karat: '22K gold, polki & rubies', note: 'A big round cluster of uncut polki with a ruby border.' },
+  { tab: 'Rings', img: 'ds-rg19-lakshmi-kemp', name: 'Kemp coin ring', karat: '22K gold & kemp', note: 'A round gold face with an embossed lotus, ringed with kemp stones and gold beads.' },
+  { tab: 'Rings', img: 'ds-rg19-ruby-emerald-mango', name: 'Ruby and emerald mango ring', karat: '22K gold, rubies & emeralds', note: 'A mango shape filled with rubies and edged with emeralds.' },
+  { tab: 'Rings', img: 'ds-rg19-cz-flower-cluster', name: 'Rose-gold flower ring', karat: '18K rose gold & CZ', note: 'White stone petals around a pink centre stone.' },
+  { tab: 'Rings', img: 'ds-rg19-vanki', name: 'Vanki ring', karat: '22K gold, kemp & pearl', note: 'The traditional V-shaped vanki with kemp stones and a small pearl drop.' },
   { tab: 'Bracelets', img: 'ds-br-cuban-men', name: 'Men’s Cuban curb bracelet', karat: '22K gold · for men', note: 'Thick interlocking curb links with a strong box clasp.' },
   { tab: 'Bracelets', img: 'ds-br-om-box-men', name: 'Men’s box-link bracelet with Om', karat: '22K gold · for men', note: 'Square box links with a raised Om plaque at the centre.' },
   { tab: 'Bracelets', img: 'ds-br-nawabi-rope-men', name: 'Men’s Nawabi rope bracelet', karat: '22K gold · for men', note: 'Three twisted rope strands joined by lion-head caps.' },
@@ -538,6 +543,7 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Pendants', img: 'ds-fx-chandbali-jhumka-pendant', name: 'Chandbali pendant with jhumka drop', karat: '22K gold & kemp', note: 'A kemp-set chandbali crescent with a small jhumka bell below.' },
   { tab: 'Pendants', img: 'ds-fx-lotus-halo-pendant', name: 'Emerald lotus pendant with pearl drops', karat: '18K gold & emeralds', note: 'Flower pendant with an emerald cluster at the centre and pearl drops.' },
   { tab: 'Pendants', img: 'ds-fx-leaf-bell-pendant', name: 'Emerald leaf pendant with temple bells', karat: '22K gold & emeralds', note: 'Leaf pendant with a pear emerald, a line of small emeralds and ghungroo bells.' },
+  { tab: 'Pendants', img: 'ds-pn19-polki-pearl', name: 'Polki round pendant with pearls', karat: '22K gold, polki & pearls', note: 'A ring of polki around a ruby centre, with a fringe of small pearls.' },
 ];
 
 type Cat = 'gold' | 'bullion' | 'silver';

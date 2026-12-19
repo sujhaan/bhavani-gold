@@ -7,6 +7,12 @@ const W = 'women' as const;
 
 export const DESIGN_MAP: Record<string, Start> = {
   // 19 Dec AI pictures
+  'ds-rg19-polki-cocktail': { audience: W, piece: 'ring', style: 'rg-cocktail-ruby', metal: '22k-yellow', stone: 'polki' },
+  'ds-rg19-lakshmi-kemp': { audience: W, piece: 'ring', style: 'rg-kemp-temple', metal: '22k-yellow', stone: 'kemp-red' },
+  'ds-rg19-ruby-emerald-mango': { audience: W, piece: 'ring', style: 'rg-mango', metal: '22k-yellow', stone: 'ruby' },
+  'ds-rg19-cz-flower-cluster': { audience: W, piece: 'ring', style: 'rg-pearl-flower', metal: '18k-rose', stone: 'pink-sapphire' },
+  'ds-rg19-vanki': { audience: W, piece: 'ring', style: 'rg-vanki-kemp', metal: '22k-yellow', stone: 'kemp-red' },
+  'ds-pn19-polki-pearl': { audience: W, piece: 'pendant', style: 'pn-gutta-pearl', metal: '22k-yellow', stone: 'polki', addon: 'chain:cable' },
   'ds-nk19-kundan-layered': { audience: W, piece: 'necklace', style: 'layered-set', metal: '22k-yellow', stone: 'polki' },
   'ds-nk19-guttapusalu': { audience: W, piece: 'necklace', style: 'nk-hyderabadi-pearl', metal: '22k-yellow', stone: 'pearl' },
   'ds-nk19-bottu-mala': { audience: W, piece: 'necklace', style: 'nk-light-lakshmi-coin', metal: '22k-yellow', stone: 'ruby' },
