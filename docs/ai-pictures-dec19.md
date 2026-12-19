@@ -71,3 +71,22 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
   - Higgsfield
 - Don't change the Rose gold, Beads or Diamonds tab pictures, the Day 1–2 pictures, or the hero.
 - Release in small versions, which here means one publish per run.
+
+## Run 1 (08:00 IST): NOT DONE, still pending
+- Neither Gemini nor Canva could be used:
+  - The laptop's built-in browser and Chrome were both offline (the laptop is asleep or off, or the desktop app is closed).
+  - The Canva download hosts are still blocked (403). Sujan hasn't added canva.com under Settings → Capabilities.
+- Nothing was made up. **Necklaces 5 and Earrings 5 move to the next run that can reach the laptop.**
+- The prompts are ready. They were checked against the names already on the page: peacock kasu haram, polki choker with Lakshmi coin, mango haram, emerald leaf necklace, layered pearl, pearl choker, bridal diamond choker, leaf choker; peacock jhumka chandbali, polki jhumka, kasu coin drops, diamond chandbali with pearl fringe, diamond jhumkas.
+  - Necklaces:
+    - nk19-kundan-layered: two-layer kundan-polki necklace with ruby drops
+    - nk19-guttapusalu: short guttapusalu necklace, pearl clusters on nakshi gold
+    - nk19-bottu-mala: bottu mala, round gold discs each with a ruby centre and an emerald rim
+    - nk19-navratna-flower: navratna flower necklace, nine-stone flowers linked in gold
+    - nk19-hamsa: antique hamsa (swan) necklace with kemp and pearl drops
+  - Earrings:
+    - er19-mattalu-jhumka: kemp jhumka with pearl ear chain (mattalu)
+    - er19-kemp-mango-stud: kemp flower stud with a gold mango drop
+    - er19-diamond-cluster-drop: long diamond floral cluster drops
+    - er19-nakshi-bali: nakshi bali hoops with ghungroo
+    - er19-polki-latkan: polki-ruby long tassel (latkan) earrings
