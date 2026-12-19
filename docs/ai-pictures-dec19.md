@@ -111,3 +111,22 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
     - br19-kemp-cuff: ladies' kemp cuff bracelet
     - br19-pearl-ruby-string: pearl and ruby multi-string bracelet with gold clasp
     - br19-men-nakshi-kada: men's nakshi engraved kada bracelet
+
+## Run 3 (12:00 IST): NOT DONE, still pending
+- Still blocked: the laptop is offline (no built-in browser, no Chrome) and Canva is 403.
+- Pending: necklaces, earrings, bangles, bracelets, plus the rings and pendants below (30 in total).
+- Checked against the page:
+  - Rings: emerald cluster, kemp lotus, navratna twisted, peacock diamond band, solitaire
+  - Pendants: chandbali-jhumka, emerald leaf with bells, emerald lotus, pear diamond
+  - Rings (women):
+    - rg19-polki-cocktail: big polki cocktail ring with ruby border
+    - rg19-lakshmi-kemp: kemp Lakshmi coin ring, plain gold, no close-up of a face
+    - rg19-ruby-emerald-mango: ruby and emerald mango (paisley) ring
+    - rg19-cz-flower-cluster: CZ flower cluster ring in rose gold
+    - rg19-vanki: adjustable vanki ring with kemp and pearls
+  - Pendants:
+    - pn19-polki-pearl: polki round pendant with pearl drops
+    - pn19-mango-ruby-emerald: ruby and emerald mango pendant
+    - pn19-cz-om: CZ Om pendant in white and yellow gold
+    - pn19-kemp-gopuram: kemp temple gopuram (tower) pendant with bells
+    - pn19-navratna-round: navratna round pendant with diamond border
