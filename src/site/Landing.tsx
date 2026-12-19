@@ -536,6 +536,17 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Light & modern', img: 'ds-lm19-evil-eye-charm', name: 'Evil-eye charm bracelet', karat: '18K gold & enamel', note: 'A fine chain with blue evil-eye charms, small stars and a heart.' },
   { tab: 'Light & modern', img: 'ds-lm19-infinity-stack', name: 'Infinity ring stack', karat: '18K gold & CZ', note: 'Three thin rings: an infinity knot, a twisted band and a pink-stone band.' },
   { tab: 'Light & modern', img: 'ds-lm19-leaf-climber', name: 'Leaf ear climbers', karat: '18K gold & CZ', note: 'A curving vine of small gold leaves that climbs up the ear.' },
+  { tab: 'Necklaces', img: 'ds-rc19-geo-polki-collar', name: 'Geometric polki collar', karat: '22K gold, polki & emeralds', note: 'Clean hexagon frames set with uncut diamonds, finished with long emerald drops.' },
+  { tab: 'Necklaces', img: 'ds-rc19-antique-baroque-choker', name: 'Baroque pearl choker', karat: '22K gold, antique finish', note: 'A smooth matte gold collar lined with baroque pearls and small rubies.' },
+  { tab: 'Earrings', img: 'ds-rc19-asym-polki-ear', name: 'Asymmetric polki earrings', karat: '22K gold & polki', note: 'A climbing polki ear cuff on one side, a long polki drop on the other.' },
+  { tab: 'Earrings', img: 'ds-rc19-antique-modern-jhumka', name: 'Modern bell jhumkas', karat: '22K gold, antique finish', note: 'A clean faceted bell under a hexagon top, with one baroque pearl drop.' },
+  { tab: 'Bangles', img: 'ds-rc19-sculpt-cuff', name: 'Sculpted wave cuff', karat: '22K gold & polki', note: 'Flowing waves of gold with uncut diamonds set into the curves.' },
+  { tab: 'Bangles', img: 'ds-rc19-antique-lotus-cuff', name: 'Lotus relief cuff', karat: '22K gold, antique finish', note: 'A broad matte cuff with a lotus outline in relief and a ruby edge.' },
+  { tab: 'Rings', img: 'ds-rc19-twist-polki-ring', name: 'Twisted polki cocktail ring', karat: '22K gold & polki', note: 'An open twisted band holding one large oval uncut diamond.' },
+  { tab: 'Pendants', img: 'ds-dw19-solitaire-chain', name: 'Solitaire chain', karat: '22K gold & diamond', note: 'A fine chain with one small diamond in a simple round setting.' },
+  { tab: 'Earrings', img: 'ds-dw19-huggie-hoops', name: 'Diamond huggie hoops', karat: '22K gold & diamonds', note: 'Small hoops with a thin line of diamonds, easy for office and every day.' },
+  { tab: 'Bangles', img: 'ds-dw19-thin-bangle-pair', name: 'Thin daily bangle pair', karat: '22K gold', note: 'One plain polished bangle and one with a fine sparkle cut.' },
+  { tab: 'Necklaces', img: 'ds-pw19-diamond-line-necklace', name: 'Diamond line necklace', karat: '22K gold & diamonds', note: 'A slim line of graduated diamonds ending in a small pear drop.' },
   { tab: 'Pendants', img: 'ds-fx-peacock-coin-pendant', name: 'Peacock on a Lakshmi coin', karat: '22K gold, antique finish', note: 'Temple coin carrying a small peacock, with kemp stones and pearl drops.' },
   { tab: 'Pendants', img: 'ds-fx-chandbali-jhumka-pendant', name: 'Chandbali pendant with jhumka drop', karat: '22K gold & kemp', note: 'A kemp-set chandbali crescent with a small jhumka bell below.' },
   { tab: 'Pendants', img: 'ds-fx-lotus-halo-pendant', name: 'Emerald lotus pendant with pearl drops', karat: '18K gold & emeralds', note: 'Flower pendant with an emerald cluster at the centre and pearl drops.' },
@@ -610,6 +621,17 @@ type GoldStyle = 'Rare collections' | 'New modern' | 'Party wear' | 'Daily wear'
 const GOLD_STYLES: GoldStyle[] = ['Rare collections', 'New modern', 'Party wear', 'Daily wear', 'Antique', 'Old authentic'];
 /** Which look each gold design belongs to. */
 const STYLE_OF: Record<string, GoldStyle> = {
+  'ds-rc19-geo-polki-collar': 'Rare collections',
+  'ds-rc19-antique-baroque-choker': 'Rare collections',
+  'ds-rc19-asym-polki-ear': 'Rare collections',
+  'ds-rc19-antique-modern-jhumka': 'Rare collections',
+  'ds-rc19-sculpt-cuff': 'Rare collections',
+  'ds-rc19-antique-lotus-cuff': 'Rare collections',
+  'ds-rc19-twist-polki-ring': 'Rare collections',
+  'ds-dw19-solitaire-chain': 'Daily wear',
+  'ds-dw19-huggie-hoops': 'Daily wear',
+  'ds-dw19-thin-bangle-pair': 'Daily wear',
+  'ds-pw19-diamond-line-necklace': 'Party wear',
   'ds-nk19-guttapusalu': 'Old authentic',
   'ds-nk19-bottu-mala': 'Old authentic',
   'ds-fx-mango-diamond-haram': 'Old authentic',
@@ -702,7 +724,7 @@ const pieceOf = (x: Item) => PIECE_OF[x.img] ?? (x.tab === "Men's rings" ? 'Men'
 function Collections() {
   const [cat, setCat] = useState<Cat>('gold');
   const c = CATS.find((x) => x.id === cat)!;
-  const [tabs, setTabs] = useState<Record<Cat, string>>({ gold: 'New modern', bullion: 'Bars', silver: 'Bars & coins' });
+  const [tabs, setTabs] = useState<Record<Cat, string>>({ gold: 'Rare collections', bullion: 'Bars', silver: 'Bars & coins' });
   const [piece, setPiece] = useState('All');
   const isGold = cat === 'gold';
   const styles = GOLD_STYLES.filter((st) => GOLD.some((x) => STYLE_OF[x.img] === st));
