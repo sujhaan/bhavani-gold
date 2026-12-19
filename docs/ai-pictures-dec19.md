@@ -140,3 +140,14 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
   - Earrings use: "one pair of earrings displayed upright side by side, hanging from …"
 - Scripts: /home/claude/ai19/extract.py, process.py (sparkle inpaint, 1050×700, mask) and sheet.py. The page helpers `__gen`/`__grab` are defined in the Gemini tab.
 - Mask note: the polki latkan mask picks up a little of the lit stand. Touch it up in the polish run.
+
+## Run 5 (16:00 IST)
+- **Live:**
+  - Bangles 5 (bg19-*)
+  - Bracelets 5 (br19-*)
+  - Gold anklets 3 (ak19-*) in a new Gold "Anklets" tab
+  - Silver pattilu 2 (sv19-peacock, sv19-mesh)
+  - Light & modern 5 (lm19-*) in a new Gold tab
+- sv19-bridal-nakshi-pattilu was made but not used, because it is too close to the existing "Bridal pattilu".
+- Gemini's image limit was hit at about 15:20 and reset at 16:24. Each time, start a NEW Gemini chat (gemini.google.com/app); a reloaded old chat returns its old images to __grab.
+- **Still to do:** women's rings 5, pendants 5, men's rings 5, vaddanam 5. Rings and pendants are in Run 3's prompts. Men's rings and vaddanam need two new Gold tabs ("Men's rings", "Vaddanam").
