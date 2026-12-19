@@ -7,6 +7,9 @@ const W = 'women' as const;
 
 export const DESIGN_MAP: Record<string, Start> = {
   // 19 Dec AI pictures
+  'ds-pn19-mango-ruby-emerald': { audience: W, piece: 'pendant', style: 'pd-mango-ruby', metal: '22k-yellow', stone: 'ruby', addon: 'chain:cable' },
+  'ds-pn19-cz-om': { audience: W, piece: 'pendant', style: 'art-om', metal: '18k-yellow', stone: 'diamond', addon: 'chain:cable' },
+  'ds-pn19-kemp-gopuram': { audience: W, piece: 'pendant', style: 'pn-temple-flower-bells', metal: '22k-yellow', stone: 'kemp-red', addon: 'chain:rope' },
   'ds-rg19-polki-cocktail': { audience: W, piece: 'ring', style: 'rg-cocktail-ruby', metal: '22k-yellow', stone: 'polki' },
   'ds-rg19-lakshmi-kemp': { audience: W, piece: 'ring', style: 'rg-kemp-temple', metal: '22k-yellow', stone: 'kemp-red' },
   'ds-rg19-ruby-emerald-mango': { audience: W, piece: 'ring', style: 'rg-mango', metal: '22k-yellow', stone: 'ruby' },

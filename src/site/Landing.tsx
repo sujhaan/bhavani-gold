@@ -544,6 +544,9 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Pendants', img: 'ds-fx-lotus-halo-pendant', name: 'Emerald lotus pendant with pearl drops', karat: '18K gold & emeralds', note: 'Flower pendant with an emerald cluster at the centre and pearl drops.' },
   { tab: 'Pendants', img: 'ds-fx-leaf-bell-pendant', name: 'Emerald leaf pendant with temple bells', karat: '22K gold & emeralds', note: 'Leaf pendant with a pear emerald, a line of small emeralds and ghungroo bells.' },
   { tab: 'Pendants', img: 'ds-pn19-polki-pearl', name: 'Polki round pendant with pearls', karat: '22K gold, polki & pearls', note: 'A ring of polki around a ruby centre, with a fringe of small pearls.' },
+  { tab: 'Pendants', img: 'ds-pn19-mango-ruby-emerald', name: 'Ruby mango pendant', karat: '22K gold, rubies & emerald', note: 'A mango full of rubies with an emerald leaf and a gold bead drop.' },
+  { tab: 'Pendants', img: 'ds-pn19-cz-om', name: 'Diamond Om pendant', karat: '18K gold & diamonds', note: 'The Om outlined in small diamonds, with a diamond bail.' },
+  { tab: 'Pendants', img: 'ds-pn19-kemp-gopuram', name: 'Temple gopuram pendant', karat: '22K gold, antique finish & kemp', note: 'A temple tower in antique gold with kemp stones and a row of bells.' },
 ];
 
 type Cat = 'gold' | 'bullion' | 'silver';
