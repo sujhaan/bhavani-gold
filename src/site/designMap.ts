@@ -7,6 +7,12 @@ const W = 'women' as const;
 
 export const DESIGN_MAP: Record<string, Start> = {
   // 19 Dec AI pictures
+  'ds-pn19-navratna-round': { audience: W, piece: 'pendant', style: 'pd-navratna-medallion', metal: '22k-yellow', stone: 'navratna', addon: 'chain:cable' },
+  'ds-mr19-navratna-square': { audience: 'men', piece: 'ring', style: 'mr-navratna', metal: '22k-yellow', stone: 'navratna' },
+  'ds-mr19-onyx-signet': { audience: 'men', piece: 'ring', style: 'mr-onyx-signet', metal: '22k-yellow', stone: 'onyx' },
+  'ds-mr19-ruby-diamond-band': { audience: 'men', piece: 'ring', style: 'mr-diamond-row', metal: '22k-yellow', stone: 'ruby' },
+  'ds-mr19-nakshi-dome': { audience: 'men', piece: 'ring', style: 'men-signet', metal: '22k-yellow', stone: 'none' },
+  'ds-mr19-neelam': { audience: 'men', piece: 'ring', style: 'men-stone-ring', metal: '22k-yellow', stone: 'sapphire' },
   'ds-pn19-mango-ruby-emerald': { audience: W, piece: 'pendant', style: 'pd-mango-ruby', metal: '22k-yellow', stone: 'ruby', addon: 'chain:cable' },
   'ds-pn19-cz-om': { audience: W, piece: 'pendant', style: 'art-om', metal: '18k-yellow', stone: 'diamond', addon: 'chain:cable' },
   'ds-pn19-kemp-gopuram': { audience: W, piece: 'pendant', style: 'pn-temple-flower-bells', metal: '22k-yellow', stone: 'kemp-red', addon: 'chain:rope' },

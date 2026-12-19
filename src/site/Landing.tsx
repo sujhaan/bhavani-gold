@@ -479,7 +479,7 @@ function Styles() {
   );
 }
 
-type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Bracelets' | 'Rings' | 'Pendants' | 'Anklets' | 'Light & modern';
+type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Bracelets' | 'Rings' | 'Pendants' | 'Anklets' | 'Light & modern' | "Men's rings" | 'Vaddanam';
 /** Fusion designs: each joins 2–3 traditional pieces into one new design. Pictures are design photos made with Gemini (Day 1 re-run); the 3D studio opens the matching template. */
 const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: string }[] = [
   { tab: 'Necklaces', img: 'ds-fx-peacock-kasu-haram', name: 'Peacock kasu haram', karat: '22K gold, antique finish', note: 'Kasu coin mala with a peacock pendant, kemp stones and pearl drops.' },
@@ -547,6 +547,17 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Pendants', img: 'ds-pn19-mango-ruby-emerald', name: 'Ruby mango pendant', karat: '22K gold, rubies & emerald', note: 'A mango full of rubies with an emerald leaf and a gold bead drop.' },
   { tab: 'Pendants', img: 'ds-pn19-cz-om', name: 'Diamond Om pendant', karat: '18K gold & diamonds', note: 'The Om outlined in small diamonds, with a diamond bail.' },
   { tab: 'Pendants', img: 'ds-pn19-kemp-gopuram', name: 'Temple gopuram pendant', karat: '22K gold, antique finish & kemp', note: 'A temple tower in antique gold with kemp stones and a row of bells.' },
+  { tab: 'Pendants', img: 'ds-pn19-navratna-round', name: 'Navratna round pendant', karat: '22K gold & navratna', note: 'A ruby centre ringed by the other eight stones and a border of small diamonds.' },
+  { tab: "Men's rings", img: 'ds-mr19-navratna-square', name: 'Men’s navratna ring', karat: '22K gold & navratna', note: 'A square face with the nine stones in three rows and engraved shoulders.' },
+  { tab: "Men's rings", img: 'ds-mr19-onyx-signet', name: 'Onyx signet ring', karat: '22K gold & onyx', note: 'A black onyx oval in a polished frame with a fine rope edge.' },
+  { tab: "Men's rings", img: 'ds-mr19-ruby-diamond-band', name: 'Ruby and diamond band', karat: '22K gold, rubies & diamonds', note: 'A broad band with rubies and diamonds set in a channel across the front.' },
+  { tab: "Men's rings", img: 'ds-mr19-nakshi-dome', name: 'Nakshi dome ring', karat: '22K gold, antique finish', note: 'A heavy dome face with deep floral engraving and no stones.' },
+  { tab: "Men's rings", img: 'ds-mr19-neelam', name: 'Neelam ring with diamond sides', karat: '22K gold, blue sapphire & diamonds', note: 'A large oval blue sapphire with three small diamonds on each shoulder.' },
+  { tab: 'Vaddanam', img: 'ds-vd19-kasu', name: 'Kasu vaddanam', karat: '22K gold & kemp', note: 'A row of lotus coins with a kemp centre medallion and gold drops.' },
+  { tab: 'Vaddanam', img: 'ds-vd19-kemp-temple', name: 'Temple vaddanam', karat: '22K gold, antique finish & kemp', note: 'Broad antique plates with kemp flowers and a big centre plate.' },
+  { tab: 'Vaddanam', img: 'ds-vd19-polki-emerald', name: 'Polki and emerald vaddanam', karat: '22K gold, polki & emeralds', note: 'Uncut polki all along the band with a fringe of emerald drops.' },
+  { tab: 'Vaddanam', img: 'ds-vd19-light-nakshi', name: 'Light nakshi vaddanam', karat: '22K gold', note: 'A slim engraved chain belt with a small leaf centre, for daily wear.' },
+  { tab: 'Vaddanam', img: 'ds-vd19-peacock-pearl', name: 'Peacock vaddanam with pearls', karat: '22K gold, stones & pearls', note: 'Facing peacocks at the centre, small peacocks along the sides and a pearl fringe.' },
 ];
 
 type Cat = 'gold' | 'bullion' | 'silver';
@@ -588,7 +599,7 @@ const SILVER_ITEMS: Item[] = [
   { tab: 'Gifts', img: 'ds-sv-gift-tray', name: 'Engraved serving tray', karat: 'Silver · 925', note: 'A paisley-bordered tray with a small dry-fruit bowl.' },
 ];
 const CATS: { id: Cat; label: string; tabs: string[]; items: Item[]; kicker: string; h: [string, string]; lead: string; fine: string }[] = [
-  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants', 'Anklets', 'Light & modern'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
+  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants', 'Anklets', 'Vaddanam', "Men's rings", 'Light & modern'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
     lead: 'Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Tap one to see it bigger and ask the price on WhatsApp.',
     fine: 'Design pictures, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.' },
   { id: 'bullion', label: 'Gold bars & coins', tabs: ['Bars', 'Coins', 'Gift boxes'], items: BULLION_ITEMS, kicker: 'Gold bars & coins · 24K', h: ['Biscuits, coins', 'and gift boxes.'],
