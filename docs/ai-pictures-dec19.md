@@ -130,3 +130,13 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
     - pn19-cz-om: CZ Om pendant in white and yellow gold
     - pn19-kemp-gopuram: kemp temple gopuram (tower) pendant with bells
     - pn19-navratna-round: navratna round pendant with diamond border
+
+## Run 4 (14:00 IST): laptop is back online
+- **Done and live:** Necklaces 5 and Earrings 5 (ids nk19-*, er19-*).
+- **Use this prompt style. It matches Day 1 better than the flat lay in the plan:** the piece stands upright on a dark espresso velvet display form, with a bright, soft, round warm spotlight glow on the backdrop behind it.
+  - The first flat-lay versions on wrinkled velvet did not match the Day 1 cards, so all 10 were remade in this style.
+  - Suffix (__S2):
+    > Luxury jewellery product photograph in the exact style of a high-end catalogue: the piece displayed upright, front view, on a dark espresso-brown velvet display form (a velvet neck bust for necklaces, a velvet ledge for earrings, rings and bangles), plain very dark brown backdrop with one bright soft round warm golden spotlight glow on the backdrop behind the piece, dramatic low-key lighting, sharp macro detail, rich 22K yellow gold, bright saturated gemstones, whole piece in frame and centred, no people, no hands, no text, no logos, no watermark. Landscape 3:2.
+  - Earrings use: "one pair of earrings displayed upright side by side, hanging from …"
+- Scripts: /home/claude/ai19/extract.py, process.py (sparkle inpaint, 1050×700, mask) and sheet.py. The page helpers `__gen`/`__grab` are defined in the Gemini tab.
+- Mask note: the polki latkan mask picks up a little of the lit stand. Touch it up in the polish run.
