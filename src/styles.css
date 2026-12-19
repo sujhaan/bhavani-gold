@@ -677,3 +677,7 @@ body { overflow-x: clip; }
 .design.dz-full .dz-stage { top: calc(57px + env(safe-area-inset-top)); }
 body.studio-full { overflow: hidden; }
 body.studio-full .hdr, body.studio-full .wa-float { display: none; }
+/* piece filter under the gold style tabs */
+.collections .piece-chips { display: flex; gap: 8px; margin: -8px 0 24px; }
+.collections .piece-chips button { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--stone); font: 500 13px var(--sans); background: transparent; }
+.collections .piece-chips button.on { border-color: var(--gold); color: var(--gold); }

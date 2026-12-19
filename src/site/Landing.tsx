@@ -489,7 +489,6 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Necklaces', img: 'ds-nk19-kundan-layered', name: 'Kundan polki layered necklace', karat: '22K gold & polki', note: 'Square kundan settings on top, polki flowers with ruby drops below.' },
   { tab: 'Necklaces', img: 'ds-nk19-guttapusalu', name: 'Guttapusalu necklace', karat: '22K gold & pearls', note: 'Engraved nakshi band with a ruby centre and rows of small pearl clusters.' },
   { tab: 'Necklaces', img: 'ds-nk19-bottu-mala', name: 'Bottu mala', karat: '22K gold, rubies & emeralds', note: 'Round domed gold discs, each with a ruby centre and an emerald rim.' },
-  { tab: 'Necklaces', img: 'ds-nk19-navratna-flower', name: 'Navratna flower necklace', karat: '22K gold & navratna', note: 'Small flowers of the nine stones, linked with gold leaves and pearls.' },
   { tab: 'Necklaces', img: 'ds-nk19-hamsa', name: 'Hamsa (swan) necklace', karat: '22K gold, antique finish', note: 'A row of antique gold swans with kemp stones and a pearl fringe.' },
   { tab: 'Earrings', img: 'ds-fx-peacock-jhumka-chandbali', name: 'Peacock jhumka chandbali', karat: '22K gold & kemp', note: 'Peacock top, chandbali moon, and a pearl-rimmed jhumka bell below.' },
   { tab: 'Earrings', img: 'ds-fx-polki-jhumka-emerald', name: 'Polki jhumka with emerald drops', karat: '22K gold, polki & emeralds', note: 'Polki flower stud and a temple jhumka with a rim of emerald drops.' },
@@ -503,14 +502,12 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Bangles', img: 'ds-fx-peacock-polki-kada', name: 'Peacock polki kada', karat: '22K gold & polki', note: 'Broad kada set with polki all round and a peacock at the front.' },
   { tab: 'Bangles', img: 'ds-fx-kasu-twist-kada', name: 'Kasu coin twisted kada', karat: '22K gold, antique finish', note: 'Rope-twist kada carrying a ring of small temple coins.' },
   { tab: 'Bangles', img: 'ds-fx-mango-diamond-bangle', name: 'Mango bangle with diamond line', karat: '18K gold & diamonds', note: 'Mango motifs all round, each set with a diamond.' },
-  { tab: 'Bangles', img: 'ds-fx-navratna-flower-kada', name: 'Navratna flower kada', karat: '22K gold & navratna', note: 'Flowers of nine stones all round the kada, a big ruby at the front.' },
   { tab: 'Bangles', img: 'ds-bg19-kemp-kadiyam', name: 'Kemp temple kadiyam, pair', karat: '22K gold & kemp', note: 'Broad kadiyams with red and green kemp flowers and a gold bead rim.' },
   { tab: 'Bangles', img: 'ds-bg19-polki-ruby-broad', name: 'Broad polki and ruby kada', karat: '22K gold, polki & rubies', note: 'Rows of uncut polki with ruby borders; opens with a screw at the side.' },
   { tab: 'Bangles', img: 'ds-bg19-cz-set4', name: 'CZ bangle stack', karat: '22K gold & CZ', note: 'Thin stone-set bangles with plain polished bangles between them.' },
   { tab: 'Bangles', img: 'ds-bg19-nakshi-gajjelu', name: 'Antique nakshi bangles, pair', karat: '22K gold, antique finish', note: 'Engraved antique bangles with fine gold bead edges.' },
   { tab: 'Bangles', img: 'ds-bg19-emerald-screw', name: 'Emerald and pearl screw kada', karat: '22K gold, emeralds & pearls', note: 'Oval emeralds and pearls in turn, with rope edges and a screw opening.' },
   { tab: 'Rings', img: 'ds-fx-peacock-diamond-ring', name: 'Peacock ring on a diamond band', karat: '22K gold & diamonds', note: 'A peacock with ruby eyes on a band set with diamonds.' },
-  { tab: 'Rings', img: 'ds-fx-navratna-polki-ring', name: 'Navratna ring on a twisted band', karat: '22K gold & navratna', note: 'A flower of nine stones with a ruby centre, on a rope-twist band.' },
   { tab: 'Rings', img: 'ds-fx-lotus-solitaire-ring', name: 'Kemp lotus ring in a solitaire setting', karat: '22K gold & kemp', note: 'A raised kemp stone in six prongs, inside a lotus of red and green kemp petals.' },
   { tab: 'Rings', img: 'ds-fx-halo-beaded-ring', name: 'Emerald cluster ring on gold beads', karat: '22K gold & emeralds', note: 'An oval emerald ringed by small emeralds, on a band of temple gold beads.' },
   { tab: 'Rings', img: 'ds-rg19-polki-cocktail', name: 'Polki cocktail ring', karat: '22K gold, polki & rubies', note: 'A big round cluster of uncut polki with a ruby border.' },
@@ -548,7 +545,6 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Pendants', img: 'ds-pn19-cz-om', name: 'Diamond Om pendant', karat: '18K gold & diamonds', note: 'The Om outlined in small diamonds, with a diamond bail.' },
   { tab: 'Pendants', img: 'ds-pn19-kemp-gopuram', name: 'Temple gopuram pendant', karat: '22K gold, antique finish & kemp', note: 'A temple tower in antique gold with kemp stones and a row of bells.' },
   { tab: 'Pendants', img: 'ds-pn19-navratna-round', name: 'Navratna round pendant', karat: '22K gold & navratna', note: 'A ruby centre ringed by the other eight stones and a border of small diamonds.' },
-  { tab: "Men's rings", img: 'ds-mr19-navratna-square', name: 'Men’s navratna ring', karat: '22K gold & navratna', note: 'A square face with the nine stones in three rows and engraved shoulders.' },
   { tab: "Men's rings", img: 'ds-mr19-onyx-signet', name: 'Onyx signet ring', karat: '22K gold & onyx', note: 'A black onyx oval in a polished frame with a fine rope edge.' },
   { tab: "Men's rings", img: 'ds-mr19-ruby-diamond-band', name: 'Ruby and diamond band', karat: '22K gold, rubies & diamonds', note: 'A broad band with rubies and diamonds set in a channel across the front.' },
   { tab: "Men's rings", img: 'ds-mr19-nakshi-dome', name: 'Nakshi dome ring', karat: '22K gold, antique finish', note: 'A heavy dome face with deep floral engraving and no stones.' },
@@ -599,8 +595,8 @@ const SILVER_ITEMS: Item[] = [
   { tab: 'Gifts', img: 'ds-sv-gift-tray', name: 'Engraved serving tray', karat: 'Silver · 925', note: 'A paisley-bordered tray with a small dry-fruit bowl.' },
 ];
 const CATS: { id: Cat; label: string; tabs: string[]; items: Item[]; kicker: string; h: [string, string]; lead: string; fine: string }[] = [
-  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants', 'Anklets', 'Vaddanam', "Men's rings", 'Light & modern'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
-    lead: 'Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Tap one to see it bigger and ask the price on WhatsApp.',
+  { id: 'gold', label: 'Gold jewellery', tabs: GOLD_STYLES, items: GOLD, kicker: 'Gold jewellery · Bhavani Gold, Jenda Street', h: ['Thirty years of trust,', 'designs for today.'],
+    lead: 'Pick a look first, then the piece: rare collections, new modern, party wear, daily wear, antique and old authentic. Tap any design to see it bigger and ask the price on WhatsApp.',
     fine: 'Design pictures, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.' },
   { id: 'bullion', label: 'Gold bars & coins', tabs: ['Bars', 'Coins', 'Gift boxes'], items: BULLION_ITEMS, kicker: 'Gold bars & coins · 24K', h: ['Biscuits, coins', 'and gift boxes.'],
     lead: 'We sell 24K 999 biscuits of 100 g and 50 g, and small coins. Coin designs and gift packing below are ideas we can make or source on order; ask us on WhatsApp.',
@@ -610,12 +606,111 @@ const CATS: { id: Cat; label: string; tabs: string[]; items: Item[]; kicker: str
     fine: 'Design pictures, shown for ideas; we can make or source these on order — ask us on WhatsApp. Ask us for today’s rate.' },
 ];
 
+type GoldStyle = 'Rare collections' | 'New modern' | 'Party wear' | 'Daily wear' | 'Antique' | 'Old authentic';
+const GOLD_STYLES: GoldStyle[] = ['Rare collections', 'New modern', 'Party wear', 'Daily wear', 'Antique', 'Old authentic'];
+/** Which look each gold design belongs to. */
+const STYLE_OF: Record<string, GoldStyle> = {
+  'ds-nk19-guttapusalu': 'Old authentic',
+  'ds-nk19-bottu-mala': 'Old authentic',
+  'ds-fx-mango-diamond-haram': 'Old authentic',
+  'ds-fx-coin-halo-bell-drop': 'Old authentic',
+  'ds-er19-mattalu-jhumka': 'Old authentic',
+  'ds-er19-kemp-mango-stud': 'Old authentic',
+  'ds-er19-nakshi-bali': 'Old authentic',
+  'ds-fx-kasu-twist-kada': 'Old authentic',
+  'ds-bg19-kemp-kadiyam': 'Old authentic',
+  'ds-rg19-lakshmi-kemp': 'Old authentic',
+  'ds-rg19-vanki': 'Old authentic',
+  'ds-br-lakshmi-coin': 'Old authentic',
+  'ds-vd19-kasu': 'Old authentic',
+  'ds-ak19-ghungroo-gold': 'Old authentic',
+  'ds-br-rudraksha-men': 'Old authentic',
+  'ds-fx-peacock-kasu-haram': 'Antique',
+  'ds-nk19-hamsa': 'Antique',
+  'ds-fx-peacock-jhumka-chandbali': 'Antique',
+  'ds-bg19-nakshi-gajjelu': 'Antique',
+  'ds-br19-kemp-cuff': 'Antique',
+  'ds-fx-lotus-solitaire-ring': 'Antique',
+  'ds-fx-peacock-coin-pendant': 'Antique',
+  'ds-fx-chandbali-jhumka-pendant': 'Antique',
+  'ds-fx-leaf-bell-pendant': 'Antique',
+  'ds-pn19-kemp-gopuram': 'Antique',
+  'ds-vd19-kemp-temple': 'Antique',
+  'ds-mr19-nakshi-dome': 'Antique',
+  'ds-br19-men-nakshi-kada': 'Antique',
+  'ds-fx-polki-coin-choker': 'Party wear',
+  'ds-nk19-kundan-layered': 'Party wear',
+  'ds-fx-leaf-chandbali-necklace': 'Party wear',
+  'ds-fx-polki-jhumka-emerald': 'Party wear',
+  'ds-fx-diamond-chandbali-pearl': 'Party wear',
+  'ds-er19-polki-latkan': 'Party wear',
+  'ds-er19-diamond-cluster-drop': 'Party wear',
+  'ds-fx-peacock-polki-kada': 'Party wear',
+  'ds-bg19-polki-ruby-broad': 'Party wear',
+  'ds-fx-mango-diamond-bangle': 'Party wear',
+  'ds-fx-peacock-diamond-ring': 'Party wear',
+  'ds-rg19-polki-cocktail': 'Party wear',
+  'ds-rg19-ruby-emerald-mango': 'Party wear',
+  'ds-br19-polki-flower': 'Party wear',
+  'ds-br19-pearl-ruby-string': 'Party wear',
+  'ds-pn19-polki-pearl': 'Party wear',
+  'ds-pn19-mango-ruby-emerald': 'Party wear',
+  'ds-pn19-navratna-round': 'Party wear',
+  'ds-vd19-polki-emerald': 'Party wear',
+  'ds-vd19-peacock-pearl': 'Party wear',
+  'ds-mr19-ruby-diamond-band': 'Party wear',
+  'ds-mr19-neelam': 'Party wear',
+  'ds-bg19-cz-set4': 'New modern',
+  'ds-bg19-emerald-screw': 'New modern',
+  'ds-rg19-cz-flower-cluster': 'New modern',
+  'ds-br19-rose-cz-tennis': 'New modern',
+  'ds-br-dubai-filigree': 'New modern',
+  'ds-pn19-cz-om': 'New modern',
+  'ds-fx-lotus-halo-pendant': 'New modern',
+  'ds-lm19-butterfly-rose': 'New modern',
+  'ds-lm19-infinity-stack': 'New modern',
+  'ds-lm19-leaf-climber': 'New modern',
+  'ds-br-cuban-men': 'New modern',
+  'ds-br-om-box-men': 'New modern',
+  'ds-mr19-onyx-signet': 'New modern',
+  'ds-fx-halo-beaded-ring': 'New modern',
+  'ds-vd19-light-nakshi': 'Daily wear',
+  'ds-br-pearl-heart': 'Daily wear',
+  'ds-br-ruby-flower': 'Daily wear',
+  'ds-ak19-pearl-drop-gold': 'Daily wear',
+  'ds-ak19-flower-link-gold': 'Daily wear',
+  'ds-lm19-evil-eye-charm': 'Daily wear',
+  'ds-lm19-geometric-office': 'Daily wear',
+  'ds-br-nawabi-rope-men': 'Daily wear',
+};
+/** Piece filter names that differ from the card's tab. */
+const PIECE_OF: Record<string, string> = {
+  'ds-br-cuban-men': 'Men',
+  'ds-br-om-box-men': 'Men',
+  'ds-br-nawabi-rope-men': 'Men',
+  'ds-br-rudraksha-men': 'Men',
+  'ds-br19-men-nakshi-kada': 'Men',
+  'ds-lm19-butterfly-rose': 'Pendants',
+  'ds-lm19-geometric-office': 'Pendants',
+  'ds-lm19-evil-eye-charm': 'Bracelets',
+  'ds-lm19-infinity-stack': 'Rings',
+  'ds-lm19-leaf-climber': 'Earrings',
+};
+const PIECE_ORDER = ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants', 'Anklets', 'Vaddanam', 'Men'];
+const pieceOf = (x: Item) => PIECE_OF[x.img] ?? (x.tab === "Men's rings" ? 'Men' : x.tab);
+
 function Collections() {
   const [cat, setCat] = useState<Cat>('gold');
   const c = CATS.find((x) => x.id === cat)!;
-  const [tabs, setTabs] = useState<Record<Cat, string>>({ gold: 'Necklaces', bullion: 'Bars', silver: 'Bars & coins' });
-  const tab = tabs[cat];
-  const list = c.items.filter((x) => x.tab === tab);
+  const [tabs, setTabs] = useState<Record<Cat, string>>({ gold: 'New modern', bullion: 'Bars', silver: 'Bars & coins' });
+  const [piece, setPiece] = useState('All');
+  const isGold = cat === 'gold';
+  const styles = GOLD_STYLES.filter((st) => GOLD.some((x) => STYLE_OF[x.img] === st));
+  const tab = isGold && !styles.includes(tabs.gold as GoldStyle) ? styles[0] : tabs[cat];
+  const inStyle = isGold ? c.items.filter((x) => STYLE_OF[x.img] === tab) : [];
+  const pieces = isGold ? PIECE_ORDER.filter((pc) => inStyle.some((x) => pieceOf(x) === pc)) : [];
+  const pc = pieces.includes(piece) ? piece : 'All';
+  const list = isGold ? inStyle.filter((x) => pc === 'All' || pieceOf(x) === pc) : c.items.filter((x) => x.tab === tab);
   return (
     <section className="styles-sec collections" id="collections">
       <span id="gold-jewellery" className="anchor" />
@@ -626,7 +721,10 @@ function Collections() {
         <div><p className="kicker gold">{c.kicker}</p><h2 className="h2">{c.h[0]}<br /><em>{c.h[1]}</em></h2></div>
         <p className="lead">{c.lead}</p>
       </div>
-      <div className="tabs dark scroll-tabs">{c.tabs.map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTabs({ ...tabs, [cat]: t })}>{t}</button>)}</div>
+      <div className="tabs dark scroll-tabs">{(isGold ? styles : c.tabs).map((t) => <button key={t} className={tab === t ? 'on' : ''} onClick={() => { setTabs({ ...tabs, [cat]: t }); setPiece('All'); }}>{t}</button>)}</div>
+      {isGold && pieces.length > 1 && (
+        <div className="piece-chips scroll-tabs" role="group" aria-label="Filter by piece">{['All', ...pieces].map((t) => <button key={t} className={pc === t ? 'on' : ''} onClick={() => setPiece(t)}>{t}</button>)}</div>
+      )}
       <div className="style-grid fx-grid">
         {list.map((x) => {
           const mask = x.tall ? undefined : `photos/cut-${x.img}.png`;
