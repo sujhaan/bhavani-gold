@@ -161,3 +161,14 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
   - Men's rings 5
   - Vaddanam 5
   - This is for the 22:00 run, after 21:24, in a NEW Gemini chat. Add the two new Gold tabs "Men's rings" and "Vaddanam".
+
+## 18:15–18:45 IST: Canva fallback (Sujan: "if gemini is unavailable use canva and other tools")
+- **Canva route that works:**
+  1. `generate-image`, then `create-design` (Presentation 16:9) with that media as reference: "a single page showing only the supplied product photo, full-bleed".
+  2. `export-design` as jpg at width 1248.
+  3. Open the export URL in the built-in browser. `export-download.canva.com` is allowed there now. Get the image out with `fetch(location.href)` and FileReader, wrapped in BEGIN…END.
+  4. `process.py` centre-crops 16:9 to 3:2.
+- Canva AI credits ran out after 4 images ("You have exceeded your credit quota"). The 4th, navratna pendant, failed at create-design.
+- ChatGPT in the built-in browser is not signed in (chatgpt.com is allowed, but it shows the login page). I can't type passwords.
+- **Live now:** Pendants 4/5 (polki-pearl, mango-ruby-emerald, cz-om, kemp-gopuram).
+- **Left for 22:00 (Gemini after 21:24, new chat):** pendant pn19-navratna-round, men's rings 5, vaddanam 5. That is 11 in total.
