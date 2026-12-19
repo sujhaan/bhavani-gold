@@ -172,3 +172,14 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
 - ChatGPT in the built-in browser is not signed in (chatgpt.com is allowed, but it shows the login page). I can't type passwords.
 - **Live now:** Pendants 4/5 (polki-pearl, mango-ruby-emerald, cz-om, kemp-gopuram).
 - **Left for 22:00 (Gemini after 21:24, new chat):** pendant pn19-navratna-round, men's rings 5, vaddanam 5. That is 11 in total.
+
+## Run 7 (20:00 IST): checks, laptop offline
+- Phone check at 390 px:
+  - All 38 new Collections cards show.
+  - Each card's "Ask price" WhatsApp text includes the design's name.
+  - The gold tab row scrolls sideways.
+  - The tap-to-view viewer opens. Checked on the Hamsa card.
+  - No page errors.
+- **Correction:** the "Change this design / Design in 3D" buttons are switched off in this version, at Sujan's earlier request. The new designMap entries are ready for when they are switched back on, but customers do not see a 3D button today. The 6 PM update to Sujan said they did; it was told the right state in the 8 PM update.
+- No pictures this run: the laptop is offline and the Gemini limit runs until 21:24.
+- Still to do for 22:00: pn19-navratna-round, men's rings 5, vaddanam 5.
