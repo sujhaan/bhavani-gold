@@ -90,3 +90,24 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
     - er19-diamond-cluster-drop: long diamond floral cluster drops
     - er19-nakshi-bali: nakshi bali hoops with ghungroo
     - er19-polki-latkan: polki-ruby long tassel (latkan) earrings
+
+## Run 2 (10:00 IST): NOT DONE, still pending
+- Blocked again: the built-in browser tools are missing, the Chrome extension isn't connected, and the Canva hosts still return 403.
+- Pending so far:
+  - Necklaces 5 and Earrings 5 (prompts in Run 1)
+  - Bangles 5 and Bracelets 5 (prompts below)
+- The prompts below were checked against the page's existing names:
+  - Bangles: diamond bangles, kasu coin twisted kada, mango bangle, navratna flower kada, peacock polki kada, pearl bangles and vines, pink blossom and vine, single flower, baby bangles
+  - Bracelets: diamond tennis, Dubai filigree, flower and pearl, Lakshmi coin temple, pearl and gold bead, ruby flower link, woven pearl, men's Cuban, Nawabi rope, Om box, rudraksha
+  - Bangles:
+    - bg19-kemp-kadiyam: kemp temple kadiyam pair with gold bead rim
+    - bg19-polki-ruby-broad: broad polki and ruby openable kada
+    - bg19-cz-set4: set of 4 thin CZ-studded bangles
+    - bg19-nakshi-gajjelu: antique nakshi gajjelu bangles with tiny bells
+    - bg19-emerald-screw: emerald and pearl screw kada
+  - Bracelets:
+    - br19-polki-flower: polki flower link bracelet
+    - br19-rose-cz-tennis: rose-gold CZ tennis bracelet with colour stones (pink and blue)
+    - br19-kemp-cuff: ladies' kemp cuff bracelet
+    - br19-pearl-ruby-string: pearl and ruby multi-string bracelet with gold clasp
+    - br19-men-nakshi-kada: men's nakshi engraved kada bracelet
