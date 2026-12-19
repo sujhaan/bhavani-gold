@@ -310,7 +310,7 @@ function Gold() {
       <div className="counter-strip" data-reveal>
         <p className="kicker gold">From our counter · this week</p>
         <div className="cs-row">
-          {([['stock-e', 'Heraeus · 100 g · 999.9'], ['stock-f', 'MMTC-PAMP · 100 g · 999.0 · with certificate'], ['stock-h', 'SAM Precious Metals · 100 g · 999.0 · with certificate'], ['stock-b', 'SAM Precious Metals · 100 g · 999.0'], ['stock-a', 'SAM and Emirates Gold · 100 g each'], ['stock-c', 'Emirates Gold · 100 g · with certificate'], ['stock-g', 'Siri Gold · 1 g · 999'], ['stock-d', 'Every bar comes with its certificate']] as const).map(([id, cap]) => (
+          {([['stock-i', 'Four 100 g bars · 999.0 · new stock'], ['stock-k', '100 g · 999.0 · single bar'], ['stock-j', '100 g bars · 999.0 · in a row'], ['stock-e', 'Heraeus · 100 g · 999.9'], ['stock-f', 'MMTC-PAMP · 100 g · 999.0 · with certificate'], ['stock-h', 'SAM Precious Metals · 100 g · 999.0 · with certificate'], ['stock-b', 'SAM Precious Metals · 100 g · 999.0'], ['stock-a', 'SAM and Emirates Gold · 100 g each'], ['stock-c', 'Emirates Gold · 100 g · with certificate'], ['stock-g', 'Siri Gold · 1 g · 999'], ['stock-d', 'Every bar comes with its certificate']] as const).map(([id, cap]) => (
             <figure key={id}><img src={photo(id)} alt={cap} loading="lazy" style={id === 'stock-c' ? { objectPosition: '18% center' } : undefined} /><figcaption>{cap}</figcaption></figure>
           ))}
         </div>
