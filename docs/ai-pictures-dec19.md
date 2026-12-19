@@ -151,3 +151,13 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
 - sv19-bridal-nakshi-pattilu was made but not used, because it is too close to the existing "Bridal pattilu".
 - Gemini's image limit was hit at about 15:20 and reset at 16:24. Each time, start a NEW Gemini chat (gemini.google.com/app); a reloaded old chat returns its old images to __grab.
 - **Still to do:** women's rings 5, pendants 5, men's rings 5, vaddanam 5. Rings and pendants are in Run 3's prompts. Men's rings and vaddanam need two new Gold tabs ("Men's rings", "Vaddanam").
+
+## Run 6 (18:00 IST)
+- **Live:** Rings 5 (rg19-*) and Pendant 1 (pn19-polki-pearl).
+- Every 19 Dec picture is now linked to the closest 3D studio style in designMap, so "Design in 3D" works from each card.
+- Gemini hit its limit again after 6 images; it resets at 21:24 IST. The 20:00 run can't make pictures before then.
+- **Still to do (14):**
+  - Pendants 4: pn19-mango-ruby-emerald, pn19-cz-om, pn19-kemp-gopuram, pn19-navratna-round
+  - Men's rings 5
+  - Vaddanam 5
+  - This is for the 22:00 run, after 21:24, in a NEW Gemini chat. Add the two new Gold tabs "Men's rings" and "Vaddanam".
