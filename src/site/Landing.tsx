@@ -479,7 +479,7 @@ function Styles() {
   );
 }
 
-type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Bracelets' | 'Rings' | 'Pendants';
+type GoldTab = 'Necklaces' | 'Earrings' | 'Bangles' | 'Bracelets' | 'Rings' | 'Pendants' | 'Anklets' | 'Light & modern';
 /** Fusion designs: each joins 2–3 traditional pieces into one new design. Pictures are design photos made with Gemini (Day 1 re-run); the 3D studio opens the matching template. */
 const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: string }[] = [
   { tab: 'Necklaces', img: 'ds-fx-peacock-kasu-haram', name: 'Peacock kasu haram', karat: '22K gold, antique finish', note: 'Kasu coin mala with a peacock pendant, kemp stones and pearl drops.' },
@@ -521,6 +521,19 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Bracelets', img: 'ds-br-lakshmi-coin', name: 'Lakshmi coin temple bracelet', karat: '22K gold & kemp · for women', note: 'Linked Lakshmi coins edged with kemp stones and gold bead drops.' },
   { tab: 'Bracelets', img: 'ds-br-pearl-heart', name: 'Pearl and gold bead bracelet', karat: '22K gold & pearls · for girls', note: 'Pearls and filigree beads with a heart charm and an emerald drop.' },
   { tab: 'Bracelets', img: 'ds-br-dubai-filigree', name: 'Dubai filigree bracelet', karat: '22K gold · for women', note: 'A lacy filigree band with tiny gold leaf and bead drops.' },
+  { tab: 'Bracelets', img: 'ds-br19-polki-flower', name: 'Polki flower link bracelet', karat: '22K gold & polki', note: 'Round polki flowers with small ruby centres, linked in gold.' },
+  { tab: 'Bracelets', img: 'ds-br19-rose-cz-tennis', name: 'Rose-gold colour tennis bracelet', karat: '18K rose gold & CZ', note: 'One row of white stones with pink and blue stones in between.' },
+  { tab: 'Bracelets', img: 'ds-br19-kemp-cuff', name: 'Kemp lotus cuff', karat: '22K gold, kemp & pearls', note: 'An open cuff with kemp lotuses and a line of small pearls on each edge.' },
+  { tab: 'Bracelets', img: 'ds-br19-pearl-ruby-string', name: 'Five-line pearl and ruby bracelet', karat: '22K gold, pearls & rubies', note: 'Pearl strings with ruby beads, held by engraved gold clasps.' },
+  { tab: 'Bracelets', img: 'ds-br19-men-nakshi-kada', name: 'Men’s nakshi kada', karat: '22K gold', note: 'A heavy kada with deep floral engraving and plain polished edges.' },
+  { tab: 'Anklets', img: 'ds-ak19-pearl-drop-gold', name: 'Gold anklets with pearl drops', karat: '22K gold & pearls', note: 'A fine gold chain with small pearls hanging all round.' },
+  { tab: 'Anklets', img: 'ds-ak19-ghungroo-gold', name: 'Gold ghungroo anklets', karat: '22K gold', note: 'Flat engraved links with a fringe of small gold bells.' },
+  { tab: 'Anklets', img: 'ds-ak19-flower-link-gold', name: 'Light flower-link anklets', karat: '18K gold & rubies', note: 'Small open gold flowers with ruby centres; light for daily wear.' },
+  { tab: 'Light & modern', img: 'ds-lm19-butterfly-rose', name: 'Rose-gold butterfly set', karat: '18K rose gold & CZ', note: 'A butterfly pendant on a fine chain with matching small studs.' },
+  { tab: 'Light & modern', img: 'ds-lm19-geometric-office', name: 'Hexagon office-wear set', karat: '18K gold & diamond', note: 'An open hexagon pendant with one small diamond, and matching studs.' },
+  { tab: 'Light & modern', img: 'ds-lm19-evil-eye-charm', name: 'Evil-eye charm bracelet', karat: '18K gold & enamel', note: 'A fine chain with blue evil-eye charms, small stars and a heart.' },
+  { tab: 'Light & modern', img: 'ds-lm19-infinity-stack', name: 'Infinity ring stack', karat: '18K gold & CZ', note: 'Three thin rings: an infinity knot, a twisted band and a pink-stone band.' },
+  { tab: 'Light & modern', img: 'ds-lm19-leaf-climber', name: 'Leaf ear climbers', karat: '18K gold & CZ', note: 'A curving vine of small gold leaves that climbs up the ear.' },
   { tab: 'Pendants', img: 'ds-fx-peacock-coin-pendant', name: 'Peacock on a Lakshmi coin', karat: '22K gold, antique finish', note: 'Temple coin carrying a small peacock, with kemp stones and pearl drops.' },
   { tab: 'Pendants', img: 'ds-fx-chandbali-jhumka-pendant', name: 'Chandbali pendant with jhumka drop', karat: '22K gold & kemp', note: 'A kemp-set chandbali crescent with a small jhumka bell below.' },
   { tab: 'Pendants', img: 'ds-fx-lotus-halo-pendant', name: 'Emerald lotus pendant with pearl drops', karat: '18K gold & emeralds', note: 'Flower pendant with an emerald cluster at the centre and pearl drops.' },
@@ -554,6 +567,8 @@ const SILVER_ITEMS: Item[] = [
   { tab: 'Anklets', img: 'ds-sv-pattilu-flower', name: 'Flower pattilu', karat: 'Silver · 925', note: 'Linked flowers, each with a small drop below.' },
   { tab: 'Anklets', img: 'ds-sv-pattilu-heavy', name: 'Bridal pattilu', karat: 'Silver · 925', note: 'A broad engraved band with a fringe of bells.' },
   { tab: 'Anklets', img: 'ds-sv-pattilu-bead', name: 'Bead chain anklets', karat: 'Silver · 925', note: 'A fine chain with silver beads and a small heart charm.' },
+  { tab: 'Anklets', img: 'ds-sv19-peacock-pattilu', name: 'Peacock pattilu', karat: 'Silver · 925', note: 'Linked silver peacocks with small enamel eyes and a bell under each.' },
+  { tab: 'Anklets', img: 'ds-sv19-mesh-pattilu', name: 'Mesh pattilu', karat: 'Silver · 925', note: 'A wide woven silver mesh band with a scalloped edge of silver balls.' },
   { tab: 'Kada & bracelets', img: 'ds-sv-kada-plain', name: 'Plain silver kada', karat: 'Silver · 925', note: 'A heavy, rounded kada for daily wear.' },
   { tab: 'Kada & bracelets', img: 'ds-sv-kada-twist', name: 'Twisted silver kada', karat: 'Silver · 925', note: 'Two rope strands twisted into one kada.' },
   { tab: 'Kada & bracelets', img: 'ds-sv-kada-oxidised', name: 'Oxidised elephant cuff', karat: 'Silver · 925, oxidised', note: 'Elephants and lotus in dark and bright silver, open at the back.' },
@@ -564,7 +579,7 @@ const SILVER_ITEMS: Item[] = [
   { tab: 'Gifts', img: 'ds-sv-gift-tray', name: 'Engraved serving tray', karat: 'Silver · 925', note: 'A paisley-bordered tray with a small dry-fruit bowl.' },
 ];
 const CATS: { id: Cat; label: string; tabs: string[]; items: Item[]; kicker: string; h: [string, string]; lead: string; fine: string }[] = [
-  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
+  { id: 'gold', label: 'Gold jewellery', tabs: ['Necklaces', 'Earrings', 'Bangles', 'Bracelets', 'Rings', 'Pendants', 'Anklets', 'Light & modern'], items: GOLD, kicker: 'Gold jewellery · fusion designs', h: ['Two or three classics,', 'joined into one piece.'],
     lead: 'Necklaces, earrings, bangles, rings and pendants that mix a jhumka with a chandbali, a kasu coin with a peacock, polki with navratna. Tap one to see it bigger and ask the price on WhatsApp.',
     fine: 'Design pictures, shown for ideas. Each piece is made to order by our goldsmiths; weight and price are confirmed before anything is made.' },
   { id: 'bullion', label: 'Gold bars & coins', tabs: ['Bars', 'Coins', 'Gift boxes'], items: BULLION_ITEMS, kicker: 'Gold bars & coins · 24K', h: ['Biscuits, coins', 'and gift boxes.'],
