@@ -183,3 +183,12 @@ Runs 6–8 also finish anything that an earlier run could not do, for example be
 - **Correction:** the "Change this design / Design in 3D" buttons are switched off in this version, at Sujan's earlier request. The new designMap entries are ready for when they are switched back on, but customers do not see a 3D button today. The 6 PM update to Sujan said they did; it was told the right state in the 8 PM update.
 - No pictures this run: the laptop is offline and the Gemini limit runs until 21:24.
 - Still to do for 22:00: pn19-navratna-round, men's rings 5, vaddanam 5.
+
+## Run 8 (22:00 IST): DONE, 50/50 live
+- Made in Gemini and put live:
+  - Men's rings 5 (mr19-*) and Vaddanam 5 (vd19-*), in two new Gold tabs
+  - pn19-navratna-round
+- Final check, desktop and 390 px phone:
+  - All 10 tabs have their 5 new cards (Gold Anklets has 3; Silver Anklets has the other 2).
+  - No broken images and no page errors.
+  - Tests pass (44) and the build is clean.
