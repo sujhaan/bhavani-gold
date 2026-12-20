@@ -557,6 +557,13 @@ const GOLD: { tab: GoldTab; img: string; name: string; karat: string; note: stri
   { tab: 'Rings', img: 'ds-nm20-stack-rings', name: 'Stackable ring set', karat: '22K gold & diamonds', note: 'Three thin rings worn together: plain, diamond-set and rope-twist.' },
   { tab: 'Necklaces', img: 'ds-dw20-modern-mangalsutra', name: 'Modern short mangalsutra', karat: '22K gold, black beads & diamonds', note: 'A fine chain with black bead sections and a small geometric diamond pendant.' },
   { tab: 'Earrings', img: 'ds-dw20-flower-studs', name: 'Gold flower studs', karat: '22K gold & diamonds', note: 'Small five-petal gold flowers with one diamond at the centre.' },
+  { tab: 'Pendants', img: 'ds-rc20-polki-cascade-pendant', name: 'Polki cascade pendant', karat: '22K gold & polki', note: 'A large teardrop of uncut diamonds held in fine gold lines.' },
+  { tab: 'Bracelets', img: 'ds-rc20-serpent-cuff-bracelet', name: 'Serpent bracelet', karat: '22K gold, diamonds & emeralds', note: 'A sleek gold serpent coiling round the wrist, its head set with diamonds.' },
+  { tab: 'Necklaces', img: 'ds-rc20-antique-coin-collar', name: 'Modern coin collar', karat: '22K gold, antique finish', note: 'A smooth matte torque with three small engraved coins and ruby accents.' },
+  { tab: 'Necklaces', img: 'ds-nm20-pearl-chain-choker', name: 'Pearl paperclip choker', karat: '22K gold & pearls', note: 'Paperclip links with pearls spaced along them and a toggle clasp at the front.' },
+  { tab: 'Pendants', img: 'ds-nm20-initial-pendant', name: 'Diamond initial pendant', karat: '22K gold & diamonds', note: 'A script letter S outlined in small diamonds.' },
+  { tab: 'Bangles', img: 'ds-dw20-slim-kada', name: 'Slim diamond kada', karat: '22K gold & diamonds', note: 'A light flat-polished kada with three small diamonds at the front.' },
+  { tab: 'Bracelets', img: 'ds-dw20-heart-chain-bracelet', name: 'Heart chain bracelet', karat: '22K gold & diamond', note: 'A fine chain with one small gold heart and one small diamond.' },
   { tab: 'Pendants', img: 'ds-fx-peacock-coin-pendant', name: 'Peacock on a Lakshmi coin', karat: '22K gold, antique finish', note: 'Temple coin carrying a small peacock, with kemp stones and pearl drops.' },
   { tab: 'Pendants', img: 'ds-fx-chandbali-jhumka-pendant', name: 'Chandbali pendant with jhumka drop', karat: '22K gold & kemp', note: 'A kemp-set chandbali crescent with a small jhumka bell below.' },
   { tab: 'Pendants', img: 'ds-fx-lotus-halo-pendant', name: 'Emerald lotus pendant with pearl drops', karat: '18K gold & emeralds', note: 'Flower pendant with an emerald cluster at the centre and pearl drops.' },
@@ -631,6 +638,13 @@ type GoldStyle = 'Rare collections' | 'New modern' | 'Party wear' | 'Daily wear'
 const GOLD_STYLES: GoldStyle[] = ['Rare collections', 'New modern', 'Party wear', 'Daily wear', 'Antique', 'Old authentic'];
 /** Which look each gold design belongs to. */
 const STYLE_OF: Record<string, GoldStyle> = {
+  'ds-rc20-polki-cascade-pendant': 'Rare collections',
+  'ds-rc20-serpent-cuff-bracelet': 'Rare collections',
+  'ds-rc20-antique-coin-collar': 'Rare collections',
+  'ds-nm20-pearl-chain-choker': 'New modern',
+  'ds-nm20-initial-pendant': 'New modern',
+  'ds-dw20-slim-kada': 'Daily wear',
+  'ds-dw20-heart-chain-bracelet': 'Daily wear',
   'ds-pw19-emerald-drop-ear': 'Party wear',
   'ds-pw19-diamond-bar-bracelet': 'Party wear',
   'ds-pw19-ruby-halo-pendant': 'Party wear',
